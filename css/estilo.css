@@ -159,3 +159,7 @@ details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .preview .aluno { display: flex; gap: 16px; margin: 6px 0 16px; }
 .preview .aluno span { flex: 1; border-bottom: 2px solid #64748B; padding-bottom: 22px; font-size: 1rem; }
 .preview .aluno span:first-child { flex: 3; }
+.box-notebook { margin: 14px 0; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #E0F2FE, #FCE7F3); border: 2px solid #01A5D255; }
+.box-notebook h3 { margin: 0 0 4px; }
+.box-notebook ol { padding-left: 20px; margin: 8px 0; }
+.box-notebook li { margin-bottom: 6px; }

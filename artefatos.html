@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=11">
+<link rel="stylesheet" href="css/estilo.css?v=12">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -44,6 +44,21 @@
           <select id="sub"></select></label>
         <label>Quantidade <span class="dica" id="dQtd" style="display:inline"></span>
           <input type="number" id="qtd" min="2" max="30"></label>
+      </div>
+      <div class="box-notebook" id="boxNotebook" hidden>
+        <h3>Quer slides ilustrados? Use o Gemini Notebook</h3>
+        <p class="mini">Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.</p>
+        <ol>
+          <li>Toque em <b>Copiar o plano</b>, abra o Gemini Notebook, crie um <b>Novo notebook</b> › <b>Texto copiado</b> › cole › Inserir.</li>
+          <li>Volte, toque em <b>Copiar o pedido dos slides</b> e cole no chat do notebook. Confira o cartão e toque em <b>Gerar</b>.</li>
+          <li>Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.</li>
+        </ol>
+        <div class="acoes">
+          <button class="btn btn-sec" id="copiaFonte" type="button">1. Copiar o plano</button>
+          <button class="btn btn-sec" id="copiaNb" type="button">2. Copiar o pedido dos slides</button>
+          <a class="btn btn-pri" href="https://notebook.google.com/" target="_blank" rel="noopener">Abrir o Gemini Notebook</a>
+        </div>
+        <p class="mini">Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.</p>
       </div>
       <label>Algum pedido especial?
         <input type="text" id="extra" placeholder="ex.: use a feira do bairro como cenário; letras grandes para o 1º ano"></label>
@@ -90,11 +105,11 @@
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
 <script src="lib/pptxgen.bundle.js"></script>
-<script src="js/bncc-data.js?v=11"></script>
-<script src="js/comum.js?v=11"></script>
-<script src="js/documento.js?v=11"></script>
-<script src="js/artefatos.js?v=11"></script>
-<script src="js/jogos.js?v=11"></script>
+<script src="js/bncc-data.js?v=12"></script>
+<script src="js/comum.js?v=12"></script>
+<script src="js/documento.js?v=12"></script>
+<script src="js/artefatos.js?v=12"></script>
+<script src="js/jogos.js?v=12"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -109,6 +124,7 @@
   const tipo = () => document.querySelector("input[name=tipo]:checked").value;
   function ajustaTipo() {
     const t = tipo(); const s = SUBS[t];
+    $("#boxNotebook").hidden = t !== "slides";
     $("#lSub").hidden = !s;
     if (s) { const v = $("#sub").value; $("#sub").innerHTML = s.map(([k, n]) => `<option value="${k}">${n}</option>`).join(""); if (s.some(([k]) => k === v)) $("#sub").value = v; }
     $("#dQtd").textContent = `(${QTD[t][1]})`;
@@ -147,6 +163,8 @@
     E.copiar($("#pedido").textContent, b, $("#pedido"));
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
+  $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.fonteNotebook(p), ev.currentTarget, null).then((ok) => ok && E.toast("Plano copiado! No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
+  $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
 
   function detectar(a) {
     if (a.slides) return "slides";

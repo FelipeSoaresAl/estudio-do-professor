@@ -100,6 +100,29 @@
     ].filter((x) => x !== null).join("\n");
   };
 
+  // ---------- slides ilustrados no Gemini Notebook (NotebookLM) ----------
+  E.fonteNotebook = function (plano) {
+    if (typeof plano === "string") return plano.trim();
+    const p = plano, L = [E.resumoPlano(p), ""];
+    (p.aulas || []).forEach((a) => {
+      L.push(`AULA ${a.numero}: ${a.titulo}`, `Objetivo: ${a.objetivo || ""}`);
+      (a.momentos || []).forEach((m) => { L.push(`- ${m.nome} (${m.tempo_min} min): ${m.descricao || ""}`); if (m.trilha_a) L.push(`  Trilha A: ${m.trilha_a}`); if (m.trilha_b) L.push(`  Trilha B: ${m.trilha_b}`); });
+      L.push("");
+    });
+    return L.join("\n");
+  };
+  E.pedidoNotebookSlides = function (plano, op) {
+    const etapa = E.etapaDoPlano(plano);
+    const idade = etapa === "EI" ? "crianças da Educação Infantil" : etapa === "AF" ? "estudantes dos Anos Finais" : "crianças dos Anos Iniciais";
+    return [
+      `Crie uma apresentação de slides para o professor projetar em sala, a partir da fonte deste notebook (o plano de aula).`,
+      `Formato: slides para apresentação, com ${op.quantidade || 10} slides, em português do Brasil.`,
+      `Foco: ${op.extra ? op.extra + ". " : ""}uma ideia por slide, frases curtas e letra grande, para ${idade}; um slide de abertura que desperte a curiosidade, slides com o conteúdo, um slide com uma pergunta para a turma, um slide com os passos da atividade e um slide de fechamento com o que aprendemos.`,
+      `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; alto contraste; nada de imagens assustadoras ou estereotipadas.`,
+      `Regras: use só o que está na fonte; não invente fatos sobre Sobral (se não tiver certeza, deixe de fora); nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" ? " As crianças não usam IA: a apresentação é do professor." : ""}`,
+    ].join("\n");
+  };
+
   // ---------- documentos (Word/PDF) ----------
   E.cadernoParaDoc = function (c) {
     const B = [{ t: "aluno", campos: ["Nome", "Data"] }];
