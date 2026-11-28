@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/estilo.css?v=5">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -20,14 +20,15 @@
   <div class="app-cab">
     <h1>Fábrica de Artefatos</h1>
     <p>Do plano de aula aos materiais da sala: slides, caderno de atividades, avaliação, jogo virtual e jogo desplugado, todos com o mesmo fio condutor do plano.</p>
+    <p class="mini"><span class="obrig">*</span> campo obrigatório.</p>
   </div>
 
   <section class="etapa" id="e1">
     <header><span class="n">1</span><h2>O plano de aula</h2></header>
     <div class="corpo">
       <div id="avPlano" hidden></div>
-      <label>Cole o seu plano
-        <textarea id="planoTxt" rows="5" placeholder="Cole o plano (texto de qualquer plano seu, ou os dados .json do Planejador)"></textarea>
+      <label>Cole o seu plano <span class="obrig" aria-hidden="true">*</span>
+        <textarea id="planoTxt" aria-required="true" rows="5" placeholder="Cole o plano (texto de qualquer plano seu, ou os dados .json do Planejador)"></textarea>
         <span class="dica">Veio do Planejador? Ele já aparece aqui sozinho. Sem dados pessoais de estudantes.</span></label>
       <div class="acoes"><button class="btn btn-sec" id="usarUltimo" type="button">Usar o último plano do Planejador</button><button class="btn btn-sec" id="abrirPlano" type="button">Abrir arquivo .json</button></div>
       <input type="file" id="arqPlano" accept=".json,application/json,text/plain" hidden>
@@ -35,7 +36,7 @@
   </section>
 
   <section class="etapa" id="e2">
-    <header><span class="n">2</span><h2>Qual artefato?</h2></header>
+    <header><span class="n">2</span><h2>Qual artefato? <span class="obrig" aria-hidden="true">*</span></h2></header>
     <div class="corpo">
       <div class="tipos" id="tipos"></div>
       <div class="grade2" style="margin-top:14px">
@@ -44,7 +45,7 @@
         <label>Quantidade <span class="dica" id="dQtd" style="display:inline"></span>
           <input type="number" id="qtd" min="2" max="30"></label>
       </div>
-      <label>Algum pedido especial? (opcional)
+      <label>Algum pedido especial?
         <input type="text" id="extra" placeholder="ex.: use a feira do bairro como cenário; letras grandes para o 1º ano"></label>
     </div>
   </section>
@@ -89,11 +90,11 @@
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
 <script src="lib/pptxgen.bundle.js"></script>
-<script src="js/bncc-data.js?v=4"></script>
-<script src="js/comum.js?v=4"></script>
-<script src="js/documento.js?v=4"></script>
-<script src="js/artefatos.js?v=4"></script>
-<script src="js/jogos.js?v=4"></script>
+<script src="js/bncc-data.js?v=5"></script>
+<script src="js/comum.js?v=5"></script>
+<script src="js/documento.js?v=5"></script>
+<script src="js/artefatos.js?v=5"></script>
+<script src="js/jogos.js?v=5"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;

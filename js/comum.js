@@ -146,14 +146,14 @@
   E.seletorBNCC = function (raiz, aoMudar) {
     raiz.innerHTML = `
       <div class="grade2">
-        <label>Turma
-          <select data-k="turma">${E.TURMAS.map(([g, ops]) => `<optgroup label="${g}">${ops.map(([v, n]) => `<option value="${v}"${v === "AI:1" ? " selected" : ""}>${n}</option>`).join("")}</optgroup>`).join("")}</select></label>
+        <label>Turma <span class="obrig" aria-hidden="true">*</span>
+          <select data-k="turma" aria-required="true">${E.TURMAS.map(([g, ops]) => `<optgroup label="${g}">${ops.map(([v, n]) => `<option value="${v}"${v === "AI:1" ? " selected" : ""}>${n}</option>`).join("")}</optgroup>`).join("")}</select></label>
         <label><span data-rot-comp>Componente</span>
           <select data-k="comp"></select></label>
       </div>
       <label>Buscar por palavra ou código
         <input data-k="busca" type="search" placeholder="ex.: leitura, fração, EF03MA01" autocomplete="off"></label>
-      <p class="mini" data-cont aria-live="polite"></p>
+      <p class="rotulo-lista">Habilidades da BNCC <span class="obrig" aria-hidden="true">*</span> <span class="mini" data-cont aria-live="polite"></span></p>
       <div class="lista-habs" data-lista></div>
       <div class="escolhidas" data-escolhidas aria-live="polite"></div>`;
     const st = { sel: new Map(), pronto: false };

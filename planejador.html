@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/estilo.css?v=5">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -20,6 +20,7 @@
   <div class="app-cab">
     <h1>Planejador BNCC</h1>
     <p>Plano de ensino com sequência de aulas, habilidades oficiais da BNCC e as boas práticas do curso. Você escolhe, o Gemini escreve, você revisa e baixa em Word e PDF.</p>
+    <p class="mini"><span class="obrig">*</span> campo obrigatório. Os outros ajudam o Gemini a acertar a sua turma.</p>
   </div>
 
   <section class="etapa" id="e1">
@@ -32,8 +33,8 @@
     <div class="corpo">
       <p class="aviso info" id="compsInfo">Componente(s): escolha as habilidades na etapa 1.</p>
       <div class="grade2">
-        <label>Tema
-          <input type="text" id="tema" placeholder="ex.: histórias das famílias do bairro"></label>
+        <label>Tema <span class="obrig" aria-hidden="true">*</span>
+          <input type="text" id="tema" aria-required="true" placeholder="ex.: histórias das famílias do bairro"></label>
         <label>Número de aulas
           <select id="naulas"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
         <label>Duração de cada aula (min)
@@ -45,13 +46,13 @@
       <label>A necessidade ou o interesse que move este plano
         <textarea id="necessidade" rows="2" placeholder="ex.: parte da turma lê palavra por palavra e não consegue dizer do que o texto trata"></textarea></label>
       <div class="grade2">
-        <label>Marca de Sobral (opcional)
+        <label>Marca de Sobral
           <input type="text" id="marca" placeholder="ex.: a feira do bairro, o Rio Acaraú, o Arco">
           <span class="dica">Em branco, a IA sugere e marca [CONFERIR].</span></label>
-        <label>Recursos disponíveis (opcional)
+        <label>Recursos disponíveis
           <input type="text" id="recursos" placeholder="ex.: lousa, cópias, caixa de som"></label>
       </div>
-      <label>Seu nome (aparece no documento, opcional)
+      <label>Seu nome (aparece no documento)
         <input type="text" id="autor" placeholder="Prof.ª ..."></label>
     </div>
   </section>
@@ -100,10 +101,10 @@
 <script src="lib/docx.umd.js"></script>
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=4"></script>
-<script src="js/comum.js?v=4"></script>
-<script src="js/documento.js?v=4"></script>
-<script src="js/planejador.js?v=4"></script>
+<script src="js/bncc-data.js?v=5"></script>
+<script src="js/comum.js?v=5"></script>
+<script src="js/documento.js?v=5"></script>
+<script src="js/planejador.js?v=5"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
