@@ -8,6 +8,7 @@
     avaliacao: { nome: "Avaliação", desc: "Questões com gabarito comentado, matriz por habilidade e rubrica.", saidas: ["docx", "pdf"] },
     jogo_virtual: { nome: "Jogo virtual", desc: "Quiz ou jogo da memória para o projetor ou computador (arquivo HTML, funciona sem internet).", saidas: ["html"] },
     jogo_desplugado: { nome: "Jogo desplugado", desc: "Cartas ou trilha para imprimir e recortar, com regras.", saidas: ["pdf", "docx"] },
+    video: { nome: "Vídeo da aula", desc: "Vídeo ilustrado no Gemini Notebook e a proposta pedagógica para usá-lo: antes, durante (pausas) e depois.", saidas: ["docx", "pdf"] },
   };
 
   // resumo do plano que entra no pedido
@@ -59,6 +60,20 @@
     }),
     jogo_virtual_quiz: () => ({ titulo: "...", tipo: "quiz", instrucoes: "como jogar, em 2 frases", perguntas: [{ pergunta: "...", alternativas: ["...", "...", "...", "..."], correta: 0, feedback: "explicação curta da resposta certa" }] }),
     jogo_virtual_memoria: () => ({ titulo: "...", tipo: "memoria", instrucoes: "...", pares: [{ a: "palavra, conta ou pergunta", b: "par correspondente" }] }),
+    video: () => ({
+      titulo: "Proposta pedagógica do vídeo — ...",
+      publico: "para quem é o vídeo",
+      objetivo: "o que o vídeo ajuda a aprender (ligado à habilidade do plano)",
+      habilidade: "EF35LP03",
+      duracao_sugerida_min: 4,
+      roteiro_do_video: ["cena 1: ...", "cena 2: ...", "cena 3: ..."],
+      antes: { pergunta_disparadora: "...", combinados: "como a turma assiste (ex.: olhos na tela, guardar a pergunta)" },
+      durante: { pausas: [{ quando: "depois da cena ...", pergunta: "...", resposta_esperada: "..." }] },
+      depois: { atividade: "o que as crianças fazem sem IA, logo após o vídeo", verificacao: "como sei que aprenderam" },
+      apoio: "para quem tem mais dificuldade", desafio: "para quem quer ir além",
+      acessibilidade: ["legendas ligadas", "rever trechos", "descrever imagens em voz alta"],
+      cuidados: ["assistir inteiro antes da aula", "conferir fatos e o que aparece nas imagens", "nenhum estudante filmado ou citado"],
+    }),
     jogo_desplugado_cartas: () => ({ titulo: "...", tipo: "cartas", objetivo: "...", jogadores: "2 a 4 por grupo", materiais: ["cartas recortadas"], regras: ["passo 1", "passo 2"], cartas: [{ titulo: "Carta 1", texto: "pergunta ou desafio", resposta: "resposta esperada (fica no gabarito)" }], variacao_apoio: "...", variacao_desafio: "..." }),
     jogo_desplugado_trilha: () => ({ titulo: "...", tipo: "trilha", objetivo: "...", jogadores: "2 a 4", materiais: ["tabuleiro", "dado", "pinos", "cartas"], regras: ["..."], casas_especiais: [{ casa: 5, acao: "Pegue uma carta" }, { casa: 9, acao: "Volte 2 casas" }], cartas: [{ titulo: "Carta 1", texto: "pergunta ou desafio", resposta: "..." }], variacao_apoio: "...", variacao_desafio: "..." }),
   };
@@ -73,6 +88,7 @@
       jogo_virtual: op.sub === "memoria"
         ? `JOGO DA MEMÓRIA VIRTUAL com ${n || 8} pares (a carta A combina com a carta B: palavra e imagem descrita em texto, conta e resultado, pergunta e resposta). Textos curtos (até 8 palavras por carta).`
         : `QUIZ VIRTUAL com ${n || 10} perguntas de múltipla escolha (4 alternativas, uma correta, índice começando em 0), em ordem crescente de dificuldade, com feedback curto e encorajador. O professor projeta e a turma responde junta.`,
+      video: `PROPOSTA PEDAGÓGICA DE USO DE UM VÍDEO curto (cerca de ${n || 4} minutos), ${({ abertura: "para abrir a aula com a turma", revisao: "para retomar e revisar o conteúdo com a turma", familias: "para apresentar às famílias o que a turma vai aprender", professor: "para o professor estudar o tema antes da aula" })[op.sub || "abertura"]}. O vídeo será gerado pelo professor no Gemini Notebook a partir do plano; você escreve o roteiro sugerido (3 a 6 cenas) e como usar o vídeo na aula: antes, pausas com perguntas durante a exibição, atividade e verificação depois (sem IA para as crianças), apoio, desafio, acessibilidade e cuidados.`,
       jogo_desplugado: op.sub === "trilha"
         ? `JOGO DE TRILHA DESPLUGADO para imprimir: tabuleiro de 30 casas (você só define as casas especiais), ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples e variações de apoio e desafio.`
         : `JOGO DE CARTAS DESPLUGADO para imprimir e recortar: ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples para grupos, e variações de apoio e desafio.`,
@@ -121,6 +137,47 @@
       `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; alto contraste; nada de imagens assustadoras ou estereotipadas.`,
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral (se não tiver certeza, deixe de fora); nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" ? " As crianças não usam IA: a apresentação é do professor." : ""}`,
     ].join("\n");
+  };
+
+  E.PUBLICO_VIDEO = { abertura: "Abertura da aula (para a turma)", revisao: "Retomada ou revisão (para a turma)", familias: "Para as famílias", professor: "Para o professor estudar" };
+  E.pedidoNotebookVideo = function (plano, op) {
+    const etapa = E.etapaDoPlano(plano);
+    const idade = etapa === "EI" ? "crianças da Educação Infantil" : etapa === "AF" ? "estudantes dos Anos Finais" : "crianças dos Anos Iniciais";
+    const pub = op.sub || "abertura";
+    const foco = { abertura: `vídeo de abertura da aula, para ${idade}: apresente o tema com uma situação do cotidiano, faça 2 perguntas para a turma pensar (com uma pausa para o professor conversar) e termine convidando para a atividade`,
+      revisao: `vídeo de retomada para ${idade}: relembre as ideias principais com exemplos simples, faça 2 perguntas de revisão e termine com um desafio`,
+      familias: "vídeo para as famílias: conte o que as crianças vão aprender, por que isso importa e como a família pode ajudar em casa, sem jargão",
+      professor: "vídeo para o professor estudar: explique o conteúdo e as dificuldades comuns das crianças, com exemplos de como ensinar" }[pub];
+    return [
+      `Crie um resumo em vídeo (formato Vídeo Explicativo) a partir da fonte deste notebook (o plano de aula), em português do Brasil, com cerca de ${op.quantidade || 4} minutos.`,
+      `Foco: ${foco}.${op.extra ? " " + op.extra + "." : ""}`,
+      `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; narração calma e linguagem simples.`,
+      `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" && pub !== "familias" && pub !== "professor" ? " As crianças não usam IA: o vídeo é exibido e conduzido pelo professor." : ""}`,
+    ].join("\n");
+  };
+  // aceita "EF35LP03", "(EF35LP03) texto..." ou vários códigos: devolve código + texto oficial
+  E.textoHabilidades = function (h) {
+    const cods = [...new Set((String(h || "").match(/E[IF]\d{2}[A-Z]{2}\d{2}/g) || []))];
+    if (!cods.length) return String(h || "");
+    return cods.map((c) => { const of = E.porCodigo(c); return `(${c}) ${of ? of.t : "ATENÇÃO: código não encontrado na BNCC; confira"}`; }).join("\n");
+  };
+  E.videoParaDoc = function (v) {
+    const B = [{ t: "meta", rows: [["Para quem", v.publico || ""], ["Objetivo", v.objetivo || ""], ["Habilidade", E.textoHabilidades(v.habilidade)], ["Duração", (v.duracao_sugerida_min || "") + " min"]] }];
+    if ((v.roteiro_do_video || []).length) { B.push({ t: "h2", x: "Roteiro sugerido do vídeo" }); B.push({ t: "ol", items: v.roteiro_do_video }); }
+    const an = v.antes || {}, du = v.durante || {}, de = v.depois || {};
+    B.push({ t: "h2", x: "Antes do vídeo" });
+    B.push({ t: "box", cor: "azul", title: "Pergunta disparadora", x: an.pergunta_disparadora || "" });
+    if (an.combinados) B.push({ t: "p", x: "**Combinados:** " + an.combinados });
+    if ((du.pausas || []).length) { B.push({ t: "h2", x: "Durante: pausas para conversar" }); B.push({ t: "table", head: ["Quando pausar", "Pergunta", "Resposta esperada"], widths: [26, 40, 34], rows: du.pausas.map((x) => [x.quando || "", x.pergunta || "", x.resposta_esperada || ""]) }); }
+    B.push({ t: "h2", x: "Depois do vídeo" });
+    if (de.atividade) B.push({ t: "p", x: "**Atividade:** " + de.atividade });
+    if (de.verificacao) B.push({ t: "p", x: "**Como verifico:** " + de.verificacao });
+    if (v.apoio || v.desafio) B.push({ t: "box", cor: "verde", title: "Apoio e desafio", items: [v.apoio && "Apoio: " + v.apoio, v.desafio && "Desafio: " + v.desafio].filter(Boolean) });
+    if ((v.acessibilidade || []).length) { B.push({ t: "h3", x: "Acessibilidade" }); B.push({ t: "ul", items: v.acessibilidade }); }
+    B.push({ t: "box", cor: "amarelo", title: "Cuidados antes de exibir", items: (v.cuidados || []).concat(["O vídeo foi gerado com IA: assista inteiro, confira fatos e imagens e declare o uso da IA."]) });
+    B.push({ t: "h3", x: "Como gerar o vídeo" });
+    B.push({ t: "ol", items: ["Gemini Notebook (notebook.google.com) › Novo notebook › Texto copiado › cole o plano (botão \"Copiar o plano\" da Fábrica).", "Cole no chat o pedido do vídeo (botão \"Copiar o pedido do vídeo\"), confira o cartão e toque em Gerar.", "Quando ficar pronto, no Estúdio do notebook: ⋮ › Baixar."] });
+    return { titulo: v.titulo || "Proposta pedagógica do vídeo", subtitulo: "Estúdio do Professor — Fábrica de Artefatos", blocos: B };
   };
 
   // ---------- documentos (Word/PDF) ----------

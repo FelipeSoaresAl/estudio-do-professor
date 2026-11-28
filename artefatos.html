@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=12">
+<link rel="stylesheet" href="css/estilo.css?v=14">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -40,25 +40,25 @@
     <div class="corpo">
       <div class="tipos" id="tipos"></div>
       <div class="grade2" style="margin-top:14px">
-        <label id="lSub" hidden>Tipo de jogo
+        <label id="lSub" hidden><span id="rotSub">Tipo de jogo</span>
           <select id="sub"></select></label>
         <label>Quantidade <span class="dica" id="dQtd" style="display:inline"></span>
           <input type="number" id="qtd" min="2" max="30"></label>
       </div>
       <div class="box-notebook" id="boxNotebook" hidden>
-        <h3>Quer slides ilustrados? Use o Gemini Notebook</h3>
-        <p class="mini">Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.</p>
+        <h3 id="nbTitulo">Quer slides ilustrados? Use o Gemini Notebook</h3>
+        <p class="mini" id="nbDesc">Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.</p>
         <ol>
           <li>Toque em <b>Copiar o plano</b>, abra o Gemini Notebook, crie um <b>Novo notebook</b> › <b>Texto copiado</b> › cole › Inserir.</li>
-          <li>Volte, toque em <b>Copiar o pedido dos slides</b> e cole no chat do notebook. Confira o cartão e toque em <b>Gerar</b>.</li>
-          <li>Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.</li>
+          <li>Volte, toque no botão <b>2</b> e cole no chat do notebook. Confira o cartão e toque em <b>Gerar</b>.</li>
+          <li id="nbPasso3">Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.</li>
         </ol>
         <div class="acoes">
           <button class="btn btn-sec" id="copiaFonte" type="button">1. Copiar o plano</button>
           <button class="btn btn-sec" id="copiaNb" type="button">2. Copiar o pedido dos slides</button>
           <a class="btn btn-pri" href="https://notebook.google.com/" target="_blank" rel="noopener">Abrir o Gemini Notebook</a>
         </div>
-        <p class="mini">Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.</p>
+        <p class="mini" id="nbRodape">Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.</p>
       </div>
       <label>Algum pedido especial?
         <input type="text" id="extra" placeholder="ex.: use a feira do bairro como cenário; letras grandes para o 1º ano"></label>
@@ -105,16 +105,16 @@
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
 <script src="lib/pptxgen.bundle.js"></script>
-<script src="js/bncc-data.js?v=12"></script>
-<script src="js/comum.js?v=12"></script>
-<script src="js/documento.js?v=12"></script>
-<script src="js/artefatos.js?v=12"></script>
-<script src="js/jogos.js?v=12"></script>
+<script src="js/bncc-data.js?v=14"></script>
+<script src="js/comum.js?v=14"></script>
+<script src="js/documento.js?v=14"></script>
+<script src="js/artefatos.js?v=14"></script>
+<script src="js/jogos.js?v=14"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
-  const QTD = { slides: [10, "slides"], caderno: [4, "atividades"], avaliacao: [8, "questões"], jogo_virtual: [10, "perguntas ou pares"], jogo_desplugado: [18, "cartas"] };
-  const SUBS = { jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: [["cartas", "Cartas de perguntas e desafios"], ["trilha", "Trilha (tabuleiro + cartas)"]] };
+  const QTD = { video: [4, "minutos de vídeo"], slides: [10, "slides"], caderno: [4, "atividades"], avaliacao: [8, "questões"], jogo_virtual: [10, "perguntas ou pares"], jogo_desplugado: [18, "cartas"] };
+  const SUBS = { video: [["abertura", "Abertura da aula (para a turma)"], ["revisao", "Retomada ou revisão (para a turma)"], ["familias", "Para as famílias"], ["professor", "Para o professor estudar"]], jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: [["cartas", "Cartas de perguntas e desafios"], ["trilha", "Trilha (tabuleiro + cartas)"]] };
   $("#tipos").innerHTML = Object.entries(E.TIPOS).map(([k, t], i) => `<label class="tipo"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}><span><b>${t.nome}</b><br><span class="mini">${t.desc}</span></span></label>`).join("");
   let artefato = null, tipoMontado = null;
 
@@ -124,8 +124,14 @@
   const tipo = () => document.querySelector("input[name=tipo]:checked").value;
   function ajustaTipo() {
     const t = tipo(); const s = SUBS[t];
-    $("#boxNotebook").hidden = t !== "slides";
+    $("#boxNotebook").hidden = t !== "slides" && t !== "video";
+    $("#nbTitulo").textContent = t === "video" ? "Gere o vídeo no Gemini Notebook" : "Quer slides ilustrados? Use o Gemini Notebook";
+    $("#nbDesc").textContent = t === "video" ? "Na sua conta .edu, o Gemini Notebook cria um vídeo explicativo ilustrado a partir do plano. Abaixo, nas etapas 3 e 4, a Fábrica faz a proposta pedagógica: como usar o vídeo na aula." : "Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.";
+    $("#copiaNb").textContent = t === "video" ? "2. Copiar o pedido do vídeo" : "2. Copiar o pedido dos slides";
+    $("#nbPasso3").innerHTML = t === "video" ? "Em alguns minutos, o vídeo aparece no <b>Estúdio</b> do notebook: abra, assista inteiro e baixe (⋮)." : "Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.";
+    $("#nbRodape").textContent = t === "video" ? "Depois, siga as etapas 3 e 4 para a proposta pedagógica de uso do vídeo." : "Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.";
     $("#lSub").hidden = !s;
+    $("#rotSub").textContent = t === "video" ? "Para quem é o vídeo?" : "Tipo de jogo";
     if (s) { const v = $("#sub").value; $("#sub").innerHTML = s.map(([k, n]) => `<option value="${k}">${n}</option>`).join(""); if (s.some(([k]) => k === v)) $("#sub").value = v; }
     $("#dQtd").textContent = `(${QTD[t][1]})`;
     if (!$("#qtd").dataset.mexeu) $("#qtd").value = QTD[t][0];
@@ -164,7 +170,7 @@
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
   $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.fonteNotebook(p), ev.currentTarget, null).then((ok) => ok && E.toast("Plano copiado! No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
-  $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
+  $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(tipo() === "video" ? E.pedidoNotebookVideo(p, op()) : E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
 
   function detectar(a) {
     if (a.slides) return "slides";
@@ -172,6 +178,7 @@
     if (a.atividades) return "caderno";
     if (a.perguntas || a.pares) return "jogo_virtual";
     if (a.cartas) return "jogo_desplugado";
+    if (a.durante || a.roteiro_do_video) return "video";
     return tipo();
   }
   const btn = (id, cls, txt) => `<button class="btn ${cls}" id="${id}" type="button">${txt}</button>`;
@@ -192,6 +199,7 @@
       else if (tipoMontado === "caderno") { doc = E.cadernoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "avaliacao") { doc = E.avaliacaoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "jogo_desplugado") { doc = E.desplugadoParaDoc(artefato); B.innerHTML = btn("bPdf", "btn-rosa", "⬇ PDF para imprimir") + btn("bWord", "btn-sec", "⬇ Word (.docx)"); }
+      else if (tipoMontado === "video") { doc = E.videoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "jogo_virtual") { html = E.jogoHTML(artefato); B.innerHTML = btn("bJogo", "btn-pri", "▶ Jogar agora") + btn("bHtml", "btn-rosa", "⬇ Baixar o jogo (.html)"); }
       $("#preview").innerHTML = doc ? E.paraHTML(doc) : `<iframe title="Jogo" style="width:100%;height:540px;border:0;border-radius:12px" sandbox="allow-scripts"></iframe>`;
       if (html) $("#preview iframe").srcdoc = html;

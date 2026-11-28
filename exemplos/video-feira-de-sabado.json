@@ -1,0 +1,56 @@
+{
+ "titulo": "Proposta pedagógica do vídeo — Causos da Feira de Sábado: Lendo com Fluência e Descobrindo o Assunto Principal",
+ "publico": "Estudantes do 3º ano do Ensino Fundamental da rede pública de Sobral-CE.",
+ "objetivo": "Apoiar a turma a ler silenciosamente e em voz alta causos curtos sobre a feira de sábado do bairro, respeitando as pausas da pontuação para ganhar ritmo e fluência, e a identificar a ideia central da história em uma frase curta ou título.",
+ "habilidade": "(EF35LP01) Ler e compreender, silenciosamente e, em seguida, em voz alta, com autonomia e fluência, textos curtos com nível de textualidade adequado. | (EF35LP03) Identificar a ideia central do texto, demonstrando compreensão global.",
+ "duracao_sugerida_min": 4,
+ "roteiro_do_video": [
+  "Cena 1 (0:00–0:45) — Chegando à feira de sábado: Ilustrações animadas de uma feira livre de bairro em Sobral-CE, mostrando barracas de cheiro-verde, rapadura, tapioca e frutas da estação do semiárido [CONFERIR]. O narrador cumprimenta a turma, destaca o movimento das famílias trocando notícias e apresenta a missão da aula: ler causos curtos com bom ritmo e descobrir o assunto principal.",
+  "Cena 2 (0:45–1:40) — O causo lido correndo: Aparece na tela um causo curto em letra grande sobre um feirante cuja bacia de frutas virou e os vizinhos ajudaram a recolher rindo. Primeiro, o narrador lê tudo depressa, sem parar nas vírgulas nem nos pontos finais, deixando a história embolada. Um ícone de alerta sinaliza que faltou respeitar a pontuação.",
+  "Cena 3 (1:40–2:35) — Lendo com ritmo e pontuação: O mesmo causo volta à tela com vírgulas, pontos finais e pontos de exclamação destacados em cor viva. O narrador convida a turma a acompanhar uma leitura silenciosa rápida e, em seguida, lê em voz alta com calma, respirando nas pausas e variando a entonação, mostrando como o sentido fica claro.",
+  "Cena 4 (2:35–3:25) — Detetive da ideia central: Uma lupa animada percorre o texto. O narrador explica que encontrar a ideia central é responder em uma frase curta do que a história trata no todo, sem se prender a um único detalhe. Na tela, compara duas frases: uma sobre um detalhe solto ('A bacia era azul') e outra que resume a história ('A ajuda divertida dos vizinhos quando as frutas caíram na feira'), destacando a segunda.",
+  "Cena 5 (3:25–4:00) — Hora do papel e do lápis: A animação volta para a feira com um cartão em branco na tela. O narrador convida a turma a desligar a tela e partir para a prática na sala: ler em duplas os causos da comunidade com fluência e registrar a ideia central nos cartões de síntese."
+ ],
+ "antes": {
+  "pergunta_disparadora": "Quem já acompanhou a família na feira de sábado do bairro para comprar cheiro-verde, tapioca, rapadura ou frutas e ouviu uma boa história por lá? O que ajuda a gente a entender melhor um causo quando alguém lê em voz alta?",
+  "combinados": "Organizar a turma de frente para a tela ou TV; combinar olhos atentos ao texto exibido, escuta em silêncio durante a narração e levantar a mão para falar apenas nos momentos de pausa combinados pelo professor."
+ },
+ "durante": {
+  "pausas": [
+   {
+    "quando": "Depois da Cena 2 (1:40)",
+    "pergunta": "Vocês conseguiram entender bem o causo quando o narrador leu correndo? O que faltou nessa leitura?",
+    "resposta_esperada": "Ficou confuso porque ele leu rápido demais, sem parar nas vírgulas e nos pontos e sem variar o tom de voz."
+   },
+   {
+    "quando": "Depois da Cena 3 (2:35)",
+    "pergunta": "O que mudou quando o narrador respeitou a pontuação? Vamos ler juntos, em voz alta, a última frase que aparece na tela?",
+    "resposta_esperada": "A história ficou mais clara e divertida; a turma realiza a leitura coletiva acompanhando o ritmo, as pausas e a entonação final."
+   },
+   {
+    "quando": "Depois da Cena 4 (3:25)",
+    "pergunta": "Antes de conferir a resposta final, qual das duas frases na tela mostra a ideia central do causo e por quê?",
+    "resposta_esperada": "A frase sobre a ajuda divertida dos vizinhos quando as frutas caíram, porque resume o assunto principal da história inteira e não apenas um detalhe pequeno."
+   }
+  ]
+ },
+ "depois": {
+  "atividade": "Sem uso de telas ou IA pelas crianças, distribuir cópias impressas de um causo curto sobre a feira de sábado do bairro. Em duplas, os estudantes fazem primeiro a leitura silenciosa acompanhando com o dedo, marcam com lápis de cor as vírgulas e os pontos finais e ensaiam a leitura em voz alta (alternando frases ou em pequeno jogral). Depois, cada dupla escreve em um cartão de síntese de papel simples uma frase curta ou título que resuma a ideia central do causo e compartilha com a turma na lousa.",
+  "verificacao": "Observação direta da leitura em voz alta nas duplas e no jogral (ritmo, entonação e respeito às pausas da pontuação) combinada à leitura dos cartões de síntese e às justificativas orais, verificando se a turma identificou a ideia central em vez de copiar apenas detalhes isolados."
+ },
+ "apoio": "Para estudantes que ainda estão consolidando a fluência leitora, oferecer o causo impresso em fonte ampliada com marcas discretas de pausa (uma barra nas vírgulas e duas nos pontos finais), organizar duplas colaborativas para leitura compartilhada ou em eco e disponibilizar duas opções curtas na lousa para apoiar a escolha da ideia central antes do registro no cartão.",
+ "desafio": "Para estudantes que leem com autonomia e identificam a ideia central rapidamente, propor que criem um segundo título criativo para o causo, expliquem oralmente por que certos detalhes não são a ideia principal ou ensaiem uma leitura expressiva diferenciando a voz do narrador e dos personagens da feira.",
+ "acessibilidade": [
+  "Manter as legendas em português ativadas, com fonte legível e bom contraste durante toda a exibição.",
+  "Descrever em voz alta as imagens da feira, os gestos da animação e os sinais de pontuação destacados para estudantes com baixa visão ou que precisam de apoio auditivo.",
+  "Rever a Cena 3 se a turma precisar observar novamente o ritmo das pausas antes de praticar no papel.",
+  "Entregar o causo exibido no vídeo também em folha impressa com letra ampliada e bom espaçamento entre linhas."
+ ],
+ "cuidados": [
+  "Assistir ao vídeo inteiro gerado no Gemini Notebook antes da aula para checar clareza do áudio, velocidade da fala e alinhamento entre texto na tela e narração.",
+  "Conferir todas as informações, produtos típicos e imagens geradas para assegurar fidelidade ao contexto da feira livre de Sobral-CE e do semiárido [CONFERIR], evitando distorções ou estereótipos.",
+  "Garantir que nenhum estudante ou familiar seja filmado, fotografado, citado pelo nome ou tenha dados pessoais inseridos na ferramenta.",
+  "Manter a IA restrita exclusivamente ao planejamento do professor: as crianças não utilizam IA generativa em nenhuma etapa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22 [CONFERIR]).",
+  "Preparar o causo escrito na lousa e em cópias impressas como alternativa imediata caso falte energia elétrica, som ou projetor na escola."
+ ]
+}
