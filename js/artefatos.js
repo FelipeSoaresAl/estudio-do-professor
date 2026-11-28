@@ -102,7 +102,7 @@
 
   // ---------- documentos (Word/PDF) ----------
   E.cadernoParaDoc = function (c) {
-    const B = [{ t: "meta", rows: [["Nome", "______________________________________"], ["Data", "____/____/______"]] }];
+    const B = [{ t: "aluno", campos: ["Nome", "Data"] }];
     if (c.apresentacao) B.push({ t: "box", cor: "azul", x: c.apresentacao });
     (c.atividades || []).forEach((a) => {
       B.push({ t: "h2", x: `Atividade ${a.numero || ""} — ${a.titulo || ""}` });
@@ -122,7 +122,7 @@
   };
 
   E.avaliacaoParaDoc = function (a) {
-    const B = [{ t: "meta", rows: [["Nome", "______________________________________"], ["Turma", "__________"], ["Data", "____/____/______"]] }];
+    const B = [{ t: "aluno", campos: ["Nome", "Turma", "Data"] }];
     if (a.instrucoes) B.push({ t: "box", cor: "azul", x: a.instrucoes });
     (a.questoes || []).forEach((q) => {
       B.push({ t: "h3", x: `Questão ${q.numero || ""}` });

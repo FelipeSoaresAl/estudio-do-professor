@@ -50,6 +50,9 @@
         out.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ children: [new TableCell({ children: linhas, shading: { type: ShadingType.CLEAR, color: "auto", fill: FUNDO[b.cor] || FUNDO.azul }, margins: { top: 120, bottom: 120, left: 160, right: 160 } })] })] }));
         out.push(par("", { after: 60 }));
       } else if (b.t === "lines") for (let k = 0; k < (b.n || 3); k++) out.push(new Paragraph({ children: [run(" ")], border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "94A3B8" } }, spacing: { after: 200 } }));
+      else if (b.t === "aluno") {
+        (b.campos || ["Nome"]).forEach((c) => out.push(new Paragraph({ children: [run(c + ":", { size: 28, b: true, cor: COR.navy })], border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: "64748B" } }, spacing: { before: 120, after: 280 } })));
+      }
       else if (b.t === "pb") out.push(new Paragraph({ children: [new PageBreak()] }));
       else if (b.t === "cards") {
         const cols = b.cols || 2, rows = [];
@@ -91,6 +94,10 @@
         if (b.items && b.items.length) st.push({ ul: b.items.map(rich) });
         c.push({ table: { widths: ["*"], body: [[{ stack: st, fillColor: hex(FUNDO[b.cor] || FUNDO.azul), margin: [6, 6, 6, 6] }]] }, layout: "noBorders", margin: [0, 2, 0, 10], unbreakable: true });
       } else if (b.t === "lines") for (let k = 0; k < (b.n || 3); k++) c.push({ canvas: [{ type: "line", x1: 0, y1: 16, x2: 515, y2: 16, lineWidth: 0.6, lineColor: "#94A3B8" }] });
+      else if (b.t === "aluno") {
+        const cs = b.campos || ["Nome"];
+        c.push({ table: { widths: cs.map((x) => (/Nome/.test(x) ? "*" : 120)), body: [cs.map((x) => ({ stack: [{ text: x + ":", bold: true, fontSize: 13, color: hex(COR.navy) }, { text: " ", fontSize: 22 }] }))] }, layout: { hLineWidth: (i) => (i === 1 ? 1.2 : 0), vLineWidth: () => 0, hLineColor: () => "#64748B", paddingLeft: () => 0, paddingRight: () => 14 }, margin: [0, 2, 0, 16] });
+      }
       else if (b.t === "pb") c.push({ text: "", pageBreak: "after" });
       else if (b.t === "cards") {
         const cols = b.cols || 2, body = [];
@@ -131,6 +138,7 @@
       else if (b.t === "table") h += `<div class="tbl"><table>${b.head ? `<tr>${b.head.map((x) => `<th>${s(x)}</th>`).join("")}</tr>` : ""}${b.rows.map((r) => `<tr>${r.map((x) => `<td>${rich(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
       else if (b.t === "box") h += `<div class="box ${b.cor || "azul"}">${b.title ? `<b>${s(b.title)}</b>` : ""}${b.x ? `<p>${rich(b.x)}</p>` : ""}${b.items ? `<ul>${b.items.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>` : ""}</div>`;
       else if (b.t === "lines") h += `<div class="linhas">${"<span></span>".repeat(b.n || 3)}</div>`;
+      else if (b.t === "aluno") h += `<div class="aluno">${(b.campos || ["Nome"]).map((x) => `<span><b>${s(x)}:</b></span>`).join("")}</div>`;
       else if (b.t === "pb") h += `<hr class="pb">`;
       else if (b.t === "cards") h += `<div class="cards c${b.cols || 2}">${b.cards.map((x) => `<div class="card"><b>${s(x.titulo || "")}</b><p>${rich(x.texto || "")}</p>${x.rodape ? `<small>${s(x.rodape)}</small>` : ""}</div>`).join("")}</div>`;
     }
