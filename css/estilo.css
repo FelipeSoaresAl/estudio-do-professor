@@ -6,6 +6,7 @@
   --f-tit: "Montserrat", system-ui, sans-serif; --f-txt: "Open Sans", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; margin: 0; font-family: var(--f-txt); font-size: 16px; line-height: 1.55; color: var(--texto); background: var(--papel); }
 img { max-width: 100%; display: block; }

@@ -115,52 +115,52 @@
 
   // ---------- componente de seleção de habilidades ----------
   // monta, dentro de 'raiz', os campos etapa/ano/componente/busca e a lista com checkboxes
+  E.TURMAS = [
+    ["Educação Infantil", [["EI:0", "Bebês (0 a 1 ano e 6 meses)"], ["EI:1", "Crianças bem pequenas (1a7m a 3a11m)"], ["EI:2", "Crianças pequenas (4 e 5 anos)"]]],
+    ["Ensino Fundamental — Anos Iniciais", [1, 2, 3, 4, 5].map((a) => ["AI:" + a, a + "º ano"])],
+    ["Ensino Fundamental — Anos Finais", [6, 7, 8, 9].map((a) => ["AF:" + a, a + "º ano"])],
+  ];
+  // monta, dentro de 'raiz', turma / componente / busca e a lista com checkboxes
   E.seletorBNCC = function (raiz, aoMudar) {
     raiz.innerHTML = `
       <div class="grade2">
-        <label>Etapa
-          <select data-k="etapa">
-            <option value="AI" selected>Anos Iniciais (1º ao 5º ano)</option>
-            <option value="EI">Educação Infantil</option>
-            <option value="AF">Anos Finais (6º ao 9º ano)</option>
-          </select></label>
-        <label data-ano>Ano
-          <select data-k="ano"></select></label>
-        <label data-faixa hidden>Faixa etária
-          <select data-k="faixa">${E.FAIXAS_EI.map((f) => `<option>${f}</option>`).join("")}</select></label>
+        <label>Turma
+          <select data-k="turma">${E.TURMAS.map(([g, ops]) => `<optgroup label="${g}">${ops.map(([v, n]) => `<option value="${v}"${v === "AI:1" ? " selected" : ""}>${n}</option>`).join("")}</optgroup>`).join("")}</select></label>
         <label><span data-rot-comp>Componente</span>
           <select data-k="comp"></select></label>
       </div>
       <label>Buscar por palavra ou código
-        <input data-k="busca" type="search" placeholder="ex.: leitura, fração, EF03MA01"></label>
-      <p class="mini" data-cont></p>
+        <input data-k="busca" type="search" placeholder="ex.: leitura, fração, EF03MA01" autocomplete="off"></label>
+      <p class="mini" data-cont aria-live="polite"></p>
       <div class="lista-habs" data-lista></div>
-      <div class="escolhidas" data-escolhidas></div>`;
+      <div class="escolhidas" data-escolhidas aria-live="polite"></div>`;
     const st = { sel: new Map(), pronto: false };
     const g = (k) => E.$(`[data-k="${k}"]`, raiz);
-    function anos() {
-      const et = g("etapa").value;
-      const lista = et === "AI" ? [1, 2, 3, 4, 5] : [6, 7, 8, 9];
-      g("ano").innerHTML = lista.map((a) => `<option value="${a}">${a}º ano</option>`).join("");
-      E.$("[data-ano]", raiz).hidden = et === "EI";
-      E.$("[data-faixa]", raiz).hidden = et !== "EI";
-      E.$("[data-rot-comp]", raiz).textContent = et === "EI" ? "Campo de experiência" : "Componente";
-      g("comp").innerHTML = `<option value="">Todos</option>` + E.componentes(et).map((c) => `<option>${c}</option>`).join("");
+    const partes = () => { const [et, n] = g("turma").value.split(":"); return { etapa: et, n: +n }; };
+    function componentes() {
+      const { etapa } = partes(), atual = g("comp").value;
+      E.$("[data-rot-comp]", raiz).textContent = etapa === "EI" ? "Campo de experiência" : "Componente";
+      const lista = E.componentes(etapa);
+      g("comp").innerHTML = `<option value="">Todos</option>` + lista.map((c) => `<option>${c}</option>`).join("");
+      if (lista.includes(atual)) g("comp").value = atual;
+    }
+    function filtro() {
+      const { etapa, n } = partes();
+      return { etapa, ano: etapa === "EI" ? "" : n, faixa: etapa === "EI" ? E.FAIXAS_EI[n] : "", comp: g("comp").value, busca: g("busca").value };
     }
     function lista() {
-      const f = { etapa: g("etapa").value, ano: g("ano").value, faixa: g("faixa").value, comp: g("comp").value, busca: g("busca").value };
-      const r = E.filtrar(f);
-      E.$("[data-cont]", raiz).textContent = `${r.length} habilidade(s) encontrada(s). Marque de 1 a 4.`;
+      const r = E.filtrar(filtro());
+      E.$("[data-cont]", raiz).textContent = r.length ? `${r.length} encontrada(s). Marque de 1 a 4.` : "Nenhuma encontrada. Tente outra palavra ou escolha \"Todos\".";
       E.$("[data-lista]", raiz).innerHTML = r.slice(0, 120).map((h) => `
         <label class="hab"><input type="checkbox" value="${h.c}" ${st.sel.has(h.c) ? "checked" : ""}>
           <span><b>${h.c}</b> <small>${E.esc(h.comp)}</small><br>${E.esc(h.t)}</span></label>`).join("") +
-        (r.length > 120 ? `<p class="mini">Mostrando 120. Refine a busca.</p>` : "");
+        (r.length > 120 ? `<p class="mini" style="padding:8px 12px">Mostrando 120. Use a busca para achar mais rápido.</p>` : "");
     }
     function escolhidas() {
       const v = [...st.sel.values()];
       E.$("[data-escolhidas]", raiz).innerHTML = v.length
-        ? `<b>Escolhidas (${v.length}):</b> ` + v.map((h) => `<span class="chip">${h.c} <button type="button" data-tira="${h.c}" aria-label="remover">×</button></span>`).join(" ")
-        : "";
+        ? `<b>Escolhidas (${v.length}):</b> ` + v.map((h) => `<span class="chip">${h.c} <button type="button" data-tira="${h.c}" aria-label="remover ${h.c}">×</button></span>`).join(" ")
+        : `<span class="mini">Nenhuma habilidade escolhida ainda.</span>`;
       st.pronto && aoMudar && aoMudar(api);
     }
     raiz.addEventListener("change", (ev) => {
@@ -169,7 +169,7 @@
         if (t.checked) st.sel.set(t.value, E.porCodigo(t.value)); else st.sel.delete(t.value);
         escolhidas(); return;
       }
-      if (t.dataset.k === "etapa") { anos(); }
+      if (t.dataset.k === "turma") componentes();
       lista();
       st.pronto && aoMudar && aoMudar(api);
     });
@@ -179,20 +179,21 @@
       if (c) { st.sel.delete(c); lista(); escolhidas(); }
     });
     const api = {
-      etapa: () => g("etapa").value,
-      ano: () => g("ano").value,
-      faixa: () => g("faixa").value,
+      etapa: () => partes().etapa,
+      ano: () => (partes().etapa === "EI" ? "" : String(partes().n)),
+      faixa: () => (partes().etapa === "EI" ? E.FAIXAS_EI[partes().n] : ""),
+      turmaValor: () => g("turma").value,
       escolhidas: () => [...st.sel.values()],
       definir: (o) => {
-        if (o.etapa) { g("etapa").value = o.etapa; anos(); }
-        if (o.ano) g("ano").value = o.ano;
-        if (o.faixa) g("faixa").value = o.faixa;
+        let v = o.turma;
+        if (!v && o.etapa) v = o.etapa === "EI" ? "EI:" + Math.max(0, E.FAIXAS_EI.indexOf(o.faixa)) : o.etapa + ":" + (o.ano || (o.etapa === "AF" ? 6 : 1));
+        if (v && g("turma").querySelector(`option[value="${v}"]`)) { g("turma").value = v; componentes(); }
         (o.habs || []).forEach((c) => { const h = E.porCodigo(c); if (h) st.sel.set(h.c, h); });
         lista(); escolhidas();
       },
-      turmaTexto: () => g("etapa").value === "EI" ? "Educação Infantil — " + g("faixa").value : `${g("ano").value}º ano do Ensino Fundamental`,
+      turmaTexto: () => { const { etapa, n } = partes(); return etapa === "EI" ? "Educação Infantil — " + E.FAIXAS_EI[n] : `${n}º ano do Ensino Fundamental`; },
     };
-    anos(); lista(); escolhidas();
+    componentes(); lista(); escolhidas();
     st.pronto = true;
     return api;
   };
