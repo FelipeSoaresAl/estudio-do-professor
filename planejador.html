@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E293B">
+<title>Planejador BNCC — Estúdio do Professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><span class="selo">✦</span>Estúdio do Professor</a>
+  <nav><a href="planejador.html" aria-current="page">Planejador</a><a href="artefatos.html">Artefatos</a><a class="so-desk" href="index.html#como">Como usar</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="app-cab">
+    <h1>Planejador BNCC</h1>
+    <p>Plano de ensino com sequência de aulas, habilidades oficiais da BNCC e as boas práticas do curso. Você escolhe, o Gemini escreve, você revisa e baixa em Word e PDF.</p>
+  </div>
+
+  <section class="etapa" id="e1">
+    <header><span class="n">1</span><h2>Turma e habilidades da BNCC</h2></header>
+    <div class="corpo"><div id="seletor"></div></div>
+  </section>
+
+  <section class="etapa" id="e2">
+    <header><span class="n">2</span><h2>O seu contexto</h2></header>
+    <div class="corpo">
+      <div class="grade2">
+        <label>Componente(s) que você vai trabalhar
+          <input type="text" id="comps" placeholder="ex.: Língua Portuguesa e Matemática">
+          <span class="dica">Polivalente? Pode juntar mais de um.</span></label>
+        <label>Tema
+          <input type="text" id="tema" placeholder="ex.: histórias das famílias do bairro"></label>
+        <label>Número de aulas
+          <select id="naulas"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+        <label>Duração de cada aula (min)
+          <select id="duracao"><option>40</option><option selected>50</option><option>60</option><option>90</option><option>100</option></select></label>
+      </div>
+      <label>A turma, de forma geral
+        <textarea id="perfil" rows="2" placeholder="ex.: 28 crianças, níveis de leitura bem diferentes, gostam de jogos"></textarea>
+        <span class="dica">Sem nomes, laudos ou notas. Descreva o grupo, não as pessoas.</span></label>
+      <label>A necessidade ou o interesse que move este plano
+        <textarea id="necessidade" rows="2" placeholder="ex.: parte da turma lê palavra por palavra e não consegue dizer do que o texto trata"></textarea></label>
+      <div class="grade2">
+        <label>Marca de Sobral (opcional)
+          <input type="text" id="marca" placeholder="ex.: a feira do bairro, o Rio Acaraú, o Arco">
+          <span class="dica">Em branco, a IA sugere e marca [CONFERIR].</span></label>
+        <label>Recursos disponíveis (opcional)
+          <input type="text" id="recursos" placeholder="ex.: lousa, cópias, caixa de som"></label>
+      </div>
+      <label>Seu nome (aparece no documento, opcional)
+        <input type="text" id="autor" placeholder="Prof.ª ..."></label>
+    </div>
+  </section>
+
+  <section class="etapa" id="e3">
+    <header><span class="n">3</span><h2>Leve o pedido ao Gemini</h2></header>
+    <div class="corpo">
+      <div id="av3" class="aviso info" hidden></div>
+      <div class="passo-gemini">
+        <button class="btn btn-pri" id="copiar" type="button">📋 Copiar o pedido</button>
+        <a class="btn btn-sec" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ Abrir o Gemini</a>
+      </div>
+      <p class="mini">No Gemini (conta .edu): <b>Nova conversa</b> › cole › envie. Ele responde com um bloco de código: toque em <b>copiar</b> no canto do bloco e volte aqui.</p>
+      <details class="saiba"><summary>Ver o pedido completo</summary><pre class="pedido" id="pedido"></pre></details>
+    </div>
+  </section>
+
+  <section class="etapa" id="e4">
+    <header><span class="n">4</span><h2>Cole a resposta e baixe o plano</h2></header>
+    <div class="corpo">
+      <label>Resposta do Gemini
+        <textarea id="resposta" rows="6" placeholder="Cole aqui o bloco de código que o Gemini devolveu"></textarea></label>
+      <div class="acoes"><button class="btn btn-pri" id="montar" type="button">Montar o plano</button><button class="btn btn-sec" id="carregar" type="button">Abrir arquivo .json</button></div>
+      <input type="file" id="arquivo" accept=".json,application/json,text/plain" hidden>
+      <div id="av4" hidden></div>
+      <div id="saida" hidden>
+        <div class="acoes">
+          <button class="btn btn-pri" id="bWord" type="button">⬇ Word (.docx)</button>
+          <button class="btn btn-rosa" id="bPDF" type="button">⬇ PDF</button>
+          <a class="btn btn-verde" href="artefatos.html?de=plano">Criar artefatos com este plano ➜</a>
+        </div>
+        <div class="preview" id="preview"></div>
+        <div class="acoes"><button class="btn btn-sec" id="bJSON" type="button">Guardar os dados (.json)</button></div>
+        <p class="mini">Revise antes de usar: confira os itens [CONFERIR], ajuste a linguagem para a sua turma e registre o que mudou no fim do documento.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="wrap">
+  <img class="logos" src="img/logos.png" alt="Guarda Chuva, EDUFORMA e Prefeitura de Sobral">
+  <p>Educação 4.0: Formação Docente e IA • Secretaria da Educação de Sobral. A IA sugere; quem decide, revisa e assina é o professor.</p>
+</div></footer>
+
+<script src="lib/FileSaver.min.js"></script>
+<script src="lib/docx.umd.js"></script>
+<script src="lib/pdfmake.min.js"></script>
+<script src="lib/vfs_fonts.js"></script>
+<script src="js/bncc-data.js?v=1"></script>
+<script src="js/comum.js?v=1"></script>
+<script src="js/documento.js?v=1"></script>
+<script src="js/planejador.js?v=1"></script>
+<script>
+(function () {
+  const E = Estudio, $ = E.$;
+  const campos = ["comps", "tema", "naulas", "duracao", "perfil", "necessidade", "marca", "recursos", "autor", "resposta"];
+  let plano = null;
+
+  const sel = E.seletorBNCC($("#seletor"), atualizar);
+  // restaura o que o professor já tinha preenchido (ao voltar do Gemini)
+  const salvo = E.recuperar("planejador") || {};
+  campos.forEach((k) => { if (salvo[k] != null) $("#" + k).value = salvo[k]; });
+  if (salvo.etapa) sel.definir({ etapa: salvo.etapa, ano: salvo.ano, faixa: salvo.faixa, habs: salvo.habs });
+  campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
+  campos.forEach((k) => $("#" + k).addEventListener("change", atualizar));
+
+  function dados() {
+    return {
+      etapa: sel.etapa(), turma: sel.turmaTexto(), habilidades: sel.escolhidas(),
+      comps: $("#comps").value.trim(), tema: $("#tema").value.trim(), nAulas: $("#naulas").value, duracao: $("#duracao").value,
+      perfil: $("#perfil").value.trim(), necessidade: $("#necessidade").value.trim(), marca: $("#marca").value.trim(), recursos: $("#recursos").value.trim(),
+    };
+  }
+  function atualizar() {
+    const d = dados();
+    const st = { etapa: d.etapa, ano: sel.ano(), faixa: sel.faixa(), habs: d.habilidades.map((h) => h.c) };
+    campos.forEach((k) => (st[k] = $("#" + k).value));
+    E.guardar("planejador", st);
+    const falta = [];
+    if (!d.habilidades.length) falta.push("marque pelo menos 1 habilidade (etapa 1)");
+    if (d.habilidades.length > 4) falta.push("use no máximo 4 habilidades");
+    if (!d.tema) falta.push("escreva o tema (etapa 2)");
+    const av = $("#av3");
+    if (falta.length) { E.aviso(av, "atencao", "Antes de copiar: " + falta.join("; ") + "."); $("#copiar").disabled = true; }
+    else { av.hidden = true; $("#copiar").disabled = false; }
+    $("#pedido").textContent = E.pedidoPlano(d);
+  }
+  $("#copiar").onclick = (ev) => E.copiar($("#pedido").textContent, ev.currentTarget);
+
+  function montar(texto) {
+    const av = $("#av4");
+    try {
+      plano = E.lerJSON(texto);
+      const pedidos = sel.escolhidas().map((h) => h.c);
+      const cc = E.conferirCodigos(plano, pedidos);
+      let msg = `<b>Plano montado.</b> ${(plano.aulas || []).length} aula(s).`;
+      let tipo = "ok";
+      if (cc.inexistentes.length) { tipo = "erro"; msg += `<br>⚠ Código(s) que <b>não existem</b> na BNCC: ${cc.inexistentes.join(", ")}. Peça ao Gemini para corrigir.`; }
+      if (cc.foraDaLista.length) { tipo = tipo === "erro" ? "erro" : "atencao"; msg += `<br>Atenção: o Gemini usou habilidade(s) que você não escolheu: ${cc.foraDaLista.join(", ")}. Confira se faz sentido.`; }
+      E.aviso(av, tipo, msg);
+      const doc = E.planoParaDoc(plano, $("#autor").value.trim());
+      $("#preview").innerHTML = E.paraHTML(doc);
+      $("#saida").hidden = false;
+      E.guardar("ultimoPlano", plano);
+      $("#saida").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) { E.aviso(av, "erro", e.message); $("#saida").hidden = true; }
+  }
+  $("#montar").onclick = () => montar($("#resposta").value);
+  $("#carregar").onclick = () => $("#arquivo").click();
+  $("#arquivo").onchange = async (ev) => { const f = ev.target.files[0]; if (f) { const t = await f.text(); $("#resposta").value = t; montar(t); } };
+  const doc = () => E.planoParaDoc(plano, $("#autor").value.trim());
+  $("#bWord").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraWord(doc()), E.nomeArquivo(plano.titulo, "docx")); } finally { b.disabled = false; } };
+  $("#bPDF").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraPDF(doc()), E.nomeArquivo(plano.titulo, "pdf")); } finally { b.disabled = false; } };
+  $("#bJSON").onclick = () => E.baixar(new Blob([JSON.stringify(plano, null, 2)], { type: "application/json" }), E.nomeArquivo(plano.titulo, "json"));
+  atualizar();
+  if ($("#resposta").value.trim()) { try { plano = E.lerJSON($("#resposta").value); montar($("#resposta").value); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

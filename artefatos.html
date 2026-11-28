@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E293B">
+<title>Fábrica de Artefatos — Estúdio do Professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><span class="selo">✦</span>Estúdio do Professor</a>
+  <nav><a href="planejador.html">Planejador</a><a href="artefatos.html" aria-current="page">Artefatos</a><a class="so-desk" href="index.html#como">Como usar</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="app-cab">
+    <h1>Fábrica de Artefatos</h1>
+    <p>Do plano de aula aos materiais da sala: slides, caderno de atividades, avaliação, jogo virtual e jogo desplugado, todos com o mesmo fio condutor do plano.</p>
+  </div>
+
+  <section class="etapa" id="e1">
+    <header><span class="n">1</span><h2>O plano de aula</h2></header>
+    <div class="corpo">
+      <div id="avPlano" hidden></div>
+      <label>Cole o seu plano
+        <textarea id="planoTxt" rows="5" placeholder="Cole o plano (texto de qualquer plano seu, ou os dados .json do Planejador)"></textarea>
+        <span class="dica">Veio do Planejador? Ele já aparece aqui sozinho. Sem dados pessoais de estudantes.</span></label>
+      <div class="acoes"><button class="btn btn-sec" id="usarUltimo" type="button">Usar o último plano do Planejador</button><button class="btn btn-sec" id="abrirPlano" type="button">Abrir arquivo .json</button></div>
+      <input type="file" id="arqPlano" accept=".json,application/json,text/plain" hidden>
+    </div>
+  </section>
+
+  <section class="etapa" id="e2">
+    <header><span class="n">2</span><h2>Qual artefato?</h2></header>
+    <div class="corpo">
+      <div class="tipos" id="tipos"></div>
+      <div class="grade2" style="margin-top:14px">
+        <label id="lSub" hidden>Tipo de jogo
+          <select id="sub"></select></label>
+        <label>Quantidade <span class="dica" id="dQtd" style="display:inline"></span>
+          <input type="number" id="qtd" min="2" max="30"></label>
+      </div>
+      <label>Algum pedido especial? (opcional)
+        <input type="text" id="extra" placeholder="ex.: use a feira do bairro como cenário; letras grandes para o 1º ano"></label>
+    </div>
+  </section>
+
+  <section class="etapa" id="e3">
+    <header><span class="n">3</span><h2>Leve o pedido ao Gemini</h2></header>
+    <div class="corpo">
+      <div id="av3" class="aviso info" hidden></div>
+      <div class="passo-gemini">
+        <button class="btn btn-pri" id="copiar" type="button">📋 Copiar o pedido</button>
+        <a class="btn btn-sec" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ Abrir o Gemini</a>
+      </div>
+      <p class="mini">Dica: use a mesma conversa do plano, se ainda estiver aberta. O Gemini responde com um bloco de código: toque em <b>copiar</b> e volte aqui.</p>
+      <details class="saiba"><summary>Ver o pedido completo</summary><pre class="pedido" id="pedido"></pre></details>
+    </div>
+  </section>
+
+  <section class="etapa" id="e4">
+    <header><span class="n">4</span><h2>Cole a resposta e baixe</h2></header>
+    <div class="corpo">
+      <label>Resposta do Gemini
+        <textarea id="resposta" rows="6" placeholder="Cole aqui o bloco de código"></textarea></label>
+      <div class="acoes"><button class="btn btn-pri" id="montar" type="button">Montar o artefato</button><button class="btn btn-sec" id="abrirResp" type="button">Abrir arquivo .json</button></div>
+      <input type="file" id="arqResp" accept=".json,application/json,text/plain" hidden>
+      <div id="av4" hidden></div>
+      <div id="saida" hidden>
+        <div class="acoes" id="botoes"></div>
+        <div class="preview" id="preview"></div>
+        <p class="mini">Revise antes de usar com a turma: linguagem, tempo, os itens [CONFERIR] e o gabarito.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="wrap">
+  <img class="logos" src="img/logos.png" alt="Guarda Chuva, EDUFORMA e Prefeitura de Sobral">
+  <p>Educação 4.0: Formação Docente e IA • Secretaria da Educação de Sobral. Nos Anos Iniciais e na Educação Infantil, a IA fica com o professor: as crianças usam os materiais, não a IA.</p>
+</div></footer>
+
+<script src="lib/FileSaver.min.js"></script>
+<script src="lib/docx.umd.js"></script>
+<script src="lib/pdfmake.min.js"></script>
+<script src="lib/vfs_fonts.js"></script>
+<script src="lib/pptxgen.bundle.js"></script>
+<script src="js/bncc-data.js?v=1"></script>
+<script src="js/comum.js?v=1"></script>
+<script src="js/documento.js?v=1"></script>
+<script src="js/artefatos.js?v=1"></script>
+<script src="js/jogos.js?v=1"></script>
+<script>
+(function () {
+  const E = Estudio, $ = E.$;
+  const QTD = { slides: [10, "slides"], caderno: [4, "atividades"], avaliacao: [8, "questões"], jogo_virtual: [10, "perguntas ou pares"], jogo_desplugado: [18, "cartas"] };
+  const SUBS = { jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: [["cartas", "Cartas de perguntas e desafios"], ["trilha", "Trilha (tabuleiro + cartas)"]] };
+  $("#tipos").innerHTML = Object.entries(E.TIPOS).map(([k, t], i) => `<label class="tipo"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}><span><b>${t.nome}</b><br><span class="mini">${t.desc}</span></span></label>`).join("");
+  let artefato = null, tipoMontado = null;
+
+  const campos = ["planoTxt", "qtd", "extra", "resposta", "sub"];
+  const salvo = E.recuperar("artefatos") || {};
+  if (salvo.tipo) { const r = document.querySelector(`input[name=tipo][value=${salvo.tipo}]`); if (r) r.checked = true; }
+  const tipo = () => document.querySelector("input[name=tipo]:checked").value;
+  function ajustaTipo() {
+    const t = tipo(); const s = SUBS[t];
+    $("#lSub").hidden = !s;
+    if (s) { const v = $("#sub").value; $("#sub").innerHTML = s.map(([k, n]) => `<option value="${k}">${n}</option>`).join(""); if (s.some(([k]) => k === v)) $("#sub").value = v; }
+    $("#dQtd").textContent = `(${QTD[t][1]})`;
+    if (!$("#qtd").dataset.mexeu) $("#qtd").value = QTD[t][0];
+  }
+  ajustaTipo();
+  campos.forEach((k) => { if (salvo[k] != null && salvo[k] !== "") $("#" + k).value = salvo[k]; });
+  if (salvo.qtd) $("#qtd").dataset.mexeu = 1;
+
+  // plano vindo do Planejador
+  const ultimo = E.recuperar("ultimoPlano");
+  if ((new URLSearchParams(location.search).get("de") === "plano" || !$("#planoTxt").value.trim()) && ultimo) $("#planoTxt").value = JSON.stringify(ultimo, null, 1);
+  $("#usarUltimo").onclick = () => { const u = E.recuperar("ultimoPlano"); if (u) { $("#planoTxt").value = JSON.stringify(u, null, 1); atualizar(); } else E.aviso($("#avPlano"), "atencao", "Ainda não há plano do Planejador neste aparelho. Cole o seu plano no campo."); };
+  $("#abrirPlano").onclick = () => $("#arqPlano").click();
+  $("#arqPlano").onchange = async (ev) => { const f = ev.target.files[0]; if (f) { $("#planoTxt").value = await f.text(); atualizar(); } };
+
+  function plano() {
+    const t = $("#planoTxt").value.trim();
+    if (!t) return null;
+    if (t.startsWith("{")) { try { return E.lerJSON(t); } catch (e) { return t; } }
+    return t;
+  }
+  function op() { return { quantidade: +$("#qtd").value || QTD[tipo()][0], sub: $("#sub").value, extra: $("#extra").value.trim() }; }
+  function atualizar() {
+    const st = { tipo: tipo() }; campos.forEach((k) => (st[k] = $("#" + k).value)); E.guardar("artefatos", st);
+    const p = plano();
+    const av = $("#av3");
+    if (!p) { E.aviso(av, "atencao", "Antes de copiar: cole o plano de aula na etapa 1."); $("#copiar").disabled = true; $("#pedido").textContent = ""; return; }
+    av.hidden = true; $("#copiar").disabled = false;
+    $("#pedido").textContent = E.pedidoArtefato(tipo(), p, op());
+  }
+  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") ajustaTipo(); if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; atualizar(); });
+  campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
+  $("#copiar").onclick = (ev) => E.copiar($("#pedido").textContent, ev.currentTarget);
+
+  function detectar(a) {
+    if (a.slides) return "slides";
+    if (a.questoes) return "avaliacao";
+    if (a.atividades) return "caderno";
+    if (a.perguntas || a.pares) return "jogo_virtual";
+    if (a.cartas) return "jogo_desplugado";
+    return tipo();
+  }
+  const btn = (id, cls, txt) => `<button class="btn ${cls}" id="${id}" type="button">${txt}</button>`;
+  function montar() {
+    const av = $("#av4");
+    try {
+      artefato = E.lerJSON($("#resposta").value);
+      tipoMontado = detectar(artefato);
+      const cc = E.conferirCodigos(artefato);
+      let msg = `<b>${E.TIPOS[tipoMontado].nome} pronto.</b>`, cls = "ok";
+      if (cc.inexistentes.length) { cls = "erro"; msg += `<br>⚠ Código(s) que não existem na BNCC: ${cc.inexistentes.join(", ")}. Peça correção ao Gemini.`; }
+      E.aviso(av, cls, msg);
+      let doc, html = "";
+      const B = $("#botoes");
+      if (tipoMontado === "slides") { doc = E.slidesParaDoc(artefato); B.innerHTML = btn("bPptx", "btn-pri", "⬇ Slides (.pptx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
+      else if (tipoMontado === "caderno") { doc = E.cadernoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
+      else if (tipoMontado === "avaliacao") { doc = E.avaliacaoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
+      else if (tipoMontado === "jogo_desplugado") { doc = E.desplugadoParaDoc(artefato); B.innerHTML = btn("bPdf", "btn-rosa", "⬇ PDF para imprimir") + btn("bWord", "btn-sec", "⬇ Word (.docx)"); }
+      else if (tipoMontado === "jogo_virtual") { html = E.jogoHTML(artefato); B.innerHTML = btn("bJogo", "btn-pri", "▶ Jogar agora") + btn("bHtml", "btn-rosa", "⬇ Baixar o jogo (.html)"); }
+      $("#preview").innerHTML = doc ? E.paraHTML(doc) : `<iframe title="Jogo" style="width:100%;height:540px;border:0;border-radius:12px" sandbox="allow-scripts"></iframe>`;
+      if (html) $("#preview iframe").srcdoc = html;
+      const nome = artefato.titulo || E.TIPOS[tipoMontado].nome;
+      const ligar = (id, fn) => { const b = $("#" + id); if (b) b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { E.aviso(av, "erro", "Não consegui gerar o arquivo: " + e.message); } finally { b.disabled = false; } }; };
+      ligar("bWord", async () => E.baixar(await E.paraWord(doc), E.nomeArquivo(nome, "docx")));
+      ligar("bPdf", async () => E.baixar(tipoMontado === "slides" ? await E.slidesParaPDF(artefato) : await E.paraPDF(doc), E.nomeArquivo(nome, "pdf")));
+      ligar("bPptx", async () => E.baixar(await E.slidesParaPptx(artefato), E.nomeArquivo(nome, "pptx")));
+      ligar("bHtml", async () => E.baixar(new Blob([html], { type: "text/html" }), E.nomeArquivo(nome, "html")));
+      ligar("bJogo", async () => { const w = window.open(); if (w) { w.document.write(html); w.document.close(); } });
+      $("#saida").hidden = false;
+      $("#saida").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) { E.aviso(av, "erro", e.message); $("#saida").hidden = true; }
+  }
+  $("#montar").onclick = montar;
+  $("#abrirResp").onclick = () => $("#arqResp").click();
+  $("#arqResp").onchange = async (ev) => { const f = ev.target.files[0]; if (f) { $("#resposta").value = await f.text(); montar(); } };
+  atualizar();
+  if ($("#resposta").value.trim()) { try { montar(); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

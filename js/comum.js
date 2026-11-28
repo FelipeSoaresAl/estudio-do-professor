@@ -1,0 +1,199 @@
+/* Estúdio do Professor — funções comuns (BNCC, pedido, JSON, downloads). */
+(function () {
+  const E = (window.Estudio = window.Estudio || {});
+
+  // ---------- BNCC ----------
+  E.ETAPAS = {
+    EI: "Educação Infantil",
+    AI: "Ensino Fundamental — Anos Iniciais (1º ao 5º ano)",
+    AF: "Ensino Fundamental — Anos Finais (6º ao 9º ano)",
+  };
+  E.FAIXAS_EI = [
+    "Bebês (0 a 1 ano e 6 meses)",
+    "Crianças bem pequenas (1 ano e 7 meses a 3 anos e 11 meses)",
+    "Crianças pequenas (4 e 5 anos)",
+  ];
+  E.semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  E.componentes = function (etapa) {
+    const set = new Set(BNCC.filter((h) => h.e === etapa).map((h) => h.comp));
+    return [...set].sort((a, b) => a.localeCompare(b, "pt"));
+  };
+
+  // filtro: etapa, ano (número) ou faixa (texto), componente ('' = todos), busca livre
+  E.filtrar = function ({ etapa, ano, faixa, comp, busca }) {
+    const q = E.semAcento(busca).split(/\s+/).filter(Boolean);
+    return BNCC.filter((h) => {
+      if (h.e !== etapa) return false;
+      if (etapa === "EI") { if (faixa && h.f !== faixa) return false; }
+      else if (ano && !h.a.includes(+ano)) return false;
+      if (comp && h.comp !== comp) return false;
+      if (q.length) {
+        const alvo = E.semAcento(h.c + " " + h.t + " " + h.comp);
+        return q.every((w) => alvo.includes(w));
+      }
+      return true;
+    });
+  };
+  E.porCodigo = (c) => BNCC.find((h) => h.c === (c || "").toUpperCase().replace(/[()\s]/g, ""));
+
+  // ---------- Boas práticas do curso (entram em todo pedido) ----------
+  E.regrasBase = function (etapa) {
+    const r = [
+      "Escreva em português do Brasil, com linguagem simples e direta.",
+      "Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.",
+      "Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.",
+      "Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.",
+      "Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.",
+      "Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').",
+    ];
+    if (etapa === "AI")
+      r.push("Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.");
+    if (etapa === "EI")
+      r.push("Educação Infantil: a criança não usa IA (Parecer CNE/CP nº 15/2026, art. 21). Pense em experiências, interações e brincadeiras, com observação e registro pelo professor. Nada de notas, provas ou níveis para as crianças.");
+    if (etapa === "AF")
+      r.push("Anos Finais: se houver uso de IA pelos estudantes, só com mediação do professor e com objetivo pedagógico claro (Parecer CNE/CP nº 15/2026, art. 23).");
+    return r;
+  };
+
+  E.listaHabilidades = (habs) => habs.map((h) => `(${h.c}) ${h.t}`).join("\n");
+
+  // ---------- JSON colado pelo professor ----------
+  E.lerJSON = function (texto) {
+    if (!texto || !texto.trim()) throw new Error("Cole aqui a resposta do Gemini.");
+    let s = texto.trim();
+    const bloco = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (bloco) s = bloco[1];
+    const i = s.indexOf("{"), j = s.lastIndexOf("}");
+    if (i < 0 || j < 0) throw new Error("Não encontrei o bloco de dados (JSON) na resposta. Peça ao Gemini: \"Reenvie só o JSON completo, num bloco de código.\"");
+    s = s.slice(i, j + 1);
+    const limpar = (x) => x.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, "$1");
+    try { return JSON.parse(s); } catch (e1) {
+      try { return JSON.parse(limpar(s)); } catch (e2) {
+        throw new Error("A resposta parece incompleta ou com erro de formatação. Peça ao Gemini: \"Reenvie só o JSON completo, num bloco de código, sem cortar.\"");
+      }
+    }
+  };
+
+  // confere códigos citados contra a BNCC oficial e contra a lista pedida
+  E.conferirCodigos = function (obj, pedidos) {
+    const txt = JSON.stringify(obj);
+    const achados = [...new Set((txt.match(/E[IF]\d{2}[A-Z]{2}\d{2}/g) || []))];
+    const inexistentes = achados.filter((c) => !E.porCodigo(c));
+    const foraDaLista = pedidos && pedidos.length ? achados.filter((c) => E.porCodigo(c) && !pedidos.includes(c)) : [];
+    return { achados, inexistentes, foraDaLista };
+  };
+
+  // ---------- utilitários de tela ----------
+  E.$ = (sel, el) => (el || document).querySelector(sel);
+  E.$$ = (sel, el) => [...(el || document).querySelectorAll(sel)];
+  E.esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  E.copiar = async function (texto, botao) {
+    try { await navigator.clipboard.writeText(texto); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = texto; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    if (botao) { const o = botao.textContent; botao.textContent = "Copiado ✓"; setTimeout(() => (botao.textContent = o), 1800); }
+  };
+
+  E.baixar = function (blob, nome) {
+    if (window.saveAs) return window.saveAs(blob, nome);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  E.nomeArquivo = (t, ext) => (E.semAcento(t || "documento").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "documento") + "." + ext;
+
+  E.aviso = function (el, tipo, html) {
+    el.className = "aviso " + tipo; el.innerHTML = html; el.hidden = false;
+  };
+
+  // guarda e recupera o último plano (para mandar à Fábrica de Artefatos)
+  E.guardar = (k, v) => { try { localStorage.setItem("estudio:" + k, JSON.stringify(v)); } catch (e) {} };
+  E.recuperar = (k) => { try { return JSON.parse(localStorage.getItem("estudio:" + k)); } catch (e) { return null; } };
+
+  // ---------- componente de seleção de habilidades ----------
+  // monta, dentro de 'raiz', os campos etapa/ano/componente/busca e a lista com checkboxes
+  E.seletorBNCC = function (raiz, aoMudar) {
+    raiz.innerHTML = `
+      <div class="grade2">
+        <label>Etapa
+          <select data-k="etapa">
+            <option value="AI" selected>Anos Iniciais (1º ao 5º ano)</option>
+            <option value="EI">Educação Infantil</option>
+            <option value="AF">Anos Finais (6º ao 9º ano)</option>
+          </select></label>
+        <label data-ano>Ano
+          <select data-k="ano"></select></label>
+        <label data-faixa hidden>Faixa etária
+          <select data-k="faixa">${E.FAIXAS_EI.map((f) => `<option>${f}</option>`).join("")}</select></label>
+        <label><span data-rot-comp>Componente</span>
+          <select data-k="comp"></select></label>
+      </div>
+      <label>Buscar por palavra ou código
+        <input data-k="busca" type="search" placeholder="ex.: leitura, fração, EF03MA01"></label>
+      <p class="mini" data-cont></p>
+      <div class="lista-habs" data-lista></div>
+      <div class="escolhidas" data-escolhidas></div>`;
+    const st = { sel: new Map(), pronto: false };
+    const g = (k) => E.$(`[data-k="${k}"]`, raiz);
+    function anos() {
+      const et = g("etapa").value;
+      const lista = et === "AI" ? [1, 2, 3, 4, 5] : [6, 7, 8, 9];
+      g("ano").innerHTML = lista.map((a) => `<option value="${a}">${a}º ano</option>`).join("");
+      E.$("[data-ano]", raiz).hidden = et === "EI";
+      E.$("[data-faixa]", raiz).hidden = et !== "EI";
+      E.$("[data-rot-comp]", raiz).textContent = et === "EI" ? "Campo de experiência" : "Componente";
+      g("comp").innerHTML = `<option value="">Todos</option>` + E.componentes(et).map((c) => `<option>${c}</option>`).join("");
+    }
+    function lista() {
+      const f = { etapa: g("etapa").value, ano: g("ano").value, faixa: g("faixa").value, comp: g("comp").value, busca: g("busca").value };
+      const r = E.filtrar(f);
+      E.$("[data-cont]", raiz).textContent = `${r.length} habilidade(s) encontrada(s). Marque de 1 a 4.`;
+      E.$("[data-lista]", raiz).innerHTML = r.slice(0, 120).map((h) => `
+        <label class="hab"><input type="checkbox" value="${h.c}" ${st.sel.has(h.c) ? "checked" : ""}>
+          <span><b>${h.c}</b> <small>${E.esc(h.comp)}</small><br>${E.esc(h.t)}</span></label>`).join("") +
+        (r.length > 120 ? `<p class="mini">Mostrando 120. Refine a busca.</p>` : "");
+    }
+    function escolhidas() {
+      const v = [...st.sel.values()];
+      E.$("[data-escolhidas]", raiz).innerHTML = v.length
+        ? `<b>Escolhidas (${v.length}):</b> ` + v.map((h) => `<span class="chip">${h.c} <button type="button" data-tira="${h.c}" aria-label="remover">×</button></span>`).join(" ")
+        : "";
+      st.pronto && aoMudar && aoMudar(api);
+    }
+    raiz.addEventListener("change", (ev) => {
+      const t = ev.target;
+      if (t.matches('input[type="checkbox"]')) {
+        if (t.checked) st.sel.set(t.value, E.porCodigo(t.value)); else st.sel.delete(t.value);
+        escolhidas(); return;
+      }
+      if (t.dataset.k === "etapa") { anos(); }
+      lista();
+      st.pronto && aoMudar && aoMudar(api);
+    });
+    raiz.addEventListener("input", (ev) => { if (ev.target.dataset.k === "busca") lista(); });
+    raiz.addEventListener("click", (ev) => {
+      const c = ev.target.dataset && ev.target.dataset.tira;
+      if (c) { st.sel.delete(c); lista(); escolhidas(); }
+    });
+    const api = {
+      etapa: () => g("etapa").value,
+      ano: () => g("ano").value,
+      faixa: () => g("faixa").value,
+      escolhidas: () => [...st.sel.values()],
+      definir: (o) => {
+        if (o.etapa) { g("etapa").value = o.etapa; anos(); }
+        if (o.ano) g("ano").value = o.ano;
+        if (o.faixa) g("faixa").value = o.faixa;
+        (o.habs || []).forEach((c) => { const h = E.porCodigo(c); if (h) st.sel.set(h.c, h); });
+        lista(); escolhidas();
+      },
+      turmaTexto: () => g("etapa").value === "EI" ? "Educação Infantil — " + g("faixa").value : `${g("ano").value}º ano do Ensino Fundamental`,
+    };
+    anos(); lista(); escolhidas();
+    st.pronto = true;
+    return api;
+  };
+})();

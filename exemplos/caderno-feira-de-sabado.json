@@ -1,0 +1,88 @@
+{
+ "titulo": "Caderno de atividades — Causos da Feira de Sábado",
+ "apresentacao": "Olá, leitor e leitora do 3º ano! A feira de sábado do nosso bairro em Sobral é cheia de cheiros, frutas e histórias divertidas que as famílias contam. Neste caderno, você vai treinar a leitura corrida, respeitar as pausas da pontuação e virar um detetive para descobrir o assunto principal de cada causo!",
+ "atividades": [
+  {
+   "numero": 1,
+   "titulo": "Lendo no ritmo da feira",
+   "habilidade": "EF35LP01",
+   "texto_de_apoio": "No sábado bem cedo, / Dona Lúcia foi à feira do bairro. // Ela comprou cheiro-verde, / tapioca quentinha / e um pedaço de rapadura. // No caminho de volta, / encontrou a vizinha / e contou uma piada bem engraçada!",
+   "instrucao": "Leia o texto primeiro com os olhos, em silêncio. Depois, leia em voz alta para um colega ou familiar, fazendo uma pausa curtinha na barra simples (/) e uma pausa maior na barra dupla (//).",
+   "itens": [
+    {
+     "enunciado": "a) Pinte de amarelo os sinais de pontuação que aparecem no texto (vírgula, ponto final e ponto de exclamação).",
+     "linhas": 0
+    },
+    {
+     "enunciado": "b) Qual palavra do texto você achou mais legal ou diferente para ler em voz alta? Escreva abaixo.",
+     "linhas": 2
+    }
+   ],
+   "apoio": "Passe o dedo por baixo de cada bloco de palavras até encontrar a barra (/). Tente ler as palavras do bloco juntas, sem parar no meio.",
+   "desafio": "Leia a última frase mudando a voz para mostrar surpresa e alegria por causa do ponto de exclamação (!)."
+  },
+  {
+   "numero": 2,
+   "titulo": "Detetive da ideia central",
+   "habilidade": "EF35LP03",
+   "texto_de_apoio": "Todo sábado, Seu Chico levava seu cachorro Bolinha para a barraca de frutas. Bolinha ficava quietinho perto dos mamões e das bananas. Um dia, um vento forte derrubou uma sacola com mangas. Antes que as frutas rolassem para longe, Bolinha segurou a sacola com cuidado e esperou Seu Chico pegar.",
+   "instrucao": "Leia a história silenciosamente e depois em voz alta. Em seguida, descubra qual é a ideia central, ou seja, o assunto mais importante do texto inteiro.",
+   "itens": [
+    {
+     "enunciado": "a) Marque um X na frase que mostra a ideia central da história:\n(   ) Seu Chico vendia mamões, bananas e mangas na barraca.\n(   ) O cachorro Bolinha ajudou Seu Chico ao segurar uma sacola de mangas que caiu com o vento.\n(   ) A feira do bairro acontece todos os sábados de manhã.",
+     "linhas": 0
+    },
+    {
+     "enunciado": "b) Por que as outras duas frases NÃO são a ideia central do texto?",
+     "linhas": 2
+    }
+   ],
+   "apoio": "Releia o final do texto e pergunte para você mesmo: 'Qual foi o acontecimento mais importante que aconteceu com o cachorro Bolinha?'",
+   "desafio": "Invente um título bem criativo para essa história que já dê uma pista da ideia central."
+  },
+  {
+   "numero": 3,
+   "titulo": "Duas histórias, dois assuntos",
+   "habilidade": "EF35LP01",
+   "texto_de_apoio": "HISTÓRIA 1: Na barraca de doces da Dona Rosa, duas primas compraram pacotes iguais de cocada. Na hora de ir embora, conversando distraídas, uma pegou a sacola da outra por engano. Só perceberam a troca em casa, quando viram que uma sacola tinha cocada branca e a outra tinha cocada queimada!\n\nHISTÓRIA 2: O sol do semiárido esquentava a rua da feira quando chegou um vendedor de picolé de cajá [CONFERIR]. Ele tocou sua buzina bem alto. Em poucos minutos, formou-se uma fila enorme de crianças e adultos querendo se refrescar.",
+   "instrucao": "Leia as duas histórias em silêncio e depois ensaie a leitura em voz alta sem pausar palavra por palavra. Depois, responda às questões.",
+   "itens": [
+    {
+     "enunciado": "a) Qual das duas histórias fala sobre um engano na hora de levar as compras para casa?",
+     "linhas": 1
+    },
+    {
+     "enunciado": "b) Escreva em uma frase curta do que trata a História 2:",
+     "linhas": 2
+    }
+   ],
+   "apoio": "Leia uma história de cada vez. Após terminar cada uma, feche os olhos por cinco segundos e conte baixinho o que você entendeu antes de escrever.",
+   "desafio": "Escolha uma das histórias e faça a leitura em voz alta para a turma, mudando o tom da voz como um contador de causos."
+  },
+  {
+   "numero": 4,
+   "titulo": "Causo da minha família na feira",
+   "habilidade": "EF35LP03",
+   "texto_de_apoio": "As famílias do nosso bairro guardam muitas lembranças da feira livre de sábado em Sobral [CONFERIR]. Agora é a sua vez de registrar uma história e mostrar que você sabe resumir o assunto principal!",
+   "instrucao": "Escreva um causo curto que alguém da sua família contou sobre a feira (ou uma história que você imaginou sobre a feira do bairro) e escreva a ideia central dela.",
+   "itens": [
+    {
+     "enunciado": "a) Escreva o causo curto (de 4 a 6 linhas):",
+     "linhas": 6
+    },
+    {
+     "enunciado": "b) Em apenas UMA frase, escreva a ideia central do seu causo (do que essa história trata):",
+     "linhas": 2
+    }
+   ],
+   "apoio": "Complete a frase para achar a ideia central: 'Esta história conta sobre ________________________________________ que aconteceu na feira.'",
+   "desafio": "Troque seu caderno com um colega. Peça para ele ler o seu causo em voz alta e dizer qual é a ideia central antes de ler a sua resposta na letra b."
+  }
+ ],
+ "autoavaliacao": [
+  "Eu consigo ler um texto curto primeiro em silêncio e depois em voz alta.",
+  "Eu já sei juntar as palavras e respeitar os pontos para não ler palavra por palavra.",
+  "Eu consigo dizer, em uma frase curta, do que a história inteira trata (ideia central).",
+  "Eu já sei diferenciar um detalhe pequeno do assunto principal do texto."
+ ]
+}

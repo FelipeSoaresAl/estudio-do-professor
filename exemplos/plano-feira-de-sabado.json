@@ -1,0 +1,153 @@
+{
+ "titulo": "Causos da Feira de Sábado: Lendo com Fluência e Descobrindo o Assunto Principal",
+ "turma": "3º ano do Ensino Fundamental",
+ "componentes": [
+  "Língua Portuguesa"
+ ],
+ "tema": "Histórias contadas pelas famílias do bairro",
+ "duracao_aula_min": 50,
+ "justificativa": "Parte da turma ainda realiza uma leitura silabada ou palavra por palavra, o que sobrecarrega a memória de trabalho e impede que compreendam o sentido global ao final do texto. Ao trazer causos e histórias curtas ambientadas na feira de sábado do bairro em Sobral, conectamos a leitura ao repertório afetivo e lúdico das crianças, favorecendo o ganho de fluência e a identificação da ideia central por meio de jogos e atividades diferenciadas.",
+ "habilidades": [
+  {
+   "codigo": "EF35LP01",
+   "texto": "Ler e compreender, silenciosamente e, em seguida, em voz alta, com autonomia e fluência, textos curtos com nível de textualidade adequado."
+  },
+  {
+   "codigo": "EF35LP03",
+   "texto": "Identificar a ideia central do texto, demonstrando compreensão global."
+  }
+ ],
+ "objetivos": [
+  "Ler silenciosamente e em voz alta causos curtos sobre a feira do bairro, respeitando as pausas da pontuação para ganhar ritmo e fluência.",
+  "Identificar a ideia central de histórias contadas pelas famílias da comunidade, sintetizando do que o texto trata em uma frase curta ou título."
+ ],
+ "fio_condutor": {
+  "objetivo": "Ler textos curtos com fluência progressiva e identificar a ideia central de causos da feira do bairro.",
+  "o_que_o_aluno_faz": "Lê silenciosamente e em voz alta (em duplas e jograis) histórias curtas sobre a feira de sábado, joga o detetive da ideia central e sintetiza o assunto principal do texto em uma frase.",
+  "como_verifico": "Observação direta da leitura em voz alta (ritmo, entonação e respeito às pausas) e análise dos registros escritos/orais da ideia central nos cartões de síntese."
+ },
+ "marca_local": "A feira livre do bairro aos sábados em Sobral-CE, espaço tradicional de encontro das famílias para comprar cheiro-verde, rapadura, tapioca, frutas da estação do semiárido e trocar notícias e causos da vizinhança [CONFERIR].",
+ "aulas": [
+  {
+   "numero": 1,
+   "titulo": "O cheiro e as histórias da feira de sábado",
+   "objetivo": "Ler silenciosamente e em voz alta um causo curto sobre a feira do bairro, exercitando o ritmo de leitura e identificando o assunto principal.",
+   "momentos": [
+    {
+     "nome": "Acolhida e disparador",
+     "tempo_min": 12,
+     "descricao": "O professor inicia uma roda de conversa rápida perguntando quem costuma ir à feira do bairro aos sábados com a família e o que mais chama atenção lá (o pregão dos feirantes, o cheiro de tapioca e coentro, os encontros). Em seguida, o professor lê em voz alta, com bastante expressão, um causo curto escrito na lousa sobre uma confusão engraçada na barraca de frutas da feira de Sobral, modelando como a voz muda nos pontos finais e de exclamação."
+    },
+    {
+     "nome": "Desenvolvimento ativo",
+     "tempo_min": 26,
+     "descricao": "As crianças recebem uma cópia impressa do mesmo causo ('O dia em que o papagaio imitou o feirante') e realizam primeiro a leitura silenciosa individual, sublinhando palavras desconhecidas. Depois, organizam-se em duplas produtivas para ensaiar a leitura em voz alta e descobrir o assunto central.",
+     "trilha_a": "com apoio: Texto impresso em fonte ampliada com marcas visuais de pausa (barras simples `/` nas vírgulas e barras duplas `//` nos pontos finais) para guiar o ritmo; a dupla lê em eco (um lê a frase e o outro repete) e escolhe, entre três opções ilustradas na folha, qual frase resume a ideia central da história.",
+     "trilha_b": "com desafio: Texto impresso padrão sem marcas de pausa; a dupla pratica a leitura alternando os parágrafos com entonação expressiva e escreve, nas linhas abaixo do texto, uma frase própria explicando do que a história trata e criando um novo título para ela."
+    },
+    {
+     "nome": "Ponto de encontro",
+     "tempo_min": 12,
+     "descricao": "No grande grupo, duplas voluntárias fazem a leitura em voz alta de trechos do causo. O professor registra na lousa as respostas das trilhas sobre a ideia central, ajudando a turma a perceber a diferença entre um detalhe pequeno (ex.: 'tinha banana na barraca') e a ideia central (ex.: 'o papagaio confundiu os fregueses imitando o preço das frutas')."
+    }
+   ],
+   "recursos": [
+    "lousa",
+    "giz ou pincel",
+    "cópias impressas do causo em duas versões",
+    "caderno e lápis"
+   ],
+   "verificacao": "Escuta ativa durante a leitura em duplas e conferência das escolhas/escritas da ideia central na folha impressa.",
+   "tarefa_de_casa": "Perguntar a um familiar ou vizinho mais velho uma história curta ou situação engraçada que já aconteceu na feira do bairro aos sábados e anotar em 3 a 5 linhas no caderno (com ajuda da família, se necessário)."
+  },
+  {
+   "numero": 2,
+   "titulo": "Jogo do Detetive da Ideia Central",
+   "objetivo": "Ler pequenos causos trazidos pelas famílias com autonomia e identificar a ideia central por meio de um jogo de associação.",
+   "momentos": [
+    {
+     "nome": "Acolhida e disparador",
+     "tempo_min": 10,
+     "descricao": "O professor convida 3 ou 4 crianças para contarem oralmente os causos da feira que trouxeram de casa. Após cada relato oral, a turma brinca de 'Em uma frase': quem consegue dizer do que a história falou usando apenas uma frase curta?"
+    },
+    {
+     "nome": "Desenvolvimento ativo",
+     "tempo_min": 28,
+     "descricao": "O professor organiza o 'Jogo do Detetive da Ideia Central' em grupos de 4 estudantes. Cada grupo recebe um envelope com 4 cartões de causos curtos inspirados nas histórias das famílias da feira de Sobral (ex.: a troca de sacolas, a chuva rápida no meio da feira, a receita secreta do bolo de milho, o cachorro que vigiava a barraca) e 4 cartões com as ideias centrais embaralhadas. Todos devem ler silenciosamente e depois em voz alta para o grupo antes de fazer o pareamento.",
+     "trilha_a": "com apoio: Cartões com textos de 4 a 6 linhas, vocabulário cotidiano e pistas visuais (pequenos ícones no canto) que ajudam a conectar cada história à sua ficha de ideia central; o professor media a leitura em voz alta junto ao grupo.",
+     "trilha_b": "com desafio: Cartões com textos de 8 a 10 linhas e 2 cartões extras de ideia central 'intruses' (que falam apenas de detalhes secundários, não do todo), exigindo que o grupo leia com atenção, descarte os intrusos e justifique no caderno por que o cartão escolhido representa a ideia central."
+    },
+    {
+     "nome": "Ponto de encontro",
+     "tempo_min": 12,
+     "descricao": "Cada grupo apresenta um par de cartões (causo + ideia central) lendo o texto em voz alta para a turma e explicando qual pista do texto comprovou que aquela era a ideia principal. O professor valida as estratégias de leitura usadas."
+    }
+   ],
+   "recursos": [
+    "envelopes com cartões impressos dos causos e das ideias centrais",
+    "lousa",
+    "caderno e lápis"
+   ],
+   "verificacao": "Conferência dos pares montados pelos grupos no jogo e escuta da leitura em voz alta durante a socialização.",
+   "tarefa_de_casa": "Treinar a leitura em voz alta para alguém de casa do causo favorito lido em sala, prestando atenção para não ler palavra por palavra."
+  },
+  {
+   "numero": 3,
+   "titulo": "Banca de Causos da Nossa Turma",
+   "objetivo": "Ler em voz alta com fluência e demonstrar compreensão global ao produzir a síntese de um causo da comunidade para o mural da escola.",
+   "momentos": [
+    {
+     "nome": "Acolhida e disparador",
+     "tempo_min": 10,
+     "descricao": "O professor monta um varal de barbante na sala simulando uma barraca da feira de sábado ('Banca de Causos do 3º Ano') e explica que cada estudante vai preparar uma ficha de leitura com um causo da feira para expor aos colegas de outras turmas."
+    },
+    {
+     "nome": "Desenvolvimento ativo",
+     "tempo_min": 25,
+     "descricao": "Cada criança recebe uma ficha com um causo inédito curto sobre a feira do bairro, realiza a leitura silenciosa e preenche o quadro 'Do que essa história trata?' (ideia central) antes de ensaiar a leitura final para apresentação.",
+     "trilha_a": "com apoio: Ficha com texto curto segmentado em blocos de sentido (frases separadas por linha) para evitar a leitura palavra por palavra; para registrar a ideia central, completa uma estrutura apoiada ('Esta história conta sobre... que aconteceu na feira quando...').",
+     "trilha_b": "com desafio: Ficha com texto corrido em parágrafos; escreve autonomamente a síntese da ideia central em até duas linhas e elabora uma pergunta de compreensão global para desafiar o colega que for ler sua ficha no varal."
+    },
+    {
+     "nome": "Ponto de encontro",
+     "tempo_min": 15,
+     "descricao": "As crianças penduram suas fichas no varal da 'Banca de Causos'. Em formato de roda de leitura, os estudantes leem em voz alta seus textos com fluência e compartilham a ideia central que identificaram. O professor encerra celebrando o avanço da turma na leitura corrida e na compreensão das histórias."
+    }
+   ],
+   "recursos": [
+    "barbante e pregadores de roupa",
+    "fichas de leitura impressas",
+    "lápis de cor, lápis grafite e borracha"
+   ],
+   "verificacao": "Leitura individual em voz alta no momento final e análise da ficha preenchida (identificação correta da ideia central).",
+   "tarefa_de_casa": "Convidar os familiares para visitarem o varal 'Banca de Causos' na entrada da sala na próxima reunião ou horário de saída."
+  }
+ ],
+ "avaliacao": {
+  "formativa": "Acompanhamento contínuo durante os momentos de leitura em duplas, grupos e individualmente, observando a transição da leitura palavra por palavra para a leitura por blocos de sentido, bem como a capacidade de responder 'do que o texto trata?' sem se perder em detalhes isolados.",
+  "instrumento_final": "Ficha da 'Banca de Causos' (leitura em voz alta observada pelo professor e registro escrito da ideia central na Aula 3).",
+  "rubrica": [
+   {
+    "criterio": "Fluência na leitura silenciosa e em voz alta (EF35LP01)",
+    "nivel_1": "Ainda não lê o texto curto com autonomia; decodifica palavra por palavra com longas hesitações e sem observar a pontuação.",
+    "nivel_2": "Lê silenciosamente com apoio e faz leitura em voz alta ainda pausada em palavras mais longas, começando a reconhecer pontos finais.",
+    "nivel_3": "Lê textos curtos silenciosamente e em voz alta com ritmo adequado, agrupando palavras em blocos de sentido e respeitando a pontuação básica.",
+    "nivel_4": "Lê textos curtos com autonomia, ritmo fluido e entonação expressiva, ajustando a voz às situações e diálogos do causo."
+   },
+   {
+    "criterio": "Identificação da ideia central e compreensão global (EF35LP03)",
+    "nivel_1": "Ainda não identifica do que o texto trata após a leitura, citando apenas uma palavra solta ou não sabendo responder.",
+    "nivel_2": "Identifica um fato ou detalhe isolado da história, mas tem dificuldade para resumir o assunto principal como um todo.",
+    "nivel_3": "Identifica corretamente a ideia central do causo ao escolher ou formular uma frase que resume o assunto principal.",
+    "nivel_4": "Identifica a ideia central com precisão, diferencia o tema principal de detalhes secundários e justifica sua resposta com elementos do texto."
+   }
+  ],
+  "feedback": "Exemplo de devolutiva oral após a leitura: 'Você leu toda a história sem pular nenhuma linha e já respeitou bem o ponto final! Agora vamos reler juntos estas três palavras juntinhas — na barraca de frutas — para sua leitura ficar ainda mais corrida. Quando você junta as palavras assim, fica bem mais fácil perceber qual foi o problema principal do feirante, não é?'"
+ },
+ "inclusao": "Aplicação dos princípios do Desenho Universal para a Aprendizagem (DUA): textos impressos em fonte legível e espaçamento ampliado; uso de marcadores visuais de pausa na Trilha A para apoiar crianças em consolidação da fluência; apoio de leitura em eco e pareamento por duplas colaborativas sem expor ou rotular nenhum estudante; permissão para expressão oral da ideia central antes do registro escrito.",
+ "familias": "Envio de bilhete simples no caderno convidando pais, avós e responsáveis a relembrarem causos engraçados ou marcantes vividos na feira de sábado do bairro em Sobral, valorizando a memória oral da comunidade como material de leitura na escola.",
+ "uso_da_ia": "A IA generativa foi utilizada exclusivamente pelo professor como apoio no planejamento: estruturar a sequência de 3 aulas alinhadas às habilidades da BNCC, sugerir a progressão entre as trilhas de apoio e desafio, elaborar modelos de causos curtos contextualizados na feira de Sobral e montar a rubrica de 4 níveis. Ficam integralmente sob responsabilidade do professor: revisar e adaptar os textos à realidade exata do bairro, verificar informações locais, conduzir a mediação afetiva em sala, formar as duplas e grupos conforme o perfil real das crianças e avaliar cada estudante sem qualquer uso de IA pelas crianças.",
+ "conferir": [
+  "Dia da semana, produtos típicos e características específicas da feira livre do bairro da escola em Sobral-CE."
+ ]
+}

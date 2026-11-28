@@ -1,0 +1,12 @@
+---
+description: Cria slides, caderno de atividades, avaliação, jogo virtual ou jogo desplugado a partir de um plano de aula
+---
+
+# /artefato
+
+1. Pergunte qual plano usar: um arquivo de `saida/` (liste os que existem) ou um plano que o professor cole. Pergunte qual artefato: slides, caderno de atividades, avaliação, jogo virtual (quiz ou memória) ou jogo desplugado (cartas ou trilha), a quantidade e algum pedido especial.
+2. Abra `docs/pedidos-modelo.md`, na seção do artefato escolhido. Siga as regras e escreva o conteúdo **exatamente na estrutura JSON** mostrada, mantendo as mesmas habilidades e o mesmo objetivo do plano (fio condutor).
+3. Confira: códigos existem em `dados/bncc.json`; linguagem adequada à idade; gabarito e comentários corretos; nenhum dado pessoal; nos Anos Iniciais e na Educação Infantil, nenhuma atividade em que a criança use IA.
+4. Salve em `saida/<tipo>-<tema-sem-acentos>.json`.
+5. Abra `artefatos.html` no navegador, use **Abrir arquivo .json** na etapa 4 e baixe o arquivo: PowerPoint e PDF (slides), Word e PDF (caderno, avaliação, jogo desplugado) ou HTML (jogo virtual, que abre em qualquer navegador e não usa IA).
+6. Pergunte o que ajustar e repita até o professor aprovar.

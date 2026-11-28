@@ -1,0 +1,149 @@
+{
+ "titulo": "Avaliação — Causos da Feira de Sábado: Leitura e Ideia Central",
+ "instrucoes": "Leia cada história primeiro com os olhos, em silêncio, prestando atenção nos sinais de pontuação para entender tudo direitinho. Responda com calma, marcando apenas uma letra nas questões de marcar e escrevendo com capricho nas questões de responder.",
+ "questoes": [
+  {
+   "numero": 1,
+   "habilidade": "EF35LP01",
+   "tipo": "multipla",
+   "texto_base": "Leia o trecho de um causo contado por um avô sobre a feira de sábado no bairro em Sobral:\n\n\"Logo cedo, Dona Rita chegou à barraca, escolheu cheiro-verde, comprou rapadura e ainda ganhou um pedaço de tapioca quentinha!\"",
+   "enunciado": "Para ler esse trecho em voz alta com fluência, sem parecer um robô falando palavra por palavra, como o leitor deve usar os sinais de pontuação?",
+   "alternativas": [
+    "A) Parar bem demorado depois de cada palavra escrita na frase.",
+    "B) Fazer pausas curtinhas nas vírgulas e dar um tom animado no ponto de exclamação.",
+    "C) Ler tudo bem rápido sem respirar até chegar no final da linha.",
+    "D) Fazer uma pergunta bem alta sempre que encontrar uma vírgula."
+   ],
+   "resposta_correta": "B",
+   "comentario": "A alternativa B está correta porque a fluência envolve agrupar palavras em unidades de sentido, fazendo breves pausas nas vírgulas e ajustando a entonação ao ponto de exclamação. Erro em A revela leitura ainda silabada ou palavra por palavra; erro em C indica confusão entre fluência e velocidade excessiva sem pausas; erro em D mostra desconhecimento da função prosódica da vírgula versus ponto de interrogação."
+  },
+  {
+   "numero": 2,
+   "habilidade": "EF35LP03",
+   "tipo": "multipla",
+   "texto_base": "O dia em que o chapéu voou na feira\n\nSeu Pedro foi à feira livre do bairro no sábado de manhã usando seu chapéu de palha novo. Quando ele parou para olhar os mamões, soprou um vento forte do sertão. O chapéu voou alto e caiu bem em cima de um cacho de bananas da barraca vizinha. Todo mundo riu, e o feirante devolveu o chapéu dizendo que ele combinava com as frutas.",
+   "enunciado": "Qual frase apresenta a ideia central dessa história?",
+   "alternativas": [
+    "A) Seu Pedro foi olhar os mamões numa manhã de sábado.",
+    "B) O vento levou o chapéu de palha de Seu Pedro para cima das bananas na feira.",
+    "C) Os feirantes vendem muitas bananas e mamões no bairro.",
+    "D) Seu Pedro comprou um chapéu de palha novo para passear."
+   ],
+   "resposta_correta": "B",
+   "comentario": "A alternativa B está correta porque sintetiza o acontecimento principal que dá sentido a todo o causo. Erro em A revela fixação em um detalhe inicial do texto; erro em C mostra generalização baseada apenas em palavras-chave do cenário; erro em D indica compreensão parcial focada apenas na primeira frase sem integrar o desfecho."
+  },
+  {
+   "numero": 3,
+   "habilidade": "EF35LP03",
+   "tipo": "aberta",
+   "texto_base": "A troca das sacolas\n\nNa feira do bairro, Dona Lúcia e sua vizinha Dona Mara conversavam animadas perto da barraca de temperos. As duas tinham sacolas de pano iguais. Na hora da despedida, cada uma pegou a sacola da outra sem perceber. Quando Dona Lúcia chegou em casa para fazer o almoço, achou doce de leite no lugar do coentro e deu uma boa gargalhada.",
+   "enunciado": "Depois de ler o causo acima, escreva em UMA frase curta qual é o assunto principal (a ideia central) dessa história.",
+   "linhas": 3,
+   "resposta_esperada": "Dona Lúcia e sua vizinha trocaram suas sacolas iguais por engano na feira do bairro.",
+   "comentario": "O estudante deve demonstrar compreensão global sintetizando o conflito central (a troca das sacolas iguais entre as duas vizinhas na feira) sem se limitar a detalhes isolados como 'Dona Lúcia ia fazer o almoço' ou 'tinha doce de leite na sacola'."
+  },
+  {
+   "numero": 4,
+   "habilidade": "EF35LP01",
+   "tipo": "multipla",
+   "texto_base": "Observe o mesmo trecho escrito de dois jeitos diferentes para ajudar no ensaio da leitura em voz alta:\n\nJeito 1: No / sábado / de / manhã / o / feirante / gritou / bem / alto.\nJeito 2: No sábado de manhã, / o feirante gritou bem alto.",
+   "enunciado": "Qual jeito ajuda o leitor a ler com fluência e entender melhor o que está lendo?",
+   "alternativas": [
+    "A) O Jeito 1, porque obriga o leitor a parar depois de cada palavra.",
+    "B) O Jeito 1, porque deixa a leitura bem lenta e cortada.",
+    "C) O Jeito 2, porque junta as palavras que formam uma ideia e marca a pausa na vírgula.",
+    "D) O Jeito 2, porque manda pular a vírgula sem fazer nenhuma pausa."
+   ],
+   "resposta_correta": "C",
+   "comentario": "A alternativa C está correta porque a leitura fluente ocorre por blocos de sentido (fraseado) e respeita a marcação sintática da vírgula. Erros em A e B revelam que o estudante ainda associa ler bem à decodificação isolada palavra por palavra; erro em D mostra desatenção à função da barra junto à vírgula."
+  },
+  {
+   "numero": 5,
+   "habilidade": "EF35LP03",
+   "tipo": "multipla",
+   "texto_base": "O pregão diferente\n\nNa feira de sábado em Sobral [CONFERIR], Carlinhos adorava ajudar o tio na barraca de frutas. Um dia, o menino inventou uma rima engraçada para chamar os fregueses: \"Quem comprar cajá maduro vai ganhar sorriso puro!\". Os moradores acharam tanta graça que formaram fila na barraca e compraram todas as frutas rapidinho.",
+   "enunciado": "Se você precisasse escolher outro título que mostrasse a ideia central desse causo, qual seria o melhor?",
+   "alternativas": [
+    "A) O preço do cajá na feira.",
+    "B) A rima de Carlinhos que atraiu os fregueses na feira.",
+    "C) Como plantar pés de cajá no quintal.",
+    "D) Os moradores que acordam cedo aos sábados."
+   ],
+   "resposta_correta": "B",
+   "comentario": "A alternativa B está correta porque um bom título resume a ideia central: a rima criada por Carlinhos e seu efeito de atrair os clientes. Erro em A traz uma informação que sequer aparece no texto; erro em C mostra fuga total do tema por associação livre com a fruta 'cajá'; erro em D foca em um aspecto secundário dos personagens."
+  },
+  {
+   "numero": 6,
+   "habilidade": "EF35LP01",
+   "tipo": "aberta",
+   "texto_base": " Leia silenciosamente e depois prepare-se para ler em voz alta para o(a) professor(a) o causo abaixo:\n\n\"Na barraca de tapioca da Dona Nina, o cheiro de coco ralado ia longe. Quando o sino da igreja bateu oito horas, uma turma de crianças chegou correndo com moedas na mão. Todo mundo queria merendar tapioca quentinha antes de passear pela feira!\"",
+   "enunciado": "a) Antes da leitura em voz alta, sublinhe no texto acima dois grupos de palavras que você vai ler juntinhos sem parar no meio.\nb) Agora, leia o texto em voz alta para o(a) professor(a) respeitando os pontos.",
+   "linhas": 2,
+   "resposta_esperada": "Na parte (a), o estudante sublinha sintagmas/blocos de sentido coerentes (ex.: 'Na barraca de tapioca', 'uma turma de crianças', 'tapioca quentinha'). Na parte (b), realiza a leitura em voz alta com autonomia, ritmo fluido, sem silabar palavra por palavra e marcando as pausas nos pontos.",
+   "comentario": "Esta questão articula o planejamento consciente do fraseado (parte escrita/silenciosa) com a execução oral observada pelo professor (EF35LP01), permitindo verificar se o aluno supera a leitura fragmentada."
+  },
+  {
+   "numero": 7,
+   "habilidade": "EF35LP03",
+   "tipo": "multipla",
+   "texto_base": "A chuva rápida no meio da feira\n\nO céu estava azulzinho quando as famílias chegaram à feira do bairro. De repente, caiu uma chuva rápida, bem típica do nosso tempo. Em vez de irem embora, feirantes e fregueses se juntaram debaixo das lonas das barracas, tomaram café coado e contaram histórias até o sol voltar a brilhar.",
+   "enunciado": "Sobre o que trata essa história?",
+   "alternativas": [
+    "A) Sobre o café coado que estava frio na barraca.",
+    "B) Sobre como feirantes e fregueses aproveitaram a chuva rápida para conversar juntos debaixo das lonas.",
+    "C) Sobre as famílias que voltaram correndo para casa com medo da chuva.",
+    "D) Sobre o céu que ficou nublado o dia inteiro sem aparecer o sol."
+   ],
+   "resposta_correta": "B",
+   "comentario": "A alternativa B está correta porque expressa a compreensão global do texto: a reação acolhedora e comunitária durante a chuva rápida na feira. Erro em A distorce um detalhe do texto; erros em C e D contradizem diretamente as informações explícitas do texto, revelando dificuldade na compreensão básica durante a leitura."
+  },
+  {
+   "numero": 8,
+   "habilidade": "EF35LP03",
+   "tipo": "aberta",
+   "texto_base": "O cachorro vigia da barraca\n\nTodo sábado, o cachorro Pipoca acompanhava Seu Antônio na feira do bairro. Enquanto Seu Antônio pesava o feijão-verde para os clientes, Pipoca ficava sentado bem na frente da caixa de troco. Ninguém chegava perto da caixa sem Seu Antônio ver, porque Pipoca dava um latido alegre avisando o dono.",
+   "enunciado": "Imagine que você vai contar para alguém da sua família o que leu nesse texto. Escreva com suas palavras qual é a ideia central da história e explique por que ela não é apenas sobre 'pesar feijão-verde'.",
+   "linhas": 4,
+   "resposta_esperada": "A ideia central é que o cachorro Pipoca ajudava Seu Antônio vigiando a caixa de troco na feira. Não é apenas sobre pesar feijão-verde porque isso é só um detalhe do que o dono fazia enquanto o cachorro cuidava da caixa.",
+   "comentario": "A questão exige que o estudante não apenas identifique a ideia central (EF35LP03), mas também demonstre metacompreensão ao distinguir o tema global de um detalhe secundário da narrativa."
+  }
+ ],
+ "matriz": [
+  {
+   "habilidade": "EF35LP01",
+   "questoes": [
+    1,
+    4,
+    6
+   ],
+   "o_que_avalia": "Leitura silenciosa e em voz alta de textos curtos com autonomia e fluência, observando o agrupamento de palavras em blocos de sentido e o respeito às pausas e entonações da pontuação."
+  },
+  {
+   "habilidade": "EF35LP03",
+   "questoes": [
+    2,
+    3,
+    5,
+    7,
+    8
+   ],
+   "o_que_avalia": "Identificação da ideia central e compreensão global de causos curtos sobre a feira do bairro, diferenciando o assunto principal de detalhes isolados."
+  }
+ ],
+ "rubrica": [
+  {
+   "criterio": "Identificação e síntese da ideia central (Questões abertas 3 e 8 — EF35LP03)",
+   "nivel_1": "Ainda não identifica o assunto do texto; deixa em branco, copia uma palavra solta ou escreve algo sem relação com o causo lido.",
+   "nivel_2": "Identifica apenas um detalhe secundário ou fato isolado da história (ex.: 'tinha doce de leite' ou 'Seu Antônio pesava feijão'), sem expressar a ideia central.",
+   "nivel_3": "Identifica e escreve corretamente a ideia central do causo em uma frase compreensível, demonstrando entendimento global da história.",
+   "nivel_4": "Sintetiza a ideia central com clareza e autonomia e ainda justifica por que o detalhe citado não representa o texto todo."
+  },
+  {
+   "criterio": "Leitura silenciosa, fraseado e leitura em voz alta com fluência (Questão aberta 6 — EF35LP01)",
+   "nivel_1": "Ainda não realiza a leitura com autonomia; lê palavra por palavra com muitas pausas e não identifica blocos de sentido no texto.",
+   "nivel_2": "Marca parcialmente blocos de palavras, mas na leitura em voz alta ainda hesita em palavras mais longas ou desconsidera os pontos finais.",
+   "nivel_3": "Agrupa palavras em blocos coerentes, lê silenciosamente e depois em voz alta com ritmo contínuo e respeita as pausas dos pontos.",
+   "nivel_4": "Lê o causo curto com plena autonomia, ritmo fluido, respeito à pontuação e entonação expressiva adequada à situação narrada."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "titulo": "Causos da Feira de Sábado: Lendo com Fluência e Descobrindo o Assunto Principal",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Causos da Feira de Sábado",
+   "subtitulo": "3º ano do Ensino Fundamental | Histórias contadas pelas famílias do bairro"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "O que vamos aprender hoje",
+   "topicos": [
+    "Ler textos curtos em silêncio e em voz alta.",
+    "Respeitar as pausas da pontuação para ler com ritmo.",
+    "Descobrir o assunto principal dos causos do nosso bairro."
+   ],
+   "fala_do_professor": "Bom dia, turma! Hoje vamos ler histórias engraçadas da feira do nosso bairro. Nosso desafio é ler sem tropeçar nas palavras e descobrir do que cada história trata."
+  },
+  {
+   "tipo": "pergunta",
+   "titulo": "Pergunta para a turma",
+   "topicos": [
+    "O que mais chama sua atenção na feira de sábado?"
+   ],
+   "fala_do_professor": "Quem já foi à feira livre do bairro no sábado em Sobral [CONFERIR]? Pensem nos cheiros de tapioca e cheiro-verde, nas frutas e nas conversas dos feirantes. Quem quer contar?"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "A feira é lugar de histórias",
+   "topicos": [
+    "Famílias se encontram para comprar rapadura, frutas e cheiro-verde [CONFERIR].",
+    "Feirantes e vizinhos trocam notícias e causos divertidos.",
+    "Essas histórias fazem parte da memória da nossa comunidade."
+   ],
+   "fala_do_professor": "Na feira não se vende só comida boa do nosso semiárido. Lá também nascem muitos causos que as famílias contam em casa."
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Como ler com fluência?",
+   "topicos": [
+    "Leia primeiro com os olhos, em silêncio.",
+    "Junte as palavras em blocos, sem ler uma por uma.",
+    "Faça uma pausa curta na vírgula e maior no ponto final."
+   ],
+   "fala_do_professor": "Para não ler como um robô, palavra por palavra, precisamos juntar as ideias e respeitar os sinais de pontuação. Vamos observar o exemplo na lousa."
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Causo: O papagaio da barraca",
+   "topicos": [
+    "Seu Zé vendia bananas bem maduras na feira de sábado.",
+    "Seu papagaio aprendeu a gritar: 'Olha a banana barata!'",
+    "O bicho gritou preço errado e juntou uma multidão na barraca!"
+   ],
+   "fala_do_professor": "Ouçam como eu leio mudando a voz na exclamação e parando nos pontos. Agora vocês vão ler a cópia impressa na carteira."
+  },
+  {
+   "tipo": "pergunta",
+   "titulo": "Pergunta para a turma",
+   "topicos": [
+    "Em uma frase curta, do que essa história trata?"
+   ],
+   "fala_do_professor": "Atenção, detetives da leitura! Não quero só um detalhe pequeno, como 'tinha banana'. Quero saber o assunto principal da história inteira!"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Detalhe ou Ideia Central?",
+   "topicos": [
+    "Detalhe: uma informação pequena dentro do texto.",
+    "Ideia central: o assunto mais importante de toda a história.",
+    "Para achar a ideia central, pergunte: 'O que aconteceu no geral?'"
+   ],
+   "fala_do_professor": "Dizer que 'Seu Zé vendia bananas' é apenas um detalhe. A ideia central é que o papagaio imitou o feirante e causou uma grande confusão!"
+  },
+  {
+   "tipo": "atividade",
+   "titulo": "Mãos à obra: Leitura em dupla",
+   "topicos": [
+    "Leia o causo impresso em silêncio e sublinhe palavras difíceis.",
+    "Ensaie a leitura em voz alta com sua dupla.",
+    "Descubra e registre a ideia central na folha."
+   ],
+   "fala_do_professor": "Agora cada dupla pega sua folha impressa. Algumas folhas têm marcas de pausa para ajudar no ritmo; outras pedem um título novo. Todos vão conseguir!"
+  },
+  {
+   "tipo": "fechamento",
+   "titulo": "O que aprendemos hoje",
+   "topicos": [
+    "Ler em blocos de palavras deixa a leitura mais gostosa.",
+    "Respeitar a pontuação ajuda a entender o texto.",
+    "Todo causo tem uma ideia central que resume a história."
+   ],
+   "fala_do_professor": "Parabéns pelas leituras em voz alta! Para casa, perguntem a alguém da família um causo da feira de sábado e anotem no caderno para nossa próxima aula."
+  }
+ ]
+}

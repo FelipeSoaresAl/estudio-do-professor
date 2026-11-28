@@ -1,0 +1,163 @@
+{
+ "titulo": "Trilha da Feira de Sábado: Leitura Fluente e Ideia Central",
+ "tipo": "trilha",
+ "objetivo": "Chegar à barraca final da feira (casa 30) lendo causos curtos com ritmo e fluência e descobrindo a ideia central de cada história.",
+ "jogadores": "2 a 4",
+ "materiais": [
+  "tabuleiro impresso de 30 casas",
+  "1 dado comum (ou cartões numerados de 1 a 6)",
+  "4 pinos (tampinhas de garrafa, botões ou sementes do semiárido)",
+  "monte com 18 cartas impressas embaralhadas"
+ ],
+ "regras": [
+  "Coloque todos os pinos na casa INÍCIO (Entrada da Feira).",
+  "Cada jogador lança o dado na sua vez e anda o número de casas sorteado.",
+  "Se parar em uma casa especial com símbolo de carta, pegue a carta do topo, leia primeiro em silêncio e depois cumpra o desafio em voz alta.",
+  "Se cumprir a leitura com ritmo ou acertar a ideia central (com validação dos colegas), fica na casa; se errar, volta 1 casa e passa a vez.",
+  "Vence quem chegar primeiro ou ultrapassar a casa 30 (Banca de Causos)."
+ ],
+ "casas_especiais": [
+  {
+   "casa": 2,
+   "acao": "Barraca do Cheiro-Verde: Pegue uma carta e leia com ritmo."
+  },
+  {
+   "casa": 5,
+   "acao": "Pregão do Feirante: Pegue uma carta de leitura expressiva."
+  },
+  {
+   "casa": 7,
+   "acao": "Vento forte do sertão levou seu chapéu! Volte 2 casas."
+  },
+  {
+   "casa": 9,
+   "acao": "Detetive da Ideia Central: Pegue uma carta."
+  },
+  {
+   "casa": 11,
+   "acao": "Atalho pela barraca de tapioca quentinha! Avance 2 casas."
+  },
+  {
+   "casa": 14,
+   "acao": "Roda de Causos: Pegue uma carta e descubra o assunto principal."
+  },
+  {
+   "casa": 17,
+   "acao": "Sacola trocada por engano! Fique 1 rodada sem jogar."
+  },
+  {
+   "casa": 19,
+   "acao": "Desafio da Pontuação: Pegue uma carta."
+  },
+  {
+   "casa": 22,
+   "acao": "Chuva rápida no meio da feira! Espere sob a lona (volte 1 casa)."
+  },
+  {
+   "casa": 24,
+   "acao": "Detetive da Ideia Central: Pegue uma carta."
+  },
+  {
+   "casa": 27,
+   "acao": "Café coado com os vizinhos! Avance 1 casa e pegue uma carta."
+  },
+  {
+   "casa": 29,
+   "acao": "Quase na chegada! Pegue uma carta final para cruzar a linha."
+  }
+ ],
+ "cartas": [
+  {
+   "titulo": "Carta 1 — Ritmo da vírgula (EF35LP01)",
+   "texto": "Leia em silêncio e depois em voz alta fazendo pausas curtas nas vírgulas: 'Na feira de sábado em Sobral [CONFERIR], comprei rapadura, queijo coalho, banana e coentro.'",
+   "resposta": "O jogador lê sem pausar palavra por palavra, marcando brevemente cada vírgula."
+  },
+  {
+   "titulo": "Carta 2 — Voz de feirante (EF35LP01)",
+   "texto": "Leia primeiro com os olhos e depois em voz alta com animação no ponto de exclamação: 'Olha o cajá maduro! Venha provar a tapioca feita na hora!'",
+   "resposta": "O jogador lê com ritmo contínuo e entonação expressiva nas exclamações."
+  },
+  {
+   "titulo": "Carta 3 — Blocos de sentido (EF35LP01)",
+   "texto": "Leia juntando as palavras de cada bloco, parando só nas barras: 'Logo cedinho, / as famílias do bairro / caminham animadas / até a feira.'",
+   "resposta": "O jogador agrupa as palavras por bloco sem silabar."
+  },
+  {
+   "titulo": "Carta 4 — Causo do papagaio (EF35LP03)",
+   "texto": "Leia: 'Seu Zé vendia frutas. Seu papagaio aprendeu a imitar sua voz e gritou preço barato, juntando uma fila enorme na barraca.' Qual é a ideia central?",
+   "resposta": "O papagaio imitou o feirante gritando preço barato e atraiu muitos fregueses."
+  },
+  {
+   "titulo": "Carta 5 — A troca das sacolas (EF35LP03)",
+   "texto": "Leia: 'Duas vizinhas conversavam perto das verduras. Com sacolas iguais, trocaram as compras sem ver e só notaram em casa.' Do que essa história trata?",
+   "resposta": "Duas vizinhas trocaram suas sacolas iguais por engano na feira."
+  },
+  {
+   "titulo": "Carta 6 — O cachorro Bolinha (EF35LP03)",
+   "texto": "Leia: 'Quando o vento derrubou uma sacola de mangas na feira, o cachorro Bolinha segurou a sacola com cuidado até o dono pegar.' Qual é a ideia central?",
+   "resposta": "O cachorro Bolinha ajudou o dono segurando a sacola de mangas que caiu com o vento."
+  },
+  {
+   "titulo": "Carta 7 — Detalhe ou ideia central? (EF35LP03)",
+   "texto": "No causo do cachorro Bolinha que segurou a sacola de mangas caída, dizer que 'tinha mangas na barraca' é a ideia central ou apenas um detalhe?",
+   "resposta": "É apenas um detalhe; a ideia central é o cachorro ajudar o dono segurando a sacola."
+  },
+  {
+   "titulo": "Carta 8 — Leitura sem tropeço (EF35LP01)",
+   "texto": "Leia em silêncio e depois em voz alta respeitando os pontos: 'O sol esquentava a rua. O vendedor tocou sua buzina. Logo chegou uma turma de crianças.'",
+   "resposta": "O jogador lê as três frases com fluência e faz pausa nos pontos finais."
+  },
+  {
+   "titulo": "Carta 9 — Chuva rápida na feira (EF35LP03)",
+   "texto": "Leia: 'Caiu uma chuva rápida na feira. Em vez de irem embora, feirantes e fregueses ficaram debaixo das lonas contando histórias.' Qual é o assunto principal?",
+   "resposta": "Feirantes e fregueses se abrigaram da chuva rápida sob as lonas e conversaram juntos."
+  },
+  {
+   "titulo": "Carta 10 — Escolha o melhor título (EF35LP03)",
+   "texto": "Carlinhos inventou uma rima engraçada na barraca e vendeu todas as frutas rapidinho. Qual título mostra a ideia central: 'O preço das frutas' ou 'A rima de Carlinhos que atraiu fregueses'?",
+   "resposta": "A rima de Carlinhos que atraiu fregueses."
+  },
+  {
+   "titulo": "Carta 11 — Pergunta e resposta (EF35LP01)",
+   "texto": "Leia mudando a voz na pergunta e na resposta: '— Quanto custa o pacote de cocada, Dona Rosa? — Custa bem baratinho, meu filho!'",
+   "resposta": "O jogador faz entonação de pergunta na primeira frase e de resposta animada na segunda."
+  },
+  {
+   "titulo": "Carta 12 — O chapéu voador (EF35LP03)",
+   "texto": "Leia: 'O vento soprou forte na feira e levou o chapéu de palha de Seu Pedro direto para cima de um cacho de bananas.' Resuma a ideia central em uma frase.",
+   "resposta": "O vento levou o chapéu de Seu Pedro para cima das bananas na feira."
+  },
+  {
+   "titulo": "Carta 13 — Caça ao intruso (EF35LP03)",
+   "texto": "Num causo sobre uma avó que perdeu uma moeda na feira e o cachorro devolveu, qual frase NÃO é a ideia central: (1) 'O cachorro devolveu a moeda da avó' ou (2) 'A feira é aos sábados'?",
+   "resposta": "A frase 2 ('A feira é aos sábados'), pois mostra apenas quando o lugar funciona."
+  },
+  {
+   "titulo": "Carta 14 — Jogral em dupla (EF35LP01)",
+   "texto": "Convide o colega ao lado. Cada um lê uma frase em voz alta sem parar no meio: 'A feira do bairro é pura alegria. / Todo sábado tem encontro de família.'",
+   "resposta": "Os dois leem suas frases com ritmo fluido e sem pausar palavra por palavra."
+  },
+  {
+   "titulo": "Carta 15 — A receita secreta (EF35LP03)",
+   "texto": "Leia: 'Todo mundo perguntava como Dona Nina fazia o bolo de milho tão fofinho. No fim, ela riu e contou que o segredo era o carinho da família.' Qual é a ideia central?",
+   "resposta": "Dona Nina revelou que o segredo do seu famoso bolo de milho era o carinho da família."
+  },
+  {
+   "titulo": "Carta 16 — Leitura expressiva (EF35LP01)",
+   "texto": "Leia primeiro em silêncio e depois em voz alta com calma: 'Quando o sino bateu oito horas, a barraca de tapioca já estava cheinha de moradores.'",
+   "resposta": "O jogador lê a frase inteira com autonomia, ritmo constante e pausa na vírgula e no ponto."
+  },
+  {
+   "titulo": "Carta 17 — O melão gigante (EF35LP03)",
+   "texto": "Leia: 'Seu Raimundo trouxe da roça um melão tão grande que precisou de dois netos para carregar até a barraca da feira.' Do que trata esse causo?",
+   "resposta": "Seu Raimundo levou um melão gigante que precisou de dois netos para ser carregado na feira."
+  },
+  {
+   "titulo": "Carta 18 — Desafio final do contador (EF35LP01 e EF35LP03)",
+   "texto": "Leia com fluência e diga a ideia central: 'Na saída da feira, o neto leu a lista de compras para o avô não esquecer o doce de leite.'",
+   "resposta": "Leitura corrida com entonação adequada; ideia central: o neto ajudou o avô lendo a lista para não esquecer o doce de leite."
+  }
+ ],
+ "variacao_apoio": "Para grupos ou duplas que ainda precisam consolidar a fluência: jogar em duplas colaborativas (dois jogadores controlam o mesmo pino), usar apenas as cartas de 1 a 10 (textos mais curtos e marcados com barras de pausa) e permitir que o colega leia a frase primeiro como modelo antes de o jogador repetir em voz alta.",
+ "variacao_desafio": "Para estudantes que já leem com fluência e rapidez: usar todas as 18 cartas, exigir que o jogador crie também um título criativo após dizer a ideia central e incluir a regra do 'cronômetro natural' (ler sem nenhuma hesitação entre as palavras da mesma frase)."
+}

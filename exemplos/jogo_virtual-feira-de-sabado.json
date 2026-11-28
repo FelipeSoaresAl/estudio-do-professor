@@ -1,0 +1,117 @@
+{
+ "titulo": "Quiz da Feira de Sábado: Leitura Fluente e Ideia Central",
+ "tipo": "quiz",
+ "instrucoes": "O professor projeta cada pergunta na tela e a turma lê primeiro em silêncio e depois junta em voz alta. Em seguida, os estudantes combinam a resposta em duplas e levantam os dedos (1, 2, 3 ou 4) para mostrar a alternativa escolhida.",
+ "perguntas": [
+  {
+   "pergunta": "Antes de ler um causo da feira em voz alta para a turma, qual é o primeiro passo que ajuda a não tropeçar nas palavras?",
+   "alternativas": [
+    "Ler o texto primeiro em silêncio, com os olhos, prestando atenção nas palavras.",
+    "Começar a gritar bem rápido sem olhar o final das frases.",
+    "Pular todas as palavras grandes do texto.",
+    "Ler de trás para frente para treinar a voz."
+   ],
+   "correta": 0,
+   "feedback": "Isso mesmo! Ler primeiro em silêncio prepara nossos olhos e nossa mente para uma leitura em voz alta bem mais tranquila."
+  },
+  {
+   "pergunta": "Na frase: 'Na feira de sábado, Dona Maria comprou cheiro-verde, rapadura e tapioca.' Para que servem as vírgulas na hora de ler?",
+   "alternativas": [
+    "Para mandar o leitor parar e fechar o caderno.",
+    "Para fazer uma pausa bem curtinha e dar ritmo à leitura.",
+    "Para mostrar que a frase deve ser lida com voz de susto.",
+    "Para indicar que o leitor deve ler uma palavra por vez, bem devagar."
+   ],
+   "correta": 1,
+   "feedback": "Muito bem! A vírgula pede uma pausa curtinha, ajudando a gente a respirar e a ler com ritmo."
+  },
+  {
+   "pergunta": "Qual jeito de marcar a frase ajuda o leitor a juntar as palavras em blocos de sentido, sem parecer um robô?",
+   "alternativas": [
+    "O / menino / ajudou / o / avô / na / barraca.",
+    "O menino / ajudou o avô / na barraca.",
+    "Omeninoajudouoavônabarraca.",
+    "O... menino... ajudou... o... avô... na... barraca."
+   ],
+   "correta": 1,
+   "feedback": "Acertou! Quando juntamos as palavras em pequenos blocos de ideias, a leitura fica corrida e muito mais fácil de entender."
+  },
+  {
+   "pergunta": "Observe a frase: 'Olha a manga doce e madurinha!' Como devemos mudar a voz ao encontrar o ponto de exclamação (!)?",
+   "alternativas": [
+    "Ler com voz de sono, quase sussurrando.",
+    "Ler como se estivesse fazendo uma pergunta difícil.",
+    "Dar um tom animado e expressivo, como um feirante chamando os fregueses.",
+    "Parar no meio da palavra 'madurinha' e não terminar."
+   ],
+   "correta": 2,
+   "feedback": "Excelente! O ponto de exclamação pede emoção e entusiasmo na voz, dando vida ao causo."
+  },
+  {
+   "pergunta": "Leia o causo: 'Todo sábado, Seu José levava um guarda-chuva colorido para a feira. Um dia, o vento do sertão levou o guarda-chuva voando por cima das barracas até cair dentro de um cesto de laranjas!' Qual é a ideia central dessa história?",
+   "alternativas": [
+    "Seu José gostava muito de chupar laranjas doces.",
+    "O vento levou o guarda-chuva de Seu José para dentro de um cesto de laranjas na feira.",
+    "A feira do bairro acontece todos os sábados de manhã.",
+    "As barracas da feira são bem coloridas."
+   ],
+   "correta": 1,
+   "feedback": "Mandou bem, detetive! Essa frase resume o acontecimento principal de toda a história, e não apenas um detalhe pequeno."
+  },
+  {
+   "pergunta": "Leia: 'Dona Clara foi comprar coentro, mas se distraiu conversando com a comadre e voltou para casa levando um maço de cebolinha.' O que significa dizer que a ideia central é 'a distração de Dona Clara na feira'?",
+   "alternativas": [
+    "Significa repetir todas as palavras do texto do começo ao fim.",
+    "Significa dizer qual é o assunto mais importante que resume a história toda.",
+    "Significa falar apenas da cor do coentro e da cebolinha.",
+    "Significa inventar um final diferente que não estava no texto."
+   ],
+   "correta": 1,
+   "feedback": "Perfeito! A ideia central é justamente o coração da história: o assunto principal sobre o qual o texto fala."
+  },
+  {
+   "pergunta": "Leia: 'Na barraca de bolos da feira, caiu uma chuva rápida. Os fregueses se juntaram debaixo da lona, tomaram café e contaram piadas até o sol voltar.' Qual destas frases mostra APENAS UM DETALHE, e não a ideia central?",
+   "alternativas": [
+    "Fregueses aproveitaram a chuva rápida para conversar juntos na barraca.",
+    "A chuva aproximou as pessoas que estavam na feira de sábado.",
+    "Havia café para tomar debaixo da lona.",
+    "Todos se divertiram contando piadas enquanto esperavam o sol."
+   ],
+   "correta": 2,
+   "feedback": "Ótima percepção! Saber que 'havia café' é apenas um detalhe; a ideia central mostra tudo o que aconteceu durante a chuva."
+  },
+  {
+   "pergunta": "Leia o causo: 'O cachorro Tobi acompanhou a família até a feira de Sobral [CONFERIR]. Quando uma moeda caiu da bolsa da avó, Tobi pegou a moeda devagarinho com a boca e entregou na mão dela.' Qual seria o melhor título para mostrar a ideia central?",
+   "alternativas": [
+    "As bolsas grandes das avós",
+    "O dia em que Tobi devolveu a moeda perdida na feira",
+    "Como contar moedas de metal",
+    "Os cachorros que dormem no quintal"
+   ],
+   "correta": 1,
+   "feedback": "Show de bola! Um bom título ajuda o leitor a saber logo de cara qual é a ideia central do causo."
+  },
+  {
+   "pergunta": "Um colega leu um causo inteiro palavra por palavra, bem devagar, e no final não soube dizer do que o texto tratava. Que dica de ouro você daria para ajudá-lo?",
+   "alternativas": [
+    "Ler ainda mais devagar, soletrando letra por letra.",
+    "Não olhar para os pontos finais nem para as vírgulas.",
+    "Juntar as palavras em blocos de ideias e perguntar no final: 'O que aconteceu no geral?'",
+    "Decorar apenas a primeira palavra do texto."
+   ],
+   "correta": 2,
+   "feedback": "Que dica incrível! Quando lemos juntando blocos de palavras, nosso cérebro guarda o sentido da frase e entende a ideia central."
+  },
+  {
+   "pergunta": "Leia: 'Dois primos compraram pacotes iguais de rapadura na feira. Conversando no caminho de volta, trocaram os pacotes sem ver. Em casa, descobriram que um levou rapadura com coco e o outro levou rapadura pura.' Qual frase sintetiza melhor a ideia central?",
+   "alternativas": [
+    "Dois primos trocaram por engano seus pacotes iguais de rapadura após a feira.",
+    "A rapadura com coco é mais gostosa do que a rapadura pura.",
+    "Os primos voltaram caminhando muito rápido para casa.",
+    "Na feira do bairro vende-se rapadura de vários sabores."
+   ],
+   "correta": 0,
+   "feedback": "Parabéns, turma! Vocês leram com fluência, juntaram todas as pistas do texto e acertaram em cheio a ideia central!"
+  }
+ ]
+}
