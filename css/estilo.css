@@ -163,3 +163,5 @@ details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .box-notebook h3 { margin: 0 0 4px; }
 .box-notebook ol { padding-left: 20px; margin: 8px 0; }
 .box-notebook li { margin-bottom: 6px; }
+.barra-novo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 6px; }
+.btn-peq { min-height: 44px; padding: 8px 14px; font-size: .9rem; }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=14">
+<link rel="stylesheet" href="css/estilo.css?v=15">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -21,6 +21,7 @@
     <h1>Planejador BNCC</h1>
     <p>Plano de ensino com sequência de aulas, habilidades oficiais da BNCC e as boas práticas do curso. Você escolhe, o Gemini escreve, você revisa e baixa em Word e PDF.</p>
     <p class="mini"><span class="obrig">*</span> campo obrigatório. Os outros ajudam o Gemini a acertar a sua turma.</p>
+    <div class="barra-novo"><span class="mini" id="infoSalvo" hidden>Continuando de onde você parou (fica guardado só neste aparelho).</span><button class="btn btn-sec btn-peq" id="novoPlano" type="button">↺ Começar um plano novo</button></div>
   </div>
 
   <section class="etapa" id="e1">
@@ -102,10 +103,10 @@
 <script src="lib/docx.umd.js"></script>
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=14"></script>
-<script src="js/comum.js?v=14"></script>
-<script src="js/documento.js?v=14"></script>
-<script src="js/planejador.js?v=14"></script>
+<script src="js/bncc-data.js?v=15"></script>
+<script src="js/comum.js?v=15"></script>
+<script src="js/documento.js?v=15"></script>
+<script src="js/planejador.js?v=15"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -115,6 +116,12 @@
   const sel = E.seletorBNCC($("#seletor"), atualizar);
   // restaura o que o professor já tinha preenchido (ao voltar do Gemini)
   const salvo = E.recuperar("planejador") || {};
+  if (Object.keys(salvo).some((k) => k !== "turma" && k !== "etapa" && k !== "ano" && k !== "faixa" && salvo[k] && (!Array.isArray(salvo[k]) || salvo[k].length))) $("#infoSalvo").hidden = false;
+  $("#novoPlano").onclick = () => {
+    if (!confirm("Apagar o que está preenchido e começar um plano novo?")) return;
+    try { localStorage.removeItem("estudio:planejador"); } catch (e) {}
+    location.href = location.pathname;
+  };
   campos.forEach((k) => { if (salvo[k] != null) $("#" + k).value = salvo[k]; });
   if (salvo.turma || salvo.etapa) sel.definir({ turma: salvo.turma, etapa: salvo.etapa, ano: salvo.ano, faixa: salvo.faixa, habs: salvo.habs });
   campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
