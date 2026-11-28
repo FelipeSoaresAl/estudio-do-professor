@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=5">
+<link rel="stylesheet" href="css/estilo.css?v=7">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -33,8 +33,9 @@
     <div class="corpo">
       <p class="aviso info" id="compsInfo">Componente(s): escolha as habilidades na etapa 1.</p>
       <div class="grade2">
-        <label>Tema <span class="obrig" aria-hidden="true">*</span>
-          <input type="text" id="tema" aria-required="true" placeholder="ex.: histórias das famílias do bairro"></label>
+        <label>Tema <span class="rec">recomendado</span>
+          <input type="text" id="tema" placeholder="ex.: histórias das famílias do bairro">
+          <span class="dica">O tema é escolha sua: dá a cara da sua turma e de Sobral ao plano e mantém todas as aulas no mesmo fio. Em branco, o Gemini sugere um e mais 2 alternativas.</span></label>
         <label>Número de aulas
           <select id="naulas"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
         <label>Duração de cada aula (min)
@@ -101,10 +102,10 @@
 <script src="lib/docx.umd.js"></script>
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=5"></script>
-<script src="js/comum.js?v=5"></script>
-<script src="js/documento.js?v=5"></script>
-<script src="js/planejador.js?v=5"></script>
+<script src="js/bncc-data.js?v=7"></script>
+<script src="js/comum.js?v=7"></script>
+<script src="js/documento.js?v=7"></script>
+<script src="js/planejador.js?v=7"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -136,7 +137,6 @@
     const falta = [];
     if (!d.habilidades.length) falta.push("marque pelo menos 1 habilidade (etapa 1)");
     if (d.habilidades.length > 4) falta.push("use no máximo 4 habilidades");
-    if (!d.tema) falta.push("escreva o tema (etapa 2)");
     const av = $("#av3");
     if (falta.length) { E.aviso(av, "atencao", "Antes de copiar: " + falta.join("; ") + ".");  }
     else { av.hidden = true;  }
@@ -146,8 +146,7 @@
     const d = dados();
     if (!d.habilidades.length) { E.toast("Falta escolher as habilidades da BNCC (etapa 1)."); $("#e1").scrollIntoView({ behavior: "smooth" }); return; }
     if (d.habilidades.length > 4) { E.toast("Use no máximo 4 habilidades."); $("#e1").scrollIntoView({ behavior: "smooth" }); return; }
-    if (!d.tema) { E.toast("Falta escrever o tema (etapa 2)."); $("#tema").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#tema").focus(), 400); return; }
-    E.copiar($("#pedido").textContent, b, $("#pedido"));
+    E.copiar($("#pedido").textContent, b, $("#pedido")).then((ok) => { if (ok && !d.tema) E.toast("Pedido copiado! Sem tema, o Gemini vai sugerir um. Dica: um tema seu deixa o plano com a cara da sua turma.", 5000); });
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
 

@@ -12,7 +12,7 @@
       ``,
       `DADOS DO PLANO`,
       `- Turma: ${f.turma}${f.comps ? " | Componente(s): " + f.comps : ""}`,
-      `- Tema: ${f.tema}`,
+      f.tema ? `- Tema: ${f.tema}` : `- Tema: o professor não definiu. Escolha você um tema concreto e significativo para a turma, ligado à necessidade e à marca local; preencha "tema" com ele, "tema_sugerido_pela_ia" com true e "outros_temas" com 2 alternativas diferentes.`,
       `- Número de ${ei ? "encontros/experiências" : "aulas"}: ${f.nAulas}, de ${f.duracao} minutos cada`,
       `- A turma, de forma geral (sem dados pessoais): ${f.perfil || "não informado"}`,
       `- Necessidade ou interesse que move o plano: ${f.necessidade || "não informado"}`,
@@ -43,6 +43,8 @@
     turma: "3º ano do Ensino Fundamental",
     componentes: ["Língua Portuguesa"],
     tema: "...",
+    tema_sugerido_pela_ia: false,
+    outros_temas: [],
     duracao_aula_min: 50,
     justificativa: "2 a 3 frases: por que este plano, ligado à necessidade da turma",
     habilidades: [{ codigo: "EF35LP03", texto: "texto exato da BNCC" }],
@@ -74,6 +76,8 @@
     turma: "Crianças pequenas (4 e 5 anos)",
     campos_de_experiencia: ["O eu, o outro e o nós"],
     tema: "...",
+    tema_sugerido_pela_ia: false,
+    outros_temas: [],
     duracao_aula_min: 40,
     justificativa: "2 a 3 frases",
     habilidades: [{ codigo: "EI03EO01", texto: "texto exato da BNCC" }],
@@ -110,6 +114,7 @@
       [ei ? "Experiências" : "Aulas", `${(p.aulas || []).length} × ${p.duracao_aula_min || "?"} min`],
       ["Professor(a)", autor || "________________________________"],
     ] });
+    if (p.tema_sugerido_pela_ia) B.push({ t: "box", cor: "amarelo", title: "Tema sugerido pela IA: confira se combina com a sua turma", items: [`Tema escolhido: ${p.tema || ""}`].concat((p.outros_temas || []).filter(Boolean).map((t) => "Outra ideia: " + t)).concat(["Prefere outro? Escreva o tema no Planejador e gere o plano de novo."]) });
     if (p.justificativa) { B.push({ t: "h1", x: "1. Justificativa" }); B.push({ t: "p", x: p.justificativa }); }
     B.push({ t: "h1", x: ei ? "2. Objetivos de aprendizagem e desenvolvimento (BNCC)" : "2. Habilidades da BNCC" });
     B.push({ t: "table", head: ["Código", ei ? "Objetivo (texto oficial)" : "Habilidade (texto oficial)"], widths: [18, 82], rows: (p.habilidades || []).map((h) => {

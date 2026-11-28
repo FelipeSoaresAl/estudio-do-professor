@@ -153,3 +153,4 @@ details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .obrig { color: var(--rosa); font-weight: 800; }
 .rotulo-lista { font-weight: 700; font-size: .92rem; color: var(--navy); margin: 4px 0 8px; }
 .rotulo-lista .mini { font-weight: 400; }
+.rec { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--indigo); background: #3D4A8A14; border-radius: 999px; padding: 2px 8px; margin-left: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: .03em; }
