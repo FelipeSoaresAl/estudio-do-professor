@@ -89,13 +89,35 @@
   E.$$ = (sel, el) => [...(el || document).querySelectorAll(sel)];
   E.esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  E.copiar = async function (texto, botao) {
-    try { await navigator.clipboard.writeText(texto); }
-    catch (e) {
-      const ta = document.createElement("textarea"); ta.value = texto; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); ta.remove();
+  // copia com 3 tentativas: API moderna → execCommand → seleção manual (o professor toca em "Copiar" do sistema)
+  E.copiar = async function (texto, botao, alvoManual) {
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(texto); ok = true; } } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = texto; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, texto.length);
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
     }
-    if (botao) { const o = botao.textContent; botao.textContent = "Copiado ✓"; setTimeout(() => (botao.textContent = o), 1800); }
+    if (ok) {
+      if (botao) { const o = botao.dataset.rot || botao.textContent; botao.dataset.rot = o; botao.textContent = "Copiado ✓"; setTimeout(() => (botao.textContent = o), 2200); }
+      E.toast("Pedido copiado! Agora abra o Gemini, cole e envie.");
+    } else if (alvoManual) {
+      const det = alvoManual.closest("details"); if (det) det.open = true;
+      const r = document.createRange(); r.selectNodeContents(alvoManual);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      alvoManual.scrollIntoView({ behavior: "smooth", block: "center" });
+      E.toast("Seu navegador não deixou copiar sozinho. O texto já está selecionado: toque em \"Copiar\" no menu que aparece.", 6000);
+    }
+    return ok;
+  };
+
+  E.toast = function (msg, ms) {
+    let t = document.getElementById("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), ms || 3500);
   };
 
   E.baixar = function (blob, nome) {

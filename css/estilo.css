@@ -146,3 +146,7 @@ details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .enc b { display: block; font-family: var(--f-tit); color: var(--ciano-esc); font-size: .78rem; }
 .enc.agora { border-color: var(--rosa); box-shadow: 0 0 0 3px #E2457A22; }
 @media print { .topo, .rodape, .acoes { display: none; } }
+
+#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 140%); width: min(92vw, 520px); background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 14px; box-shadow: 0 12px 30px #0006; font-weight: 600; z-index: 50; transition: transform .25s; text-align: center; }
+#toast.on { transform: translate(-50%, 0); }
+.pedido::selection, .pedido *::selection { background: #F5A623; color: #0F172A; }

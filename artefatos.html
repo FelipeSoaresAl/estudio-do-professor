@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/estilo.css?v=4">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -89,11 +89,11 @@
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
 <script src="lib/pptxgen.bundle.js"></script>
-<script src="js/bncc-data.js?v=3"></script>
-<script src="js/comum.js?v=3"></script>
-<script src="js/documento.js?v=3"></script>
-<script src="js/artefatos.js?v=3"></script>
-<script src="js/jogos.js?v=3"></script>
+<script src="js/bncc-data.js?v=4"></script>
+<script src="js/comum.js?v=4"></script>
+<script src="js/documento.js?v=4"></script>
+<script src="js/artefatos.js?v=4"></script>
+<script src="js/jogos.js?v=4"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -135,13 +135,17 @@
     const st = { tipo: tipo() }; campos.forEach((k) => (st[k] = $("#" + k).value)); E.guardar("artefatos", st);
     const p = plano();
     const av = $("#av3");
-    if (!p) { E.aviso(av, "atencao", "Antes de copiar: cole o plano de aula na etapa 1."); $("#copiar").disabled = true; $("#pedido").textContent = ""; return; }
-    av.hidden = true; $("#copiar").disabled = false;
+    if (!p) { E.aviso(av, "atencao", "Antes de copiar: cole o plano de aula na etapa 1.");  $("#pedido").textContent = ""; return; }
+    av.hidden = true; 
     $("#pedido").textContent = E.pedidoArtefato(tipo(), p, op());
   }
   document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") ajustaTipo(); if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; atualizar(); });
   campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
-  $("#copiar").onclick = (ev) => E.copiar($("#pedido").textContent, ev.currentTarget);
+  function copiarPedido(b) {
+    if (!plano()) { E.toast("Falta colar o plano de aula (etapa 1)."); $("#planoTxt").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#planoTxt").focus(), 400); return; }
+    E.copiar($("#pedido").textContent, b, $("#pedido"));
+  }
+  $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
 
   function detectar(a) {
     if (a.slides) return "slides";

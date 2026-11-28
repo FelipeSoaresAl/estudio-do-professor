@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/estilo.css?v=4">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -100,10 +100,10 @@
 <script src="lib/docx.umd.js"></script>
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=3"></script>
-<script src="js/comum.js?v=3"></script>
-<script src="js/documento.js?v=3"></script>
-<script src="js/planejador.js?v=3"></script>
+<script src="js/bncc-data.js?v=4"></script>
+<script src="js/comum.js?v=4"></script>
+<script src="js/documento.js?v=4"></script>
+<script src="js/planejador.js?v=4"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -137,11 +137,18 @@
     if (d.habilidades.length > 4) falta.push("use no máximo 4 habilidades");
     if (!d.tema) falta.push("escreva o tema (etapa 2)");
     const av = $("#av3");
-    if (falta.length) { E.aviso(av, "atencao", "Antes de copiar: " + falta.join("; ") + "."); $("#copiar").disabled = true; }
-    else { av.hidden = true; $("#copiar").disabled = false; }
+    if (falta.length) { E.aviso(av, "atencao", "Antes de copiar: " + falta.join("; ") + ".");  }
+    else { av.hidden = true;  }
     $("#pedido").textContent = E.pedidoPlano(d);
   }
-  $("#copiar").onclick = (ev) => E.copiar($("#pedido").textContent, ev.currentTarget);
+  function copiarPedido(b) {
+    const d = dados();
+    if (!d.habilidades.length) { E.toast("Falta escolher as habilidades da BNCC (etapa 1)."); $("#e1").scrollIntoView({ behavior: "smooth" }); return; }
+    if (d.habilidades.length > 4) { E.toast("Use no máximo 4 habilidades."); $("#e1").scrollIntoView({ behavior: "smooth" }); return; }
+    if (!d.tema) { E.toast("Falta escrever o tema (etapa 2)."); $("#tema").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#tema").focus(), 400); return; }
+    E.copiar($("#pedido").textContent, b, $("#pedido"));
+  }
+  $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
 
   function montar(texto) {
     const av = $("#av4");
