@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=2">
+<link rel="stylesheet" href="css/estilo.css?v=3">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -30,10 +30,8 @@
   <section class="etapa" id="e2">
     <header><span class="n">2</span><h2>O seu contexto</h2></header>
     <div class="corpo">
+      <p class="aviso info" id="compsInfo">Componente(s): escolha as habilidades na etapa 1.</p>
       <div class="grade2">
-        <label>Componente(s) que você vai trabalhar
-          <input type="text" id="comps" placeholder="ex.: Língua Portuguesa e Matemática">
-          <span class="dica">Polivalente? Pode juntar mais de um.</span></label>
         <label>Tema
           <input type="text" id="tema" placeholder="ex.: histórias das famílias do bairro"></label>
         <label>Número de aulas
@@ -102,14 +100,14 @@
 <script src="lib/docx.umd.js"></script>
 <script src="lib/pdfmake.min.js"></script>
 <script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=2"></script>
-<script src="js/comum.js?v=2"></script>
-<script src="js/documento.js?v=2"></script>
-<script src="js/planejador.js?v=2"></script>
+<script src="js/bncc-data.js?v=3"></script>
+<script src="js/comum.js?v=3"></script>
+<script src="js/documento.js?v=3"></script>
+<script src="js/planejador.js?v=3"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
-  const campos = ["comps", "tema", "naulas", "duracao", "perfil", "necessidade", "marca", "recursos", "autor", "resposta"];
+  const campos = ["tema", "naulas", "duracao", "perfil", "necessidade", "marca", "recursos", "autor", "resposta"];
   let plano = null;
 
   const sel = E.seletorBNCC($("#seletor"), atualizar);
@@ -123,7 +121,7 @@
   function dados() {
     return {
       etapa: sel.etapa(), turma: sel.turmaTexto(), habilidades: sel.escolhidas(),
-      comps: $("#comps").value.trim(), tema: $("#tema").value.trim(), nAulas: $("#naulas").value, duracao: $("#duracao").value,
+      comps: [...new Set(sel.escolhidas().map((h) => h.comp))].join(" e "), tema: $("#tema").value.trim(), nAulas: $("#naulas").value, duracao: $("#duracao").value,
       perfil: $("#perfil").value.trim(), necessidade: $("#necessidade").value.trim(), marca: $("#marca").value.trim(), recursos: $("#recursos").value.trim(),
     };
   }
@@ -132,6 +130,8 @@
     const st = { turma: sel.turmaValor(), etapa: d.etapa, ano: sel.ano(), faixa: sel.faixa(), habs: d.habilidades.map((h) => h.c) };
     campos.forEach((k) => (st[k] = $("#" + k).value));
     E.guardar("planejador", st);
+    const rotC = d.etapa === "EI" ? "Campo(s) de experiência" : "Componente(s)";
+    $("#compsInfo").innerHTML = d.comps ? `<b>${rotC}:</b> ${E.esc(d.comps)} <span class="mini">(das habilidades que você marcou)</span>` : `${rotC}: escolha as habilidades na etapa 1.`;
     const falta = [];
     if (!d.habilidades.length) falta.push("marque pelo menos 1 habilidade (etapa 1)");
     if (d.habilidades.length > 4) falta.push("use no máximo 4 habilidades");
