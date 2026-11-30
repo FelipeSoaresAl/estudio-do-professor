@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=16">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -86,7 +86,7 @@
           <button class="btn btn-rosa" id="bPDF" type="button">⬇ PDF</button>
           <a class="btn btn-verde" href="artefatos.html?de=plano">Criar artefatos com este plano ➜</a>
         </div>
-        <div class="preview" id="preview"></div>
+        <div class="preview" id="preview" tabindex="0" role="region" aria-label="Pré-visualização"></div>
         <div class="acoes"><button class="btn btn-sec" id="bJSON" type="button">Guardar os dados (.json)</button></div>
         <p class="mini">Revise antes de usar: confira os itens [CONFERIR], ajuste a linguagem para a sua turma e registre o que mudou no fim do documento.</p>
       </div>
@@ -100,16 +100,14 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="lib/docx.umd.js"></script>
-<script src="lib/pdfmake.min.js"></script>
-<script src="lib/vfs_fonts.js"></script>
-<script src="js/bncc-data.js?v=15"></script>
-<script src="js/comum.js?v=15"></script>
-<script src="js/documento.js?v=15"></script>
-<script src="js/planejador.js?v=15"></script>
+<script src="js/bncc-data.js?v=16"></script>
+<script src="js/comum.js?v=16"></script>
+<script src="js/documento.js?v=16"></script>
+<script src="js/planejador.js?v=16"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
+  window.addEventListener("load", () => E.preCarregar("docx", "pdf"));
   const campos = ["tema", "naulas", "duracao", "perfil", "necessidade", "marca", "recursos", "autor", "resposta"];
   let plano = null;
 
@@ -179,8 +177,8 @@
   $("#carregar").onclick = () => $("#arquivo").click();
   $("#arquivo").onchange = async (ev) => { const f = ev.target.files[0]; if (f) { const t = await f.text(); $("#resposta").value = t; montar(t); } };
   const doc = () => E.planoParaDoc(plano, $("#autor").value.trim());
-  $("#bWord").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraWord(doc()), E.nomeArquivo(plano.titulo, "docx")); } finally { b.disabled = false; } };
-  $("#bPDF").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraPDF(doc()), E.nomeArquivo(plano.titulo, "pdf")); } finally { b.disabled = false; } };
+  $("#bWord").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraWord(doc()), E.nomeArquivo(plano.titulo, "docx")); } catch (e) { E.toast("Não consegui gerar o arquivo: " + e.message, 6000); } finally { b.disabled = false; } };
+  $("#bPDF").onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; try { E.baixar(await E.paraPDF(doc()), E.nomeArquivo(plano.titulo, "pdf")); } catch (e) { E.toast("Não consegui gerar o arquivo: " + e.message, 6000); } finally { b.disabled = false; } };
   $("#bJSON").onclick = () => E.baixar(new Blob([JSON.stringify(plano, null, 2)], { type: "application/json" }), E.nomeArquivo(plano.titulo, "json"));
   atualizar();
   if ($("#resposta").value.trim()) { try { plano = E.lerJSON($("#resposta").value); montar($("#resposta").value); } catch (e) {} }

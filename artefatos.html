@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=16">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -89,7 +89,7 @@
       <div id="av4" hidden></div>
       <div id="saida" hidden>
         <div class="acoes" id="botoes"></div>
-        <div class="preview" id="preview"></div>
+        <div class="preview" id="preview" tabindex="0" role="region" aria-label="Pré-visualização"></div>
         <p class="mini">Revise antes de usar com a turma: linguagem, tempo, os itens [CONFERIR] e o gabarito.</p>
       </div>
     </div>
@@ -102,18 +102,15 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="lib/docx.umd.js"></script>
-<script src="lib/pdfmake.min.js"></script>
-<script src="lib/vfs_fonts.js"></script>
-<script src="lib/pptxgen.bundle.js"></script>
-<script src="js/bncc-data.js?v=15"></script>
-<script src="js/comum.js?v=15"></script>
-<script src="js/documento.js?v=15"></script>
-<script src="js/artefatos.js?v=15"></script>
-<script src="js/jogos.js?v=15"></script>
+<script src="js/bncc-data.js?v=16"></script>
+<script src="js/comum.js?v=16"></script>
+<script src="js/documento.js?v=16"></script>
+<script src="js/artefatos.js?v=16"></script>
+<script src="js/jogos.js?v=16"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
+  window.addEventListener("load", () => E.preCarregar("docx", "pdf", "pptx"));
   const QTD = { video: [4, "minutos de vídeo"], slides: [10, "slides"], caderno: [4, "atividades"], avaliacao: [8, "questões"], jogo_virtual: [10, "perguntas ou pares"], jogo_desplugado: [18, "cartas"] };
   const SUBS = { video: [["abertura", "Abertura da aula (para a turma)"], ["revisao", "Retomada ou revisão (para a turma)"], ["familias", "Para as famílias"], ["professor", "Para o professor estudar"]], jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: [["cartas", "Cartas de perguntas e desafios"], ["trilha", "Trilha (tabuleiro + cartas)"]] };
   $("#tipos").innerHTML = Object.entries(E.TIPOS).map(([k, t], i) => `<label class="tipo"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}><span><b>${t.nome}</b><br><span class="mini">${t.desc}</span></span></label>`).join("");

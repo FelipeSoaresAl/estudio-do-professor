@@ -1,7 +1,7 @@
 /* Estúdio do Professor — mobile first, identidade do curso Educação 4.0 (SME Sobral) */
 :root {
-  --navy: #1E293B; --indigo: #3D4A8A; --ciano: #01A5D2; --ciano-esc: #0284A8; --amarelo: #F5A623; --rosa: #E2457A; --verde: #1FA36B;
-  --papel: #F7F6F2; --branco: #fff; --linha: #E2E8F0; --texto: #0F172A; --suave: #475569; --mudo: #64748B;
+  --navy: #1E293B; --indigo: #3D4A8A; --ciano: #01A5D2; --ciano-esc: #01729A; --amarelo: #F5A623; --rosa: #E2457A; --verde: #1FA36B;
+  --papel: #F7F6F2; --branco: #fff; --linha: #E2E8F0; --texto: #0F172A; --suave: #475569; --mudo: #556274;
   --raio: 18px; --sombra: 0 1px 2px #0f172a0d, 0 8px 24px #0f172a12;
   --f-tit: "Montserrat", system-ui, sans-serif; --f-txt: "Open Sans", system-ui, sans-serif;
 }
@@ -43,12 +43,12 @@ p { margin: 0 0 1em; }
 /* botões */
 .btn { appearance: none; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px; border-radius: 14px; font: 700 1rem var(--f-tit); text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .2s, background .2s; }
 .btn:active { transform: scale(.98); }
-.btn-pri { background: var(--ciano); color: #fff; box-shadow: 0 6px 16px #01A5D244; }
-.btn-pri:hover { background: var(--ciano-esc); }
+.btn-pri { background: var(--ciano-esc); color: #fff; box-shadow: 0 6px 16px #01A5D244; }
+.btn-pri:hover { background: #015D7E; }
 .btn-sec { background: #fff; color: var(--navy); border: 2px solid var(--linha); }
 .btn-sec:hover { border-color: var(--ciano); }
-.btn-rosa { background: var(--rosa); color: #fff; }
-.btn-verde { background: var(--verde); color: #fff; }
+.btn-rosa { background: #C42F60; color: #fff; }
+.btn-verde { background: #12804F; color: #fff; }
 .btn-bloco { width: 100%; }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .acoes .btn { flex: 1 1 200px; }
@@ -70,7 +70,7 @@ section.bloco { padding: 28px 0; }
 .passo::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font: 800 1rem var(--f-tit); margin-bottom: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; font-size: .88rem; font-weight: 600; color: var(--navy); }
-.chip button { border: 0; background: none; font-size: 1.1rem; line-height: 1; cursor: pointer; color: var(--rosa); padding: 0 2px; }
+.chip button { border: 0; background: none; font-size: 1.35rem; line-height: 1; cursor: pointer; color: #C2185B; min-width: 40px; min-height: 40px; margin: -10px -10px -10px -4px; border-radius: 50%; }
 .faixa { background: var(--navy); color: #E2E8F0; border-radius: 24px; padding: 24px; }
 .faixa h2, .faixa h3 { color: #fff; }
 .faixa a { color: #7DD3FC; }
@@ -96,7 +96,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ciano); outline:
 .hab:hover { background: #01A5D20d; }
 .hab input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--ciano); }
 .hab b { color: var(--indigo); }
-.hab small { color: var(--mudo); }
+.hab small { color: var(--mudo); font-size: .82rem; }
 .escolhidas { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .pedido { white-space: pre-wrap; font: .85rem/1.5 ui-monospace, Menlo, Consolas, monospace; background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px; max-height: 260px; overflow: auto; }
 .tipos { display: grid; gap: 10px; }
@@ -140,7 +140,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--ciano); outline:
 .rodape p { color: var(--mudo); font-size: .85rem; }
 .ref li { margin-bottom: 6px; }
 details.saiba { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 12px 16px; margin: 10px 0; }
-details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details.saiba summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: flex; align-items: center; margin: -12px 0; }
+details.saiba[open] summary { margin-bottom: 4px; }
 .encontros { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .enc { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 10px 12px; font-size: .86rem; }
 .enc b { display: block; font-family: var(--f-tit); color: var(--ciano-esc); font-size: .78rem; }

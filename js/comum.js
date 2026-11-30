@@ -113,6 +113,17 @@
     return ok;
   };
 
+  // bibliotecas pesadas (Word, PDF, PowerPoint) só são baixadas quando precisam: a página abre rápido no celular
+  const LIBS = { docx: ["lib/docx.umd.js"], pdf: ["lib/pdfmake.min.js", "lib/vfs_fonts.js"], pptx: ["lib/pptxgen.bundle.js"] };
+  const libsProntas = {};
+  const script = (src) => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); erro(new Error("a conexão falhou ao baixar uma parte do Estúdio. Confira a internet e toque de novo.")); }; document.head.appendChild(s); });
+  const libsOk = {};
+  const carregar = (n) => libsProntas[n] || (libsProntas[n] = LIBS[n].reduce((p, src) => p.then(() => script(src)), Promise.resolve()).then(() => { libsOk[n] = true; }).catch((e) => { delete libsProntas[n]; throw e; }));
+  E.libs = (...nomes) => {
+    if (nomes.some((n) => !libsOk[n])) E.toast("Preparando o arquivo… Na primeira vez pode levar alguns segundos.", 8000);
+    return Promise.all(nomes.map(carregar));
+  };
+  E.preCarregar = (...nomes) => { const f = () => Promise.all(nomes.map(carregar)).catch(() => {}); if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 5000 }); else setTimeout(f, 1500); };
   E.toast = function (msg, ms) {
     let t = document.getElementById("toast");
     if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
@@ -191,6 +202,7 @@
         if (t.checked) st.sel.set(t.value, E.porCodigo(t.value)); else st.sel.delete(t.value);
         escolhidas(); return;
       }
+      if (t.dataset.k === "busca") return; // a busca já filtra no input; redesenhar no change (ao sair do campo) engolia o 1º toque na lista
       if (t.dataset.k === "turma") componentes();
       lista();
       st.pronto && aoMudar && aoMudar(api);

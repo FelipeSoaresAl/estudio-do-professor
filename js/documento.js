@@ -11,6 +11,7 @@
 
   // ---------------- WORD (.docx) ----------------
   E.paraWord = async function (doc) {
+    await E.libs("docx");
     const D = window.docx;
     const { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType, BorderStyle, PageBreak, Footer, PageNumber, TableLayoutType } = D;
     const LARG = 9900; const cols = (ws) => ({ columnWidths: ws.map((w) => Math.round(LARG * w / 100)), layout: TableLayoutType.FIXED });
@@ -122,7 +123,8 @@
       },
     };
   };
-  E.paraPDF = function (doc) {
+  E.paraPDF = async function (doc) {
+    await E.libs("pdf");
     return new Promise((ok) => pdfMake.createPdf(E.paraPDFDef(doc)).getBlob(ok));
   };
 
@@ -135,7 +137,7 @@
       else if (b.t === "p") h += `<p${b.i ? ' class="it"' : ""}>${b.b ? "<b>" : ""}${rich(b.x)}${b.b ? "</b>" : ""}</p>`;
       else if (b.t === "ul" || b.t === "ol") h += `<${b.t}>${(b.items || []).map((i) => `<li>${rich(i)}</li>`).join("")}</${b.t}>`;
       else if (b.t === "meta") h += `<table class="meta">${b.rows.map(([k, v]) => `<tr><th>${s(k)}</th><td>${rich(v)}</td></tr>`).join("")}</table>`;
-      else if (b.t === "table") h += `<div class="tbl"><table>${b.head ? `<tr>${b.head.map((x) => `<th>${s(x)}</th>`).join("")}</tr>` : ""}${b.rows.map((r) => `<tr>${r.map((x) => `<td>${rich(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      else if (b.t === "table") h += `<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>${b.head ? `<tr>${b.head.map((x) => `<th>${s(x)}</th>`).join("")}</tr>` : ""}${b.rows.map((r) => `<tr>${r.map((x) => `<td>${rich(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
       else if (b.t === "box") h += `<div class="box ${b.cor || "azul"}">${b.title ? `<b>${s(b.title)}</b>` : ""}${b.x ? `<p>${rich(b.x)}</p>` : ""}${b.items ? `<ul>${b.items.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>` : ""}</div>`;
       else if (b.t === "lines") h += `<div class="linhas">${"<span></span>".repeat(b.n || 3)}</div>`;
       else if (b.t === "aluno") h += `<div class="aluno">${(b.campos || ["Nome"]).map((x) => `<span><b>${s(x)}:</b></span>`).join("")}</div>`;

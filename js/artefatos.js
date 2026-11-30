@@ -255,6 +255,7 @@
 
   // ---------- slides ----------
   E.slidesParaPptx = async function (s0) {
+    await E.libs("pptx");
     const s = JSON.parse(JSON.stringify(s0));
     const P = new PptxGenJS(); P.layout = "LAYOUT_WIDE"; P.title = s.titulo || "Aula";
     const NAVY = "1E293B", CIANO = "0891B2", ROSA = "DB2777", AMAR = "F59E0B", CLARO = "F8FAFC";
@@ -279,7 +280,8 @@
     });
     return P.write({ outputType: "blob" });
   };
-  E.slidesParaPDF = function (s0) {
+  E.slidesParaPDF = async function (s0) {
+    await E.libs("pdf");
     const s = JSON.parse(JSON.stringify(s0));
     const content = [];
     (s.slides || []).forEach((sl, i) => {
