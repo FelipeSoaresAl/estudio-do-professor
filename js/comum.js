@@ -124,7 +124,7 @@
   };
 
   // bibliotecas pesadas (Word, PDF, PowerPoint) só são baixadas quando precisam: a página abre rápido no celular
-  const LIBS = { docx: ["lib/docx.umd.js"], pdf: ["lib/pdfmake.min.js", "lib/vfs_fonts.js"], pptx: ["lib/pptxgen.bundle.js"], dcrc: ["js/dcrc-data.js?v=17"] };
+  const LIBS = { docx: ["lib/docx.umd.js"], pdf: ["lib/pdfmake.min.js", "lib/vfs_fonts.js"], pptx: ["lib/pptxgen.bundle.js"], dcrc: ["js/dcrc-data.js?v=18"] };
   const libsProntas = {};
   const script = (src) => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); erro(new Error("a conexão falhou ao baixar uma parte do Estúdio. Confira a internet e toque de novo.")); }; document.head.appendChild(s); });
   const libsOk = {};
