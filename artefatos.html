@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=18">
+<link rel="stylesheet" href="css/estilo.css?v=19">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -82,15 +82,17 @@
   <section class="etapa" id="e4">
     <header><span class="n">4</span><h2>Cole a resposta e baixe</h2></header>
     <div class="corpo">
+      <div id="avTroca" class="aviso atencao" hidden></div>
       <label>Resposta do Gemini
         <textarea id="resposta" rows="6" placeholder="Cole aqui o bloco de código"></textarea></label>
-      <div class="acoes"><button class="btn btn-pri" id="montar" type="button">Montar o artefato</button><button class="btn btn-sec" id="abrirResp" type="button">Abrir arquivo .json</button></div>
+      <div class="acoes"><button class="btn btn-pri" id="montar" type="button">Montar o artefato</button><button class="btn btn-sec" id="abrirResp" type="button">Abrir arquivo .json</button><button class="btn btn-sec" id="limparResp" type="button">🗑 Limpar a resposta</button></div>
       <input type="file" id="arqResp" accept=".json,application/json,text/plain" hidden>
       <div id="av4" hidden></div>
       <div id="saida" hidden>
         <div class="acoes" id="botoes"></div>
         <div class="preview" id="preview" tabindex="0" role="region" aria-label="Pré-visualização"></div>
         <p class="mini">Revise antes de usar com a turma: linguagem, tempo, os itens [CONFERIR] e o gabarito.</p>
+        <div class="acoes"><button class="btn btn-verde" id="outro" type="button">＋ Criar outro artefato com este plano</button></div>
       </div>
     </div>
   </section>
@@ -102,11 +104,11 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=18"></script>
-<script src="js/comum.js?v=18"></script>
-<script src="js/documento.js?v=18"></script>
-<script src="js/artefatos.js?v=18"></script>
-<script src="js/jogos.js?v=18"></script>
+<script src="js/bncc-data.js?v=19"></script>
+<script src="js/comum.js?v=19"></script>
+<script src="js/documento.js?v=19"></script>
+<script src="js/artefatos.js?v=19"></script>
+<script src="js/jogos.js?v=19"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -192,6 +194,7 @@
     try {
       artefato = E.lerJSON($("#resposta").value);
       tipoMontado = detectar(artefato);
+      $("#avTroca").hidden = true;
       const cc = E.conferirCodigos(artefato);
       let msg = `<b>${E.TIPOS[tipoMontado].nome} pronto.</b>`, cls = "ok";
       if (cc.inexistentes.length) { cls = "erro"; msg += `<br>⚠ Código(s) que não existem na BNCC: ${cc.inexistentes.join(", ")}. Peça correção ao Gemini.`; }
@@ -220,6 +223,22 @@
     } catch (e) { E.aviso(av, "erro", e.message); $("#saida").hidden = true; }
   }
   $("#montar").onclick = montar;
+  // limpar só a resposta (o plano fica) para montar outro artefato
+  function limparResposta() {
+    $("#resposta").value = ""; artefato = null; tipoMontado = null;
+    $("#saida").hidden = true; $("#av4").hidden = true; $("#avTroca").hidden = true; $("#preview").innerHTML = "";
+    atualizar();
+  }
+  $("#limparResp").onclick = () => { if ($("#resposta").value.trim() && !confirm("Apagar a resposta do Gemini e o artefato montado? O plano continua.")) return; limparResposta(); E.toast("Resposta apagada. O plano continua aqui."); };
+  $("#outro").onclick = () => { limparResposta(); $("#e2").scrollIntoView({ behavior: "smooth", block: "start" }); E.toast("Escolha o próximo artefato, copie o novo pedido e cole a nova resposta."); };
+  function avisoTroca() {
+    const t = tipo(); let antes = tipoMontado;
+    if (!antes && $("#resposta").value.trim()) { try { antes = detectar(E.lerJSON($("#resposta").value)); } catch (e) {} }
+    const av = $("#avTroca");
+    if (antes && antes !== t) { av.innerHTML = `A resposta abaixo é de <b>${E.esc(E.TIPOS[antes].nome)}</b>. Para criar <b>${E.esc(E.TIPOS[t].nome)}</b>: toque em <b>Limpar a resposta</b>, copie o novo pedido (etapa 3) e cole aqui a resposta nova.`; av.hidden = false; }
+    else av.hidden = true;
+  }
+  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") avisoTroca(); });
   $("#abrirResp").onclick = () => $("#arqResp").click();
   $("#arqResp").onchange = async (ev) => { const f = ev.target.files[0]; if (f) { $("#resposta").value = await f.text(); montar(); } };
   atualizar();
