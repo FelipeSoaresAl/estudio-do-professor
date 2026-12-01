@@ -18,6 +18,10 @@
     L.push(`Título: ${p.titulo || ""}`, `Turma: ${p.turma || ""}`, `Componentes/campos: ${(p.componentes || p.campos_de_experiencia || []).join(", ")}`, `Tema: ${p.tema || ""}`);
     L.push("Habilidades/objetivos da BNCC (use só estes, com código e texto exatos):");
     (p.habilidades || []).forEach((h) => { const of = E.porCodigo(h.codigo); L.push(`(${h.codigo}) ${of ? of.t : h.texto}`); });
+    if (/DCRC/i.test(p.referencial || "") && E.dcrcPronto()) {
+      L.push("Referencial: BNCC e DCRC (Documento Curricular Referencial do Ceará). O material deve trabalhar estes objetos do DCRC:");
+      L.push(E.textoDCRC((p.habilidades || []).map((h) => ({ c: (h.codigo || "").toUpperCase() }))));
+    }
     if ((p.objetivos || []).length) L.push("Objetivos: " + p.objetivos.join(" | "));
     if (p.fio_condutor) L.push(`Fio condutor: ${p.fio_condutor.objetivo} → ${p.fio_condutor.o_que_o_aluno_faz} → ${p.fio_condutor.como_verifico}`);
     if (p.marca_local) L.push("Marca local: " + p.marca_local);

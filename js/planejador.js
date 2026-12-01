@@ -6,7 +6,7 @@
   E.pedidoPlano = function (f) {
     const ei = f.etapa === "EI";
     const habs = E.listaHabilidades(f.habilidades);
-    const esquema = ei ? ESQUEMA_EI : ESQUEMA_EF;
+    const esquema = Object.assign({}, ei ? ESQUEMA_EI : ESQUEMA_EF, f.dcrc ? { referencial: "BNCC e DCRC" } : {});
     return [
       `Você é um(a) planejador(a) pedagógico(a) experiente da rede pública municipal de Sobral-CE. Monte um ${ei ? "PLANO DE EXPERIÊNCIAS" : "PLANO DE ENSINO com SEQUÊNCIA DE AULAS"} completo para o(a) professor(a), seguindo as regras abaixo.`,
       ``,
@@ -22,6 +22,13 @@
       ei ? `OBJETIVOS DE APRENDIZAGEM E DESENVOLVIMENTO DA BNCC (use só estes, com código e texto exatos):` : `HABILIDADES DA BNCC (use só estas, com código e texto exatos):`,
       habs,
       ``,
+      ...(f.dcrc ? [
+        `REFERENCIAL DO CEARÁ: DCRC (Documento Curricular Referencial do Ceará)`,
+        ei ? `A rede trabalha com o DCRC. Use as práticas pedagógicas sugeridas pelo DCRC para cada objetivo como base das experiências:` : `A rede trabalha com o DCRC. Os conteúdos de cada aula devem desenvolver o objeto de conhecimento e os objetos específicos do DCRC de cada habilidade. Diga, em cada aula, qual objeto específico ela trabalha:`,
+        E.textoDCRC(f.habilidades),
+        `Preencha "referencial" com "BNCC e DCRC".`,
+        ``,
+      ] : []),
       `BOAS PRÁTICAS OBRIGATÓRIAS`,
       ...E.regrasBase(f.etapa).map((r, i) => `${i + 1}. ${r}`),
       ei
@@ -109,6 +116,7 @@
     const comps = (p.componentes || p.campos_de_experiencia || []).join(", ");
     B.push({ t: "meta", rows: [
       ["Turma", p.turma || ""],
+      ...(/DCRC/i.test(p.referencial || "") ? [["Referencial", "BNCC e DCRC (Documento Curricular Referencial do Ceará)"]] : []),
       [ei ? "Campos de experiência" : "Componente(s)", comps],
       ["Tema", p.tema || ""],
       [ei ? "Experiências" : "Aulas", `${(p.aulas || []).length} × ${p.duracao_aula_min || "?"} min`],
@@ -116,11 +124,18 @@
     ] });
     if (p.tema_sugerido_pela_ia) B.push({ t: "box", cor: "amarelo", title: "Tema sugerido pela IA: confira se combina com a sua turma", items: [`Tema escolhido: ${p.tema || ""}`].concat((p.outros_temas || []).filter(Boolean).map((t) => "Outra ideia: " + t)).concat(["Prefere outro? Escreva o tema no Planejador e gere o plano de novo."]) });
     if (p.justificativa) { B.push({ t: "h1", x: "1. Justificativa" }); B.push({ t: "p", x: p.justificativa }); }
-    B.push({ t: "h1", x: ei ? "2. Objetivos de aprendizagem e desenvolvimento (BNCC)" : "2. Habilidades da BNCC" });
+    B.push({ t: "h1", x: ei ? "2. Objetivos de aprendizagem e desenvolvimento (BNCC)" : /DCRC/i.test(p.referencial || "") ? "2. Habilidades (BNCC e DCRC)" : "2. Habilidades da BNCC" });
     B.push({ t: "table", head: ["Código", ei ? "Objetivo (texto oficial)" : "Habilidade (texto oficial)"], widths: [18, 82], rows: (p.habilidades || []).map((h) => {
       const of = E.porCodigo(h.codigo);
-      return [`**${(h.codigo || "").toUpperCase()}**`, of ? of.t : (h.texto || "") + "  (ATENÇÃO: código não encontrado na BNCC; confira)"];
+      return [`**${(h.codigo || "").toUpperCase()}**`, of ? of.t + (of.ce ? "  (habilidade própria do DCRC)" : "") : (h.texto || "") + "  (ATENÇÃO: código não encontrado na BNCC; confira)"];
     }) });
+    const dc = /DCRC/i.test(p.referencial || "") && E.dcrcPronto() ? (p.habilidades || []).map((h) => [(h.codigo || "").toUpperCase(), E.dcrc((h.codigo || "").toUpperCase())]).filter((x) => x[1]) : [];
+    if (dc.length) {
+      B.push({ t: "h2", x: ei ? "Práticas pedagógicas sugeridas pelo DCRC (Ceará)" : "Objetos de conhecimento do DCRC (Ceará)" });
+      B.push(ei
+        ? { t: "table", head: ["Código", "Práticas pedagógicas sugeridas (DCRC)"], widths: [18, 82], rows: dc.map(([c, d]) => [`**${c}**`, d.p || ""]) }
+        : { t: "table", head: ["Código", "Objeto de conhecimento", "Objetos específicos (DCRC)"], widths: [16, 30, 54], rows: dc.map(([c, d]) => [`**${c}**`, d.o || "", d.x || ""]) });
+    }
     if ((p.objetivos || []).length) { B.push({ t: "h2", x: "Objetivos do plano" }); B.push({ t: "ul", items: p.objetivos }); }
     if (p.fio_condutor) {
       B.push({ t: "h1", x: "3. Fio condutor" });

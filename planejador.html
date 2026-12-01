@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=16">
+<link rel="stylesheet" href="css/estilo.css?v=17">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -19,7 +19,7 @@
 <main class="wrap">
   <div class="app-cab">
     <h1>Planejador BNCC</h1>
-    <p>Plano de ensino com sequência de aulas, habilidades oficiais da BNCC e as boas práticas do curso. Você escolhe, o Gemini escreve, você revisa e baixa em Word e PDF.</p>
+    <p>Plano de ensino com sequência de aulas, habilidades oficiais da BNCC (e, se quiser, os objetos de conhecimento do DCRC do Ceará) e as boas práticas do curso. Você escolhe, o Gemini escreve, você revisa e baixa em Word e PDF.</p>
     <p class="mini"><span class="obrig">*</span> campo obrigatório. Os outros ajudam o Gemini a acertar a sua turma.</p>
     <div class="barra-novo"><span class="mini" id="infoSalvo" hidden>Continuando de onde você parou (fica guardado só neste aparelho).</span><button class="btn btn-sec btn-peq" id="novoPlano" type="button">↺ Começar um plano novo</button></div>
   </div>
@@ -100,10 +100,10 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=16"></script>
-<script src="js/comum.js?v=16"></script>
-<script src="js/documento.js?v=16"></script>
-<script src="js/planejador.js?v=16"></script>
+<script src="js/bncc-data.js?v=17"></script>
+<script src="js/comum.js?v=17"></script>
+<script src="js/documento.js?v=17"></script>
+<script src="js/planejador.js?v=17"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -121,20 +121,20 @@
     location.href = location.pathname;
   };
   campos.forEach((k) => { if (salvo[k] != null) $("#" + k).value = salvo[k]; });
-  if (salvo.turma || salvo.etapa) sel.definir({ turma: salvo.turma, etapa: salvo.etapa, ano: salvo.ano, faixa: salvo.faixa, habs: salvo.habs });
+  if (salvo.turma || salvo.etapa) sel.definir({ turma: salvo.turma, etapa: salvo.etapa, ano: salvo.ano, faixa: salvo.faixa, habs: salvo.habs, dcrc: salvo.dcrc });
   campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
   campos.forEach((k) => $("#" + k).addEventListener("change", atualizar));
 
   function dados() {
     return {
-      etapa: sel.etapa(), turma: sel.turmaTexto(), habilidades: sel.escolhidas(),
+      etapa: sel.etapa(), turma: sel.turmaTexto(), habilidades: sel.escolhidas(), dcrc: sel.dcrc(),
       comps: [...new Set(sel.escolhidas().map((h) => h.comp))].join(" e "), tema: $("#tema").value.trim(), nAulas: $("#naulas").value, duracao: $("#duracao").value,
       perfil: $("#perfil").value.trim(), necessidade: $("#necessidade").value.trim(), marca: $("#marca").value.trim(), recursos: $("#recursos").value.trim(),
     };
   }
   function atualizar() {
     const d = dados();
-    const st = { turma: sel.turmaValor(), etapa: d.etapa, ano: sel.ano(), faixa: sel.faixa(), habs: d.habilidades.map((h) => h.c) };
+    const st = { turma: sel.turmaValor(), etapa: d.etapa, ano: sel.ano(), faixa: sel.faixa(), habs: d.habilidades.map((h) => h.c), dcrc: d.dcrc };
     campos.forEach((k) => (st[k] = $("#" + k).value));
     E.guardar("planejador", st);
     const rotC = d.etapa === "EI" ? "Campo(s) de experiência" : "Componente(s)";
@@ -155,10 +155,11 @@
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
 
-  function montar(texto) {
+  async function montar(texto) {
     const av = $("#av4");
     try {
       plano = E.lerJSON(texto);
+      if ((/DCRC/i.test(plano.referencial || "") || /CEEF|\dCE\b/.test(JSON.stringify(plano.habilidades || ""))) && !E.dcrcPronto()) { try { await E.libs("dcrc"); } catch (e) {} }
       const pedidos = sel.escolhidas().map((h) => h.c);
       const cc = E.conferirCodigos(plano, pedidos);
       let msg = `<b>Plano montado.</b> ${(plano.aulas || []).length} aula(s).`;

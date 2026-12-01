@@ -166,3 +166,9 @@ details.saiba[open] summary { margin-bottom: 4px; }
 .box-notebook li { margin-bottom: 6px; }
 .barra-novo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 6px; }
 .btn-peq { min-height: 44px; padding: 8px 14px; font-size: .9rem; }
+/* DCRC */
+.opcao-dcrc { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; background: #FFF7E6; border: 1px solid #F5A62366; border-radius: 12px; padding: 10px 12px; margin: 4px 0 10px; cursor: pointer; }
+.opcao-dcrc input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--ciano-esc); }
+.hab .dcrc { display: block; margin-top: 6px; padding: 6px 8px; border-left: 3px solid var(--amarelo); background: #FFF7E6; border-radius: 0 8px 8px 0; font-size: .86rem; color: #3b3320; }
+.hab .dcrc b { color: #8a5a00; margin-right: 4px; }
+.selo-ce { font-size: .72rem; font-weight: 700; color: #8a5a00; background: #FFF0CC; border-radius: 999px; padding: 1px 8px; }

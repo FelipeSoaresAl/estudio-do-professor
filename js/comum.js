@@ -15,27 +15,37 @@
   ];
   E.semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+  // DCRC (Documento Curricular Referencial do Ceará): carregado só quando o professor liga a opção
+  E.dcrcPronto = () => !!window.DCRC;
+  E.dcrc = (c) => (window.DCRC && window.DCRC.objetos[c]) || null;
+  const todas = (comDcrc) => (comDcrc && window.DCRC ? BNCC.concat(window.DCRC.habilidades_ce) : BNCC);
   E.componentes = function (etapa) {
     const set = new Set(BNCC.filter((h) => h.e === etapa).map((h) => h.comp));
     return [...set].sort((a, b) => a.localeCompare(b, "pt"));
   };
 
   // filtro: etapa, ano (número) ou faixa (texto), componente ('' = todos), busca livre
-  E.filtrar = function ({ etapa, ano, faixa, comp, busca }) {
+  E.filtrar = function ({ etapa, ano, faixa, comp, busca, dcrc }) {
     const q = E.semAcento(busca).split(/\s+/).filter(Boolean);
-    return BNCC.filter((h) => {
+    return todas(dcrc).filter((h) => {
       if (h.e !== etapa) return false;
       if (etapa === "EI") { if (faixa && h.f !== faixa) return false; }
       else if (ano && !h.a.includes(+ano)) return false;
       if (comp && h.comp !== comp) return false;
       if (q.length) {
-        const alvo = E.semAcento(h.c + " " + h.t + " " + h.comp);
+        const d = dcrc && E.dcrc(h.c);
+        const alvo = E.semAcento(h.c + " " + h.t + " " + h.comp + (d ? " " + (d.o || "") + " " + (d.x || "") : ""));
         return q.every((w) => alvo.includes(w));
       }
       return true;
     });
   };
-  E.porCodigo = (c) => BNCC.find((h) => h.c === (c || "").toUpperCase().replace(/[()\s]/g, ""));
+  E.porCodigo = (c) => { const k = (c || "").toUpperCase().replace(/[()\s]/g, ""); return todas(true).find((h) => h.c === k); };
+  // texto do DCRC para o pedido: objeto de conhecimento e objetos específicos de cada habilidade
+  E.textoDCRC = function (habs) {
+    return habs.map((h) => { const d = E.dcrc(h.c); if (!d) return `(${h.c}) sem quadro próprio no DCRC: siga o texto da habilidade.`;
+      return d.p ? `(${h.c}) Práticas pedagógicas sugeridas pelo DCRC: ${d.p}` : `(${h.c})${d.pl ? " Prática de linguagem: " + d.pl + "." : ""} Objeto de conhecimento: ${d.o || "—"}. Objetos específicos (DCRC): ${d.x || "—"}`; }).join("\n");
+  };
 
   // ---------- Boas práticas do curso (entram em todo pedido) ----------
   E.regrasBase = function (etapa) {
@@ -78,7 +88,7 @@
   // confere códigos citados contra a BNCC oficial e contra a lista pedida
   E.conferirCodigos = function (obj, pedidos) {
     const txt = JSON.stringify(obj);
-    const achados = [...new Set((txt.match(/E[IF]\d{2}[A-Z]{2}\d{2}/g) || []))];
+    const achados = [...new Set((txt.match(/(?:CE)?E[IF]\d{2}[A-Z]{2}\d{2}(?:CE)?/g) || []))];
     const inexistentes = achados.filter((c) => !E.porCodigo(c));
     const foraDaLista = pedidos && pedidos.length ? achados.filter((c) => E.porCodigo(c) && !pedidos.includes(c)) : [];
     return { achados, inexistentes, foraDaLista };
@@ -114,13 +124,13 @@
   };
 
   // bibliotecas pesadas (Word, PDF, PowerPoint) só são baixadas quando precisam: a página abre rápido no celular
-  const LIBS = { docx: ["lib/docx.umd.js"], pdf: ["lib/pdfmake.min.js", "lib/vfs_fonts.js"], pptx: ["lib/pptxgen.bundle.js"] };
+  const LIBS = { docx: ["lib/docx.umd.js"], pdf: ["lib/pdfmake.min.js", "lib/vfs_fonts.js"], pptx: ["lib/pptxgen.bundle.js"], dcrc: ["js/dcrc-data.js?v=17"] };
   const libsProntas = {};
   const script = (src) => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); erro(new Error("a conexão falhou ao baixar uma parte do Estúdio. Confira a internet e toque de novo.")); }; document.head.appendChild(s); });
   const libsOk = {};
   const carregar = (n) => libsProntas[n] || (libsProntas[n] = LIBS[n].reduce((p, src) => p.then(() => script(src)), Promise.resolve()).then(() => { libsOk[n] = true; }).catch((e) => { delete libsProntas[n]; throw e; }));
   E.libs = (...nomes) => {
-    if (nomes.some((n) => !libsOk[n])) E.toast("Preparando o arquivo… Na primeira vez pode levar alguns segundos.", 8000);
+    if (nomes.some((n) => !libsOk[n] && n !== "dcrc")) E.toast("Preparando o arquivo… Na primeira vez pode levar alguns segundos.", 8000);
     return Promise.all(nomes.map(carregar));
   };
   E.preCarregar = (...nomes) => { const f = () => Promise.all(nomes.map(carregar)).catch(() => {}); if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 5000 }); else setTimeout(f, 1500); };
@@ -164,11 +174,24 @@
       </div>
       <label>Buscar por palavra ou código
         <input data-k="busca" type="search" placeholder="ex.: leitura, fração, EF03MA01" autocomplete="off"></label>
+      <label class="opcao-dcrc"><input type="checkbox" data-k="dcrc"> <span><b>Mostrar também o DCRC (Ceará)</b><br><span class="mini">Objetos de conhecimento e objetos específicos do Documento Curricular Referencial do Ceará em cada habilidade, e as habilidades próprias do Ceará.</span></span></label>
       <p class="rotulo-lista">Habilidades da BNCC <span class="obrig" aria-hidden="true">*</span> <span class="mini" data-cont aria-live="polite"></span></p>
       <div class="lista-habs" data-lista></div>
       <div class="escolhidas" data-escolhidas aria-live="polite"></div>`;
     const st = { sel: new Map(), pronto: false };
     const g = (k) => E.$(`[data-k="${k}"]`, raiz);
+    const comDcrc = () => g("dcrc").checked && E.dcrcPronto();
+    const blocoDcrc = (h) => {
+      const d = comDcrc() && E.dcrc(h.c); if (!d) return "";
+      const corta = (t) => (t.length > 230 ? t.slice(0, 227) + "…" : t);
+      return `<span class="dcrc"><b>DCRC</b> ${d.p ? "Práticas sugeridas: " + E.esc(corta(d.p)) : `${d.o ? "<i>Objeto:</i> " + E.esc(d.o) + ". " : ""}${d.x ? "<i>Específicos:</i> " + E.esc(corta(d.x)) : ""}`}</span>`;
+    };
+    async function ligarDcrc() {
+      if (!g("dcrc").checked) { lista(); st.pronto && aoMudar && aoMudar(api); return; }
+      E.$("[data-cont]", raiz).textContent = "Carregando o DCRC…";
+      try { await E.libs("dcrc"); } catch (e) { g("dcrc").checked = false; E.toast("Não consegui carregar o DCRC. Confira a internet e tente de novo.", 5000); }
+      lista(); st.pronto && aoMudar && aoMudar(api);
+    }
     const partes = () => { const [et, n] = g("turma").value.split(":"); return { etapa: et, n: +n }; };
     function componentes() {
       const { etapa } = partes(), atual = g("comp").value;
@@ -179,14 +202,14 @@
     }
     function filtro() {
       const { etapa, n } = partes();
-      return { etapa, ano: etapa === "EI" ? "" : n, faixa: etapa === "EI" ? E.FAIXAS_EI[n] : "", comp: g("comp").value, busca: g("busca").value };
+      return { etapa, ano: etapa === "EI" ? "" : n, faixa: etapa === "EI" ? E.FAIXAS_EI[n] : "", comp: g("comp").value, busca: g("busca").value, dcrc: comDcrc() };
     }
     function lista() {
       const r = E.filtrar(filtro());
       E.$("[data-cont]", raiz).textContent = r.length ? `${r.length} encontrada(s). Marque de 1 a 4.` : "Nenhuma encontrada. Tente outra palavra ou escolha \"Todos\".";
       E.$("[data-lista]", raiz).innerHTML = r.slice(0, 120).map((h) => `
         <label class="hab"><input type="checkbox" value="${h.c}" ${st.sel.has(h.c) ? "checked" : ""}>
-          <span><b>${h.c}</b> <small>${E.esc(h.comp)}</small><br>${E.esc(h.t)}</span></label>`).join("") +
+          <span><b>${h.c}</b> <small>${E.esc(h.comp)}</small>${h.ce ? ' <span class="selo-ce">só no DCRC</span>' : ""}<br>${E.esc(h.t)}${blocoDcrc(h)}</span></label>`).join("") +
         (r.length > 120 ? `<p class="mini" style="padding:8px 12px">Mostrando 120. Use a busca para achar mais rápido.</p>` : "");
     }
     function escolhidas() {
@@ -198,6 +221,7 @@
     }
     raiz.addEventListener("change", (ev) => {
       const t = ev.target;
+      if (t.dataset.k === "dcrc") { ligarDcrc(); return; }
       if (t.matches('input[type="checkbox"]')) {
         if (t.checked) st.sel.set(t.value, E.porCodigo(t.value)); else st.sel.delete(t.value);
         escolhidas(); return;
@@ -218,12 +242,13 @@
       faixa: () => (partes().etapa === "EI" ? E.FAIXAS_EI[partes().n] : ""),
       turmaValor: () => g("turma").value,
       escolhidas: () => [...st.sel.values()],
+      dcrc: () => comDcrc(),
       definir: (o) => {
         let v = o.turma;
         if (!v && o.etapa) v = o.etapa === "EI" ? "EI:" + Math.max(0, E.FAIXAS_EI.indexOf(o.faixa)) : o.etapa + ":" + (o.ano || (o.etapa === "AF" ? 6 : 1));
         if (v && g("turma").querySelector(`option[value="${v}"]`)) { g("turma").value = v; componentes(); }
-        (o.habs || []).forEach((c) => { const h = E.porCodigo(c); if (h) st.sel.set(h.c, h); });
-        lista(); escolhidas();
+        const fim = () => { (o.habs || []).forEach((c) => { const h = E.porCodigo(c); if (h) st.sel.set(h.c, h); }); lista(); escolhidas(); };
+        if (o.dcrc) { g("dcrc").checked = true; E.libs("dcrc").catch(() => { g("dcrc").checked = false; }).then(fim); } else fim();
       },
       turmaTexto: () => { const { etapa, n } = partes(); return etapa === "EI" ? "Educação Infantil — " + E.FAIXAS_EI[n] : `${n}º ano do Ensino Fundamental`; },
     };
