@@ -53,7 +53,7 @@
       "Escreva em português do Brasil, com linguagem simples e direta.",
       "Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.",
       "Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.",
-      "Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.",
+      "Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.",
       "Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.",
       "Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').",
     ];

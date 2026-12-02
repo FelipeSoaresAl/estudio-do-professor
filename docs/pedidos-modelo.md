@@ -23,7 +23,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -135,7 +135,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Educação Infantil: a criança não usa IA (Parecer CNE/CP nº 15/2026, art. 21). Pense em experiências, interações e brincadeiras, com observação e registro pelo professor. Nada de notas, provas ou níveis para as crianças.
@@ -240,7 +240,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -310,7 +310,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -361,7 +361,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -436,7 +436,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -481,7 +481,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -519,7 +519,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
@@ -567,7 +567,7 @@ BOAS PRÁTICAS OBRIGATÓRIAS
 1. Escreva em português do Brasil, com linguagem simples e direta.
 2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
 3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
-4. Traga o contexto local de Sobral-CE e do semiárido quando fizer sentido (lugares, festas, economia, saberes das famílias). Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
 5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
 6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
 7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.

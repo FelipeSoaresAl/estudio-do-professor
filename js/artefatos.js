@@ -182,7 +182,7 @@
       `Formato: slides para apresentação, com ${op.quantidade || 10} slides, em português do Brasil.`,
       ...(op.aula && op.aula !== "todas" ? [`Aula: os slides são da Aula ${op.aula} do plano. Siga os momentos dessa aula na ordem (abertura, desenvolvimento, fechamento) e não antecipe conteúdos das próximas aulas. Na capa, escreva "Aula ${op.aula}".`] : op.aula === "todas" ? [`Aula: os slides acompanham todas as aulas do plano, na ordem, com um slide de abertura para cada aula.`] : []),
       `Foco: ${op.extra ? op.extra + ". " : ""}uma ideia por slide, frases curtas e letra grande, para ${idade}; um slide de abertura que desperte a curiosidade, slides com o conteúdo, um slide com uma pergunta para a turma, um slide com os passos da atividade e um slide de fechamento com o que aprendemos.`,
-      `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; alto contraste; nada de imagens assustadoras ou estereotipadas.`,
+      `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral (se não tiver certeza, deixe de fora); nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" ? " As crianças não usam IA: a apresentação é do professor." : ""}`,
     ].join("\n");
   };
@@ -199,7 +199,7 @@
     return [
       `Crie um resumo em vídeo (formato Vídeo Explicativo) a partir da fonte deste notebook (o plano de aula), em português do Brasil, com cerca de ${op.quantidade || 4} minutos.`,
       `Foco: ${foco}.${op.extra ? " " + op.extra + "." : ""}${op.aula && op.aula !== "todas" ? ` O vídeo é para a Aula ${op.aula} do plano: use só o que essa aula trabalha.` : ""}`,
-      `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; narração calma e linguagem simples.`,
+      `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; narração calma e linguagem simples.`,
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" && pub !== "familias" && pub !== "professor" ? " As crianças não usam IA: o vídeo é exibido e conduzido pelo professor." : ""}`,
     ].join("\n");
   };
