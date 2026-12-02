@@ -28,6 +28,47 @@
     (p.aulas || []).forEach((a) => L.push(`Aula ${a.numero}: ${a.titulo} — ${a.objetivo || ""}`));
     return L.join("\n");
   };
+  // aulas do plano: [{n, titulo}] (JSON do Planejador ou texto com "Aula 1", "Aula 2"...)
+  E.aulasDoPlano = function (plano) {
+    if (!plano) return [];
+    if (typeof plano !== "string") return (plano.aulas || []).map((a, i) => ({ n: +a.numero || i + 1, titulo: a.titulo || "" }));
+    const vistos = new Map();
+    for (const m of plano.matchAll(/\b(?:aula|encontro|experi[eê]ncia)\s*(\d{1,2})\s*[:\-–—.]?\s*([^\n]{0,70})/gi)) { const n = +m[1]; if (n > 0 && n < 30 && !vistos.has(n)) vistos.set(n, m[2].trim()); }
+    return [...vistos.entries()].sort((a, b) => a[0] - b[0]).map(([n, titulo]) => ({ n, titulo }));
+  };
+  const detalhe = (a) => {
+    const L = [`AULA ${a.numero}: ${a.titulo || ""}`, `Objetivo da aula: ${a.objetivo || ""}`];
+    (a.momentos || []).forEach((m) => { L.push(`- ${m.nome} (${m.tempo_min} min): ${m.descricao || ""}`); if (m.trilha_a) L.push(`  Trilha A (com apoio): ${m.trilha_a}`); if (m.trilha_b) L.push(`  Trilha B (com desafio): ${m.trilha_b}`); });
+    if ((a.recursos || []).length) L.push(`Recursos: ${a.recursos.join(", ")}`);
+    if (a.verificacao) L.push(`Verificação: ${a.verificacao}`);
+    if (a.tarefa_de_casa) L.push(`Tarefa de casa: ${a.tarefa_de_casa}`);
+    return L.join("\n");
+  };
+  // bloco do pedido que amarra o artefato a uma aula (ou à sequência inteira)
+  E.blocoAula = function (plano, tipo, aula) {
+    const lista = E.aulasDoPlano(plano); const T = lista.length;
+    if (!T || !aula) return [];
+    const nome = { slides: "Os slides", caderno: "As atividades do caderno", avaliacao: "A avaliação", jogo_virtual: "O jogo", jogo_desplugado: "O jogo", video: "O vídeo e a proposta" }[tipo] || "O material";
+    if (aula === "todas") {
+      const L = [`SEQUÊNCIA COMPLETA (${T} aulas): o artefato serve para a sequência inteira, na ordem das aulas.`];
+      if (typeof plano !== "string") (plano.aulas || []).forEach((a) => L.push("", detalhe(a)));
+      L.push("", tipo === "slides" ? `${nome} acompanham as ${T} aulas, na ordem: abra cada aula com um slide divisor "Aula N — título" e faça pelo menos 4 slides por aula, seguindo os momentos de cada uma. Não misture conteúdos de aulas diferentes.`
+        : tipo === "avaliacao" ? `${nome} cobre o que foi trabalhado nas ${T} aulas, com questões de todas elas, na ordem em que os conteúdos aparecem.`
+        : `${nome} acompanha a progressão das ${T} aulas, do mais simples ao mais complexo, na ordem da sequência.`);
+      return L;
+    }
+    const n = +aula, i = lista.findIndex((x) => x.n === n); if (i < 0) return [];
+    const L = [`AULA PARA ESTE ARTEFATO: Aula ${n} de ${T}${lista[i].titulo ? " — " + lista[i].titulo : ""}.`];
+    if (typeof plano !== "string") { const a = (plano.aulas || []).find((x) => (+x.numero || 0) === n) || plano.aulas[i]; L.push(detalhe(a)); }
+    else L.push(`Use SOMENTE o que o plano acima prevê para a Aula ${n}.`);
+    if (i > 0) L.push(`Antes desta, a turma já fez a Aula ${lista[i - 1].n}${lista[i - 1].titulo ? " (" + lista[i - 1].titulo + ")" : ""}.`);
+    if (i < T - 1) L.push(`Depois virá a Aula ${lista[i + 1].n}${lista[i + 1].titulo ? " (" + lista[i + 1].titulo + ")" : ""}: não antecipe o conteúdo dela.`);
+    L.push(tipo === "slides" ? `${nome} são DESTA aula: sigam os momentos dela na ordem e com o mesmo conteúdo (acolhida e disparador → desenvolvimento, com as Trilhas A e B → ponto de encontro e verificação). Na capa, o subtítulo traz "Aula ${n} de ${T}".${i > 0 ? " Comece retomando em 1 slide o que foi visto na aula anterior." : ""}`
+      : tipo === "avaliacao" ? `${nome} verifica o que ESTA aula trabalhou (a verificação prevista acima), sem cobrar o que ainda não foi ensinado.`
+      : tipo === "video" ? `${nome} servem a ESTA aula, no momento indicado em "Para quem é o vídeo".`
+      : `${nome} serve ao desenvolvimento e à verificação DESTA aula, no nível dela, sem antecipar as próximas.`);
+    return L;
+  };
   E.etapaDoPlano = function (plano) {
     const t = typeof plano === "string" ? plano : JSON.stringify(plano);
     if (/\bEI0[1-3][A-Z]{2}\d{2}\b|infantil|creche|pré-escola/i.test(t)) return "EI";
@@ -86,7 +127,7 @@
     const etapa = E.etapaDoPlano(plano);
     const n = op.quantidade;
     const espec = {
-      slides: `SLIDES para o professor projetar em uma aula (${n || 10} slides). Frases curtas (no máximo 6 tópicos por slide, até 12 palavras cada), uma ideia por slide, perguntas que façam a turma pensar, um slide de atividade e um de fechamento. A fala do professor vai em "fala_do_professor".`,
+      slides: `SLIDES para o professor projetar ${op.aula === "todas" ? "ao longo da sequência de aulas" : "em uma aula"} (${n || 10} slides). Frases curtas (no máximo 6 tópicos por slide, até 12 palavras cada), uma ideia por slide, perguntas que façam a turma pensar, um slide de atividade e um de fechamento. A fala do professor vai em "fala_do_professor".`,
       caderno: `CADERNO DE ATIVIDADES para imprimir (${n || 4} atividades), em ordem crescente de dificuldade, cada uma ligada a uma habilidade do plano. Linguagem que a criança entende; "apoio" ajuda quem precisa e "desafio" puxa quem avança, sem rótulos. Termine com autoavaliação em frases "Eu consigo...".`,
       avaliacao: `AVALIAÇÃO com ${n || 8} questões contextualizadas (misture múltipla escolha e abertas), cada uma ligada a uma habilidade do plano e cobrando o verbo da habilidade. Alternativas plausíveis, sem pegadinhas; comentário explicando o acerto e o que cada erro revela; matriz por habilidade e rubrica em 4 níveis para as questões abertas.`,
       jogo_virtual: op.sub === "memoria"
@@ -109,6 +150,7 @@
       `PLANO DE AULA`,
       E.resumoPlano(plano),
       ``,
+      ...(() => { const b = E.blocoAula(plano, tipo, op.aula); return b.length ? [...b, ``] : []; })(),
       `BOAS PRÁTICAS OBRIGATÓRIAS`,
       ...regras.map((r, i) => `${i + 1}. ${r}`),
       ``,
@@ -121,10 +163,11 @@
   };
 
   // ---------- slides ilustrados no Gemini Notebook (NotebookLM) ----------
-  E.fonteNotebook = function (plano) {
+  E.fonteNotebook = function (plano, op) {
     if (typeof plano === "string") return plano.trim();
     const p = plano, L = [E.resumoPlano(p), ""];
-    (p.aulas || []).forEach((a) => {
+    const sel = op && op.aula && op.aula !== "todas" ? +op.aula : 0;
+    (p.aulas || []).filter((a) => !sel || (+a.numero || 0) === sel).forEach((a) => {
       L.push(`AULA ${a.numero}: ${a.titulo}`, `Objetivo: ${a.objetivo || ""}`);
       (a.momentos || []).forEach((m) => { L.push(`- ${m.nome} (${m.tempo_min} min): ${m.descricao || ""}`); if (m.trilha_a) L.push(`  Trilha A: ${m.trilha_a}`); if (m.trilha_b) L.push(`  Trilha B: ${m.trilha_b}`); });
       L.push("");
@@ -137,6 +180,7 @@
     return [
       `Crie uma apresentação de slides para o professor projetar em sala, a partir da fonte deste notebook (o plano de aula).`,
       `Formato: slides para apresentação, com ${op.quantidade || 10} slides, em português do Brasil.`,
+      ...(op.aula && op.aula !== "todas" ? [`Aula: os slides são da Aula ${op.aula} do plano. Siga os momentos dessa aula na ordem (abertura, desenvolvimento, fechamento) e não antecipe conteúdos das próximas aulas. Na capa, escreva "Aula ${op.aula}".`] : op.aula === "todas" ? [`Aula: os slides acompanham todas as aulas do plano, na ordem, com um slide de abertura para cada aula.`] : []),
       `Foco: ${op.extra ? op.extra + ". " : ""}uma ideia por slide, frases curtas e letra grande, para ${idade}; um slide de abertura que desperte a curiosidade, slides com o conteúdo, um slide com uma pergunta para a turma, um slide com os passos da atividade e um slide de fechamento com o que aprendemos.`,
       `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; alto contraste; nada de imagens assustadoras ou estereotipadas.`,
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral (se não tiver certeza, deixe de fora); nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" ? " As crianças não usam IA: a apresentação é do professor." : ""}`,
@@ -154,7 +198,7 @@
       professor: "vídeo para o professor estudar: explique o conteúdo e as dificuldades comuns das crianças, com exemplos de como ensinar" }[pub];
     return [
       `Crie um resumo em vídeo (formato Vídeo Explicativo) a partir da fonte deste notebook (o plano de aula), em português do Brasil, com cerca de ${op.quantidade || 4} minutos.`,
-      `Foco: ${foco}.${op.extra ? " " + op.extra + "." : ""}`,
+      `Foco: ${foco}.${op.extra ? " " + op.extra + "." : ""}${op.aula && op.aula !== "todas" ? ` O vídeo é para a Aula ${op.aula} do plano: use só o que essa aula trabalha.` : ""}`,
       `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE e do semiárido nordestino quando fizer sentido; narração calma e linguagem simples.`,
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" && pub !== "familias" && pub !== "professor" ? " As crianças não usam IA: o vídeo é exibido e conduzido pelo professor." : ""}`,
     ].join("\n");

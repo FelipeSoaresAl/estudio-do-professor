@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=19">
+<link rel="stylesheet" href="css/estilo.css?v=20">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -46,6 +46,8 @@
         <label>Quantidade <span class="dica" id="dQtd" style="display:inline"></span>
           <input type="number" id="qtd" min="2" max="30"></label>
       </div>
+      <label id="lAula" hidden>Para qual aula do plano? <span class="dica">O material segue os momentos dessa aula, na ordem da sequência.</span>
+        <select id="aula"></select></label>
       <div class="box-notebook" id="boxNotebook" hidden>
         <h3 id="nbTitulo">Quer slides ilustrados? Use o Gemini Notebook</h3>
         <p class="mini" id="nbDesc">Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.</p>
@@ -104,11 +106,11 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=19"></script>
-<script src="js/comum.js?v=19"></script>
-<script src="js/documento.js?v=19"></script>
-<script src="js/artefatos.js?v=19"></script>
-<script src="js/jogos.js?v=19"></script>
+<script src="js/bncc-data.js?v=20"></script>
+<script src="js/comum.js?v=20"></script>
+<script src="js/documento.js?v=20"></script>
+<script src="js/artefatos.js?v=20"></script>
+<script src="js/jogos.js?v=20"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -118,7 +120,7 @@
   $("#tipos").innerHTML = Object.entries(E.TIPOS).map(([k, t], i) => `<label class="tipo"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}><span><b>${t.nome}</b><br><span class="mini">${t.desc}</span></span></label>`).join("");
   let artefato = null, tipoMontado = null;
 
-  const campos = ["planoTxt", "qtd", "extra", "resposta", "sub"];
+  const campos = ["planoTxt", "qtd", "extra", "resposta", "sub", "aula"];
   const salvo = E.recuperar("artefatos") || {};
   if (salvo.tipo) { const r = document.querySelector(`input[name=tipo][value=${salvo.tipo}]`); if (r) r.checked = true; }
   const tipo = () => document.querySelector("input[name=tipo]:checked").value;
@@ -159,8 +161,18 @@
     if (t.startsWith("{")) { try { return E.lerJSON(t); } catch (e) { return t; } }
     return t;
   }
-  function op() { return { quantidade: +$("#qtd").value || QTD[tipo()][0], sub: $("#sub").value, extra: $("#extra").value.trim() }; }
+  function op() { return { quantidade: +$("#qtd").value || QTD[tipo()][0], sub: $("#sub").value, extra: $("#extra").value.trim(), aula: $("#lAula").hidden ? "" : $("#aula").value }; }
+  // lista as aulas do plano no seletor "Para qual aula?"
+  function ajustaAulas() {
+    const lista = E.aulasDoPlano(plano()), sel = $("#aula");
+    const quer = sel.dataset.quer || (new URLSearchParams(location.search).get("de") === "plano" ? "" : (E.recuperar("artefatos") || {}).aula) || "";
+    $("#lAula").hidden = lista.length < 2;
+    if (lista.length < 2) { sel.innerHTML = ""; return; }
+    sel.innerHTML = lista.map((a) => `<option value="${a.n}">Aula ${a.n}${a.titulo ? " — " + E.esc(a.titulo.slice(0, 60)) : ""}</option>`).join("") + `<option value="todas">Todas as aulas (a sequência inteira)</option>`;
+    sel.value = quer && [...sel.options].some((o) => o.value === quer) ? quer : (tipo() === "avaliacao" ? "todas" : String(lista[0].n));
+  }
   function atualizar() {
+    const chave = String(($("#planoTxt").value || "").length); if ($("#aula").dataset.plano !== chave) { $("#aula").dataset.plano = chave; ajustaAulas(); }
     const st = { tipo: tipo() }; campos.forEach((k) => (st[k] = $("#" + k).value)); E.guardar("artefatos", st);
     const p = plano();
     if (p && !E.dcrcPronto() && /DCRC|CEEF\d|\dCE\b/.test(typeof p === "string" ? p : JSON.stringify(p))) { E.libs("dcrc").then(atualizar).catch(() => {}); }
@@ -169,14 +181,14 @@
     av.hidden = true; 
     $("#pedido").textContent = E.pedidoArtefato(tipo(), p, op());
   }
-  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") ajustaTipo(); if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; atualizar(); });
+  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") { ajustaTipo(); if (!$("#aula").dataset.quer && !$("#lAula").hidden) $("#aula").value = tipo() === "avaliacao" ? "todas" : ($("#aula").options[0] || {}).value; } if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; if (ev.target.id === "aula") ev.target.dataset.quer = ev.target.value; atualizar(); });
   campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
   function copiarPedido(b) {
     if (!plano()) { E.toast("Falta colar o plano de aula (etapa 1)."); $("#planoTxt").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#planoTxt").focus(), 400); return; }
     E.copiar($("#pedido").textContent, b, $("#pedido"));
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
-  $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.fonteNotebook(p), ev.currentTarget, null).then((ok) => ok && E.toast("Plano copiado! No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
+  $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.fonteNotebook(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Plano copiado! No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
   $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(tipo() === "video" ? E.pedidoNotebookVideo(p, op()) : E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
 
   function detectar(a) {
