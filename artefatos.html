@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=23">
+<link rel="stylesheet" href="css/estilo.css?v=24">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -106,11 +106,11 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=23"></script>
-<script src="js/comum.js?v=23"></script>
-<script src="js/documento.js?v=23"></script>
-<script src="js/artefatos.js?v=23"></script>
-<script src="js/jogos.js?v=23"></script>
+<script src="js/bncc-data.js?v=24"></script>
+<script src="js/comum.js?v=24"></script>
+<script src="js/documento.js?v=24"></script>
+<script src="js/artefatos.js?v=24"></script>
+<script src="js/jogos.js?v=24"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -185,6 +185,9 @@
     const av = $("#av3");
     if (!p) { E.aviso(av, "atencao", "Antes de copiar: cole o plano de aula na etapa 1.");  $("#pedido").textContent = ""; return; }
     av.hidden = true; 
+    // Anos Finais: o quadro do Gemini Notebook fala em imagens, não em ilustrações
+    if (E.etapaDoPlano(p) === "AF") ["#nbTitulo", "#nbDesc"].forEach((id) => { const el = $(id); el.textContent = el.textContent.replace("slides ilustrados", "slides com imagens").replace("jogo ilustrado", "jogo com imagens").replace("vídeo explicativo ilustrado", "vídeo explicativo com imagens").replace("apresentação ilustrada", "apresentação com imagens").replace("slides com imagens e baixa", "slides com fotos, infográficos e esquemas e baixa"); });
+    else if (/com imagens|fotos, infográficos/.test($("#nbTitulo").textContent + $("#nbDesc").textContent)) ajustaTipo();
     $("#pedido").textContent = E.pedidoArtefato(tipo(), p, op());
   }
   document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") { ajustaTipo(); if (!$("#aula").dataset.quer && !$("#lAula").hidden) $("#aula").value = tipo() === "avaliacao" ? "todas" : ($("#aula").options[0] || {}).value; } if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; if (ev.target.id === "sub") ajustaTipo(); if (ev.target.id === "aula") ev.target.dataset.quer = ev.target.value; atualizar(); });
