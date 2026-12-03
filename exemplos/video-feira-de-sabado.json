@@ -5,7 +5,7 @@
  "habilidade": "(EF35LP01) Ler e compreender, silenciosamente e, em seguida, em voz alta, com autonomia e fluência, textos curtos com nível de textualidade adequado. | (EF35LP03) Identificar a ideia central do texto, demonstrando compreensão global.",
  "duracao_sugerida_min": 4,
  "roteiro_do_video": [
-  "Cena 1 (0:00–0:45) — Chegando à feira de sábado: Ilustrações animadas de uma feira livre de bairro em Sobral-CE, mostrando barracas de cheiro-verde, rapadura, tapioca e frutas da estação do semiárido [CONFERIR]. O narrador cumprimenta a turma, destaca o movimento das famílias trocando notícias e apresenta a missão da aula: ler causos curtos com bom ritmo e descobrir o assunto principal.",
+  "Cena 1 (0:00–0:45) — Chegando à feira de sábado: Ilustrações animadas de uma feira livre de bairro em Sobral-CE, mostrando barracas de cheiro-verde, rapadura, tapioca e frutas da estação [CONFERIR]. O narrador cumprimenta a turma, destaca o movimento das famílias trocando notícias e apresenta a missão da aula: ler causos curtos com bom ritmo e descobrir o assunto principal.",
   "Cena 2 (0:45–1:40) — O causo lido correndo: Aparece na tela um causo curto em letra grande sobre um feirante cuja bacia de frutas virou e os vizinhos ajudaram a recolher rindo. Primeiro, o narrador lê tudo depressa, sem parar nas vírgulas nem nos pontos finais, deixando a história embolada. Um ícone de alerta sinaliza que faltou respeitar a pontuação.",
   "Cena 3 (1:40–2:35) — Lendo com ritmo e pontuação: O mesmo causo volta à tela com vírgulas, pontos finais e pontos de exclamação destacados em cor viva. O narrador convida a turma a acompanhar uma leitura silenciosa rápida e, em seguida, lê em voz alta com calma, respirando nas pausas e variando a entonação, mostrando como o sentido fica claro.",
   "Cena 4 (2:35–3:25) — Detetive da ideia central: Uma lupa animada percorre o texto. O narrador explica que encontrar a ideia central é responder em uma frase curta do que a história trata no todo, sem se prender a um único detalhe. Na tela, compara duas frases: uma sobre um detalhe solto ('A bacia era azul') e outra que resume a história ('A ajuda divertida dos vizinhos quando as frutas caíram na feira'), destacando a segunda.",
@@ -48,7 +48,7 @@
  ],
  "cuidados": [
   "Assistir ao vídeo inteiro gerado no Gemini Notebook antes da aula para checar clareza do áudio, velocidade da fala e alinhamento entre texto na tela e narração.",
-  "Conferir todas as informações, produtos típicos e imagens geradas para assegurar fidelidade ao contexto da feira livre de Sobral-CE e do semiárido [CONFERIR], evitando distorções ou estereótipos.",
+  "Conferir todas as informações, produtos típicos e imagens geradas para assegurar fidelidade ao contexto da feira livre de Sobral-CE [CONFERIR], evitando distorções ou estereótipos.",
   "Garantir que nenhum estudante ou familiar seja filmado, fotografado, citado pelo nome ou tenha dados pessoais inseridos na ferramenta.",
   "Manter a IA restrita exclusivamente ao planejamento do professor: as crianças não utilizam IA generativa em nenhuma etapa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22 [CONFERIR]).",
   "Preparar o causo escrito na lousa e em cópias impressas como alternativa imediata caso falte energia elétrica, som ou projetor na escola."
