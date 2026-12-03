@@ -219,7 +219,7 @@
       `Crie uma apresentação de slides que será IMPRESSA E RECORTADA como as peças de um jogo desplugado para a sala de aula, a partir da fonte deste notebook.`,
       `Jogo: ${E.JOGOS_DESPLUGADOS[tp].nome}, em português do Brasil.${aula}`,
       temJogo ? `Conteúdo: use exatamente os textos do JOGO PRONTO da fonte, na mesma ordem. Não mude perguntas, respostas nem regras; o seu papel é ilustrar e diagramar.`
-        : `Conteúdo: crie ${n} ${E.JOGOS_DESPLUGADOS[tp].qtd[1]} ligados às habilidades e ao objetivo do plano, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade.`,
+        : `Conteúdo: crie ${n} ${E.JOGOS_DESPLUGADOS[tp].qtd[1]} ${tp === "memoria" ? "ligados" : "ligadas"} às habilidades e ao objetivo do plano, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade.`,
       `Estrutura: slide 1, a capa com o nome do jogo e uma ilustração grande; slide 2, "Como jogar", com as regras em passos curtos e numerados. ${pecas}`,
       `Diagramação para imprimir: fundo claro, borda colorida em cada slide, margem para recortar, letra grande e legível para ${idade}, no máximo 20 palavras por peça; cores diferentes ajudam a separar as peças.${op.extra ? " Pedido do professor: " + op.extra + "." : ""}`,
       `Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
