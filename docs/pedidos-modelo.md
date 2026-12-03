@@ -820,3 +820,5 @@ Diagramação para imprimir: fundo claro, borda colorida em cada slide, margem p
 Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.
 Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante; não escreva "[CONFERIR]" nas peças. As crianças não usam IA: o professor imprime e conduz o jogo.
 ~~~
+
+> Anos Finais (6º ao 9º ano): no lugar do "Estilo visual" acima, o pedido usa imagens sóbrias e nada infantilizadas: fotografias realistas, infográficos, mapas, gráficos e esquemas escolhidos de acordo com o assunto da aula (o mesmo vale para slides e vídeo no Gemini Notebook).

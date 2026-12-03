@@ -222,9 +222,26 @@
         : `Conteúdo: crie ${n} ${E.JOGOS_DESPLUGADOS[tp].qtd[1]} ${tp === "memoria" ? "ligados" : "ligadas"} às habilidades e ao objetivo do plano, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade.`,
       `Estrutura: slide 1, a capa com o nome do jogo e uma ilustração grande; slide 2, "Como jogar", com as regras em passos curtos e numerados. ${pecas}`,
       `Diagramação para imprimir: fundo claro, borda colorida em cada slide, margem para recortar, letra grande e legível para ${idade}, no máximo 20 palavras por peça; cores diferentes ajudam a separar as peças.${op.extra ? " Pedido do professor: " + op.extra + "." : ""}`,
-      `Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      E.estiloVisual(etapa, "jogo"),
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante; não escreva "[CONFERIR]" nas peças.${etapa !== "AF" ? " As crianças não usam IA: o professor imprime e conduz o jogo." : ""}`,
-    ].join("\n");
+    ].join("\n").replace(etapa === "AF" ? /ilustrações|ilustração|ilustrado|desenhado como um bilhete de caça ao tesouro \(lupa, mapa, envelope\)/g : /$^/g, (m) => ({ "ilustração": "imagem", "ilustrações": "imagens", "ilustrado": "com imagens" })[m] || "com visual de missão (envelope, mapa, código)");
+  };
+  // estilo das imagens do Gemini Notebook: lúdico até o 5º ano; nos Anos Finais (6º ao 9º), sóbrio e ligado ao assunto
+  const SOBRAL_POSITIVO = "retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos";
+  E.estiloVisual = function (etapa, meio) {
+    if (etapa === "AF") {
+      const forma = {
+        slides: "fotografias realistas, infográficos, mapas, gráficos, diagramas e esquemas",
+        video: "fotografias e filmagens realistas, animações de infográfico, mapas, gráficos e esquemas, com narração em tom de documentário para jovens",
+        jogo: "visual de jogo de cartas moderno (estilo card game ou quiz), com fotografias realistas, ícones, esquemas e infográficos",
+      }[meio];
+      return `Estilo visual: para adolescentes de 11 a 14 anos, NADA INFANTILIZADO: nada de desenho de livro infantil, mascotes, personagens fofos, bichinhos falantes ou cores de jardim de infância. Use ${forma}, escolhidos de acordo com o assunto e o tema da aula (ex.: em Ciências, fotos e esquemas científicos; em História, imagens de época, mapas e documentos; em Geografia, mapas, paisagens e dados; em Matemática, gráficos e situações reais; em Língua Portuguesa, cenas e objetos ligados ao texto). Visual sóbrio e atual, paleta de cores contida, alto contraste e boa legibilidade. Cenas de Sobral-CE só quando fizerem sentido para o assunto, ${SOBRAL_POSITIVO}.`;
+    }
+    return {
+      jogo: `Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      slides: `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      video: `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; narração calma e linguagem simples.`,
+    }[meio];
   };
   E.pedidoNotebookSlides = function (plano, op) {
     const etapa = E.etapaDoPlano(plano);
@@ -234,7 +251,7 @@
       `Formato: slides para apresentação, com ${op.quantidade || 10} slides, em português do Brasil.`,
       ...(op.aula && op.aula !== "todas" ? [`Aula: os slides são da Aula ${op.aula} do plano. Siga os momentos dessa aula na ordem (abertura, desenvolvimento, fechamento) e não antecipe conteúdos das próximas aulas. Na capa, escreva "Aula ${op.aula}".`] : op.aula === "todas" ? [`Aula: os slides acompanham todas as aulas do plano, na ordem, com um slide de abertura para cada aula.`] : []),
       `Foco: ${op.extra ? op.extra + ". " : ""}uma ideia por slide, frases curtas e letra grande, para ${idade}; um slide de abertura que desperte a curiosidade, slides com o conteúdo, um slide com uma pergunta para a turma, um slide com os passos da atividade e um slide de fechamento com o que aprendemos.`,
-      `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      E.estiloVisual(etapa, "slides"),
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral (se não tiver certeza, deixe de fora); nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" ? " As crianças não usam IA: a apresentação é do professor." : ""}`,
     ].join("\n");
   };
@@ -251,7 +268,7 @@
     return [
       `Crie um resumo em vídeo (formato Vídeo Explicativo) a partir da fonte deste notebook (o plano de aula), em português do Brasil, com cerca de ${op.quantidade || 4} minutos.`,
       `Foco: ${foco}.${op.extra ? " " + op.extra + "." : ""}${op.aula && op.aula !== "todas" ? ` O vídeo é para a Aula ${op.aula} do plano: use só o que essa aula trabalha.` : ""}`,
-      `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; narração calma e linguagem simples.`,
+      E.estiloVisual(etapa, "video"),
       `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante.${etapa !== "AF" && pub !== "familias" && pub !== "professor" ? " As crianças não usam IA: o vídeo é exibido e conduzido pelo professor." : ""}`,
     ].join("\n");
   };
