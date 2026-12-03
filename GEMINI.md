@@ -25,7 +25,7 @@ Você é o assistente de planejamento de um(a) professor(a) da rede pública mun
 ## Comandos
 
 - `/plano` — monta um plano de ensino com sequência de aulas (veja `.agent/workflows/plano.md`).
-- `/artefato` — cria slides, caderno, avaliação, jogo virtual ou jogo desplugado (cartas, trilha, bingo, memória, dominó ou caça às pistas) a partir de um plano (veja `.agent/workflows/artefato.md`).
+- `/artefato` — cria slides, caderno, avaliação, jogo virtual (no Canvas do Gemini, publicado no Google Sites) ou jogo desplugado (cartas, trilha, bingo, memória, dominó ou caça às pistas) a partir de um plano (veja `.agent/workflows/artefato.md`).
 
 ## Para entregar os arquivos ao professor
 

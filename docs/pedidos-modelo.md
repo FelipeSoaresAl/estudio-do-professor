@@ -822,3 +822,39 @@ Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum no
 ~~~
 
 > Anos Finais (6º ao 9º ano): no lugar do "Estilo visual" acima, o pedido usa imagens sóbrias e nada infantilizadas: fotografias realistas, infográficos, mapas, gráficos e esquemas escolhidos de acordo com o assunto da aula (o mesmo vale para slides e vídeo no Gemini Notebook).
+
+## Canvas do Gemini — jogo virtual (publicado no Google Sites)
+
+Na Fábrica, o jogo virtual vai para o Canvas do Gemini (conversa nova › Ferramentas › Canvas). Tipos: Quiz (perguntas e respostas), Jogo da memória, Arrastar e classificar, Colocar em ordem, Palavra secreta (forca), Roleta de perguntas, Caça-palavras, Ligue os pares. Para publicar: no Canvas, Código (‹/›) › copiar; no Google Sites, Inserir › Incorporar › Incorporar código › colar › Publicar. Exemplo (quiz, Anos Iniciais):
+
+~~~
+Use o Canvas para criar um JOGO VIRTUAL INTERATIVO para a sala de aula, a partir do PLANO DE AULA abaixo, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).
+
+JOGO: QUIZ de múltipla escolha: 10 perguntas com 4 alternativas (só uma correta) e, depois de cada resposta, um feedback curto explicando a resposta certa.
+
+PLANO DE AULA
+[RESUMO DO PLANO: título, turma, habilidades com código e texto, objetivos, fio condutor, aulas]
+
+COMO O JOGO DEVE SER
+1. Um único arquivo HTML, com o CSS e o JavaScript dentro dele. Sem bibliotecas, fontes ou imagens da internet e sem chamadas a APIs ou a IA: assim ele funciona incorporado no Google Sites e com internet fraca. Imagens só com emojis, SVG ou CSS.
+2. Tela inicial com o nome do jogo, a turma e o botão "Começar", com as instruções em até 2 frases. No fim, uma tela de resultado com mensagem encorajadora e o botão "Jogar de novo".
+3. Feito para projetar na sala e para tocar no celular ou tablet: letras grandes (no mínimo 22 px no projetor), botões grandes, layout que se ajusta a qualquer tela, alto contraste, funciona com toque e teclado, sem piscar.
+4. Feedback na hora: acerto em verde com ✓ e erro com uma dica curta, sem humilhar; mostre a pontuação e o progresso (ex.: 3 de 10).
+5. Modo turma: opção de jogar em equipes ("Equipe 1", "Equipe 2"...), com placar. Nunca peça nome, foto, e-mail ou qualquer dado dos estudantes, e não salve nada.
+6. No fim, um botão discreto "Gabarito do professor" que mostra todos os itens com as respostas certas.
+7. Sons desligados no início (botão para ligar).
+8. Conteúdo ligado às habilidades acima, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade (só uma resposta correta por item), em linguagem para crianças dos Anos Iniciais. Não escreva "[CONFERIR]" no jogo: se tiver dúvida sobre um fato, deixe-o de fora.
+9. Estilo visual: colorido, alegre e acolhedor, com personagens e cenários desenhados em SVG ou CSS (ou emojis), com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.
+
+BOAS PRÁTICAS OBRIGATÓRIAS
+1. Escreva em português do Brasil, com linguagem simples e direta.
+2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
+3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento.
+5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
+6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
+7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
+8. O jogo não usa IA: é um arquivo simples que o professor projeta e conduz com a turma.
+
+DEPOIS DO CANVAS: escreva na conversa uma lista curta com cada item do jogo e a resposta certa, para o professor conferir antes de usar com a turma.
+~~~

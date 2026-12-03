@@ -6,7 +6,7 @@
     slides: { nome: "Slides da aula", desc: "Apresentação para o projetor, com a fala do professor nas notas.", saidas: ["pptx", "pdf"] },
     caderno: { nome: "Caderno de atividades", desc: "Atividades para imprimir, com apoio e desafio e autoavaliação.", saidas: ["docx", "pdf"] },
     avaliacao: { nome: "Avaliação", desc: "Questões com gabarito comentado, matriz por habilidade e rubrica.", saidas: ["docx", "pdf"] },
-    jogo_virtual: { nome: "Jogo virtual", desc: "Quiz ou jogo da memória para o projetor ou computador (arquivo HTML, funciona sem internet).", saidas: ["html"] },
+    jogo_virtual: { nome: "Jogo virtual", desc: "Jogo interativo criado no Canvas do Gemini e publicado no Google Sites: quiz, memória, classificar, ordenar, palavra secreta, roleta, caça-palavras ou ligue os pares.", saidas: ["html"] },
     jogo_desplugado: { nome: "Jogo desplugado", desc: "Cartas, trilha, bingo, dominó, memória ou caça às pistas para imprimir e recortar; ou ilustrado no Gemini Notebook.", saidas: ["pdf", "docx"] },
     video: { nome: "Vídeo da aula", desc: "Vídeo ilustrado no Gemini Notebook e a proposta pedagógica para usá-lo: antes, durante (pausas) e depois.", saidas: ["docx", "pdf"] },
   };
@@ -19,6 +19,17 @@
     memoria: { nome: "Jogo da memória de mesa (pares)", qtd: [12, "pares"] },
     domino: { nome: "Dominó (peças que se encaixam)", qtd: [16, "peças"] },
     pistas: { nome: "Caça às pistas (missões na sala)", qtd: [8, "pistas"] },
+  };
+  // jogos virtuais: criados no Canvas do Gemini e publicados no Google Sites
+  E.JOGOS_VIRTUAIS = {
+    quiz: { nome: "Quiz (perguntas e respostas)", qtd: [10, "perguntas"], mec: (n) => `QUIZ de múltipla escolha: ${n} perguntas com 4 alternativas (só uma correta) e, depois de cada resposta, um feedback curto explicando a resposta certa.` },
+    memoria: { nome: "Jogo da memória", qtd: [8, "pares"], mec: (n) => `JOGO DA MEMÓRIA: ${n} pares de cartas viradas para baixo e embaralhadas, que viram ao tocar (pergunta e resposta, palavra e significado, conta e resultado, situação e conceito); contador de jogadas.` },
+    classificar: { nome: "Arrastar e classificar", qtd: [12, "cartões"], mec: (n) => `ARRASTAR E CLASSIFICAR: ${n} cartões para arrastar (ou tocar no cartão e depois na categoria) até 2 a 4 categorias ligadas à habilidade, com conferência na hora em cada cartão.` },
+    ordenar: { nome: "Colocar em ordem", qtd: [5, "sequências"], mec: (n) => `COLOCAR EM ORDEM: ${n} desafios em que o estudante organiza de 4 a 6 itens na sequência certa (etapas de um processo, partes de um texto, números, fatos no tempo), arrastando ou tocando nas setas; botão "Conferir".` },
+    forca: { nome: "Palavra secreta (forca)", qtd: [8, "palavras"], mec: (n) => `PALAVRA SECRETA, no estilo da forca, mas sem desenho de forca (use uma planta que cresce ou um balão que enche a cada acerto): ${n} palavras ou expressões ligadas ao tema, cada uma com uma dica; teclado na tela com letras grandes; ao conferir as letras, ignore acentos e cedilha.` },
+    roleta: { nome: "Roleta de perguntas", qtd: [12, "perguntas"], mec: (n) => `ROLETA DE PERGUNTAS: uma roleta colorida que gira ao tocar e para em uma de ${n} perguntas ou desafios para a turma responder em voz alta; botão para o professor revelar a resposta e marcar o ponto da equipe; a pergunta sorteada não se repete.` },
+    caca: { nome: "Caça-palavras", qtd: [8, "palavras"], mec: (n) => `CAÇA-PALAVRAS: grade de letras com ${n} palavras ligadas ao tema (na horizontal e na vertical; diagonal só nos Anos Finais), cada palavra com uma dica; o estudante toca na primeira e na última letra para marcar; lista das palavras encontradas.` },
+    ligar: { nome: "Ligue os pares", qtd: [8, "pares"], mec: (n) => `LIGUE OS PARES: ${n} pares em duas colunas embaralhadas; o estudante toca em um item de cada coluna para ligar, com uma linha colorida e conferência na hora.` },
   };
   // resumo do plano que entra no pedido
   E.resumoPlano = function (plano) {
@@ -155,7 +166,7 @@
         pistas: `CAÇA ÀS PISTAS (caça ao tesouro) desplugada, dentro da sala ou em lugares seguros da escola, sempre com o professor: ${n || 8} pistas em sequência. Cada pista traz um desafio ligado às habilidades; resolver o desafio revela onde está a próxima pista. Diga onde esconder cada pista e o que a turma encontra no final (sem prêmio que exclua alguém). Regras para equipes e variações de apoio e desafio.`,
       })[op.sub] || `JOGO DE CARTAS DESPLUGADO para imprimir e recortar: ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples para grupos, e variações de apoio e desafio.`,
     }[tipo];
-    const chave = tipo === "jogo_virtual" ? "jogo_virtual_" + (op.sub || "quiz") : tipo === "jogo_desplugado" ? "jogo_desplugado_" + (op.sub || "cartas") : tipo;
+    const chave = tipo === "jogo_virtual" ? "jogo_virtual_" + (op.sub === "memoria" ? "memoria" : "quiz") : tipo === "jogo_desplugado" ? "jogo_desplugado_" + (op.sub || "cartas") : tipo;
     const regras = E.regrasBase(etapa);
     if (etapa === "AI" && tipo === "jogo_virtual") regras.push("O jogo virtual não usa IA: é um arquivo simples que o professor projeta e conduz com a turma.");
     return [
@@ -234,14 +245,50 @@
         slides: "fotografias realistas, infográficos, mapas, gráficos, diagramas e esquemas",
         video: "fotografias e filmagens realistas, animações de infográfico, mapas, gráficos e esquemas, com narração em tom de documentário para jovens",
         jogo: "visual de jogo de cartas moderno (estilo card game ou quiz), com fotografias realistas, ícones, esquemas e infográficos",
+        canvas: "visual de aplicativo moderno de competição (estilo quiz de celular), com ícones, esquemas e infográficos desenhados em SVG ou CSS",
       }[meio];
       return `Estilo visual: para adolescentes de 11 a 14 anos, NADA INFANTILIZADO: nada de desenho de livro infantil, mascotes, personagens fofos, bichinhos falantes ou cores de jardim de infância. Use ${forma}, escolhidos de acordo com o assunto e o tema da aula (ex.: em Ciências, fotos e esquemas científicos; em História, imagens de época, mapas e documentos; em Geografia, mapas, paisagens e dados; em Matemática, gráficos e situações reais; em Língua Portuguesa, cenas e objetos ligados ao texto). Visual sóbrio e atual, paleta de cores contida, alto contraste e boa legibilidade. Cenas de Sobral-CE só quando fizerem sentido para o assunto, ${SOBRAL_POSITIVO}.`;
     }
     return {
       jogo: `Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
       slides: `Estilo visual: ilustrações coloridas e acolhedoras, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      canvas: "Estilo visual: colorido, alegre e acolhedor, com personagens e cenários desenhados em SVG ou CSS (ou emojis), com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), " + SOBRAL_POSITIVO + "; alto contraste; nada de imagens assustadoras.",
       video: `Estilo visual: ilustrado, colorido e acolhedor, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; narração calma e linguagem simples.`,
     }[meio];
+  };
+  // pedido para o Canvas do Gemini programar o jogo virtual (depois vai para o Google Sites)
+  E.pedidoCanvasJogo = function (plano, op) {
+    const etapa = E.etapaDoPlano(plano), J = E.JOGOS_VIRTUAIS[op.sub] || E.JOGOS_VIRTUAIS.quiz, n = op.quantidade || J.qtd[0];
+    const idade = etapa === "EI" ? "crianças da Educação Infantil" : etapa === "AF" ? "estudantes dos Anos Finais (11 a 14 anos)" : "crianças dos Anos Iniciais";
+    const regras = E.regrasBase(etapa).map((r) => r.replace(/ ?Marque com \[CONFERIR\][^.]*\./, "").trim()).filter(Boolean);
+    const bl = E.blocoAula(plano, "jogo_virtual", op.aula);
+    return [
+      `Use o Canvas para criar um JOGO VIRTUAL INTERATIVO para a sala de aula, a partir do PLANO DE AULA abaixo, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).`,
+      ``,
+      `JOGO: ${J.mec(n)}`,
+      op.extra ? `PEDIDO DO PROFESSOR: ${op.extra}` : null,
+      ``,
+      `PLANO DE AULA`,
+      E.resumoPlano(plano),
+      ``,
+      ...(bl.length ? [...bl, ``] : []),
+      `COMO O JOGO DEVE SER`,
+      `1. Um único arquivo HTML, com o CSS e o JavaScript dentro dele. Sem bibliotecas, fontes ou imagens da internet e sem chamadas a APIs ou a IA: assim ele funciona incorporado no Google Sites e com internet fraca. Imagens só com emojis, SVG ou CSS.`,
+      `2. Tela inicial com o nome do jogo, a turma e o botão "Começar", com as instruções em até 2 frases. No fim, uma tela de resultado com mensagem encorajadora e o botão "Jogar de novo".`,
+      `3. Feito para projetar na sala e para tocar no celular ou tablet: letras grandes (no mínimo 22 px no projetor), botões grandes, layout que se ajusta a qualquer tela, alto contraste, funciona com toque e teclado, sem piscar.`,
+      `4. Feedback na hora: acerto em verde com ✓ e erro com uma dica curta, sem humilhar; mostre a pontuação e o progresso (ex.: 3 de ${n}).`,
+      `5. Modo turma: opção de jogar em equipes ("Equipe 1", "Equipe 2"...), com placar. Nunca peça nome, foto, e-mail ou qualquer dado dos estudantes, e não salve nada.`,
+      `6. No fim, um botão discreto "Gabarito do professor" que mostra todos os itens com as respostas certas.`,
+      `7. Sons desligados no início (botão para ligar).`,
+      `8. Conteúdo ligado às habilidades acima, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade (só uma resposta correta por item), em linguagem para ${idade}. Não escreva "[CONFERIR]" no jogo: se tiver dúvida sobre um fato, deixe-o de fora.`,
+      `9. ${E.estiloVisual(etapa, "canvas")}`,
+      ``,
+      `BOAS PRÁTICAS OBRIGATÓRIAS`,
+      ...regras.map((r, i) => `${i + 1}. ${r}`),
+      ...(etapa !== "AF" ? [`${regras.length + 1}. O jogo não usa IA: é um arquivo simples que o professor projeta e conduz com a turma.`] : []),
+      ``,
+      `DEPOIS DO CANVAS: escreva na conversa uma lista curta com cada item do jogo e a resposta certa, para o professor conferir antes de usar com a turma.`,
+    ].filter((x) => x !== null).join("\n");
   };
   E.pedidoNotebookSlides = function (plano, op) {
     const etapa = E.etapaDoPlano(plano);
