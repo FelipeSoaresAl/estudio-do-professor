@@ -2,12 +2,15 @@
    Cada artefato monta uma lista de blocos e estas funções desenham os blocos:
    {t:'h1'|'h2'|'h3', x} {t:'p', x, b, i} {t:'ul'|'ol', items} {t:'meta', rows:[[k,v]]}
    {t:'table', head, rows, widths} {t:'box', title, x | items, cor} {t:'lines', n} {t:'pb'}
-   {t:'cards', cards:[{titulo, texto, rodape}], cols} */
+   {t:'cards', cards:[{titulo, texto, rodape, cor, grade:[[..]], metades:[esq, dir]}], cols} */
 (function () {
   const E = (window.Estudio = window.Estudio || {});
   const COR = { navy: "1E293B", ciano: "0E7490", rosa: "BE185D", verde: "15803D", amarelo: "FEF3C7", cinza: "64748B", claro: "F1F5F9", azulclaro: "E0F2FE", verdeclaro: "DCFCE7", rosaclaro: "FCE7F3" };
   const FUNDO = { amarelo: "FEF3C7", azul: "E0F2FE", verde: "DCFCE7", rosa: "FCE7F3", cinza: "F1F5F9" };
   E.COR = COR;
+  // cores das faixas das cartas (uma por carta, em rodízio; "cor" numérica fixa a cor de um par)
+  const FAIXAS = ["0E7490", "BE185D", "15803D", "B45309", "6D28D9", "1D4ED8"];
+  E.corCarta = (x, k) => FAIXAS[(typeof x.cor === "number" ? x.cor : k) % FAIXAS.length];
 
   // ---------------- WORD (.docx) ----------------
   E.paraWord = async function (doc) {
@@ -57,7 +60,7 @@
       else if (b.t === "pb") out.push(new Paragraph({ children: [new PageBreak()] }));
       else if (b.t === "cards") {
         const cols = b.cols || 2, rows = [];
-        for (let k = 0; k < b.cards.length; k += cols) rows.push(new TableRow({ children: b.cards.slice(k, k + cols).concat(Array(Math.max(0, cols - b.cards.slice(k, k + cols).length)).fill(null)).map((c) => c ? new TableCell({ children: [par(c.titulo || "", { b: true, size: 22, after: 60 }), par(c.texto || "", { size: 22, after: 60 }), ...(c.rodape ? [par(c.rodape, { i: true, size: 18 })] : [])], margins: { top: 200, bottom: 200, left: 160, right: 160 }, width: { size: Math.floor(100 / cols), type: WidthType.PERCENTAGE } }) : new TableCell({ children: [par("")] })) }));
+        for (let k = 0; k < b.cards.length; k += cols) rows.push(new TableRow({ children: b.cards.slice(k, k + cols).concat(Array(Math.max(0, cols - b.cards.slice(k, k + cols).length)).fill(null)).map((c, q) => c ? new TableCell({ children: [par(c.titulo || "", { b: true, size: 22, after: 60, cor: E.corCarta(c, k + q), centro: true }), ...(c.grade ? c.grade.map((r) => par(r.join("   •   "), { size: 22, after: 60, centro: true, b: true })) : [par(c.metades ? `${c.metades[0] || ""}   ┃   ${c.metades[1] || ""}` : (c.texto || ""), { size: 24, after: 60, centro: true })]), ...(c.rodape ? [par(c.rodape, { i: true, size: 18, centro: true })] : [])], margins: { top: 200, bottom: 200, left: 160, right: 160 }, width: { size: Math.floor(100 / cols), type: WidthType.PERCENTAGE } }) : new TableCell({ children: [par("")] })) }));
         out.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows }));
       }
     }
@@ -103,7 +106,15 @@
       else if (b.t === "cards") {
         const cols = b.cols || 2, body = [];
         for (let k = 0; k < b.cards.length; k += cols) {
-          const lin = b.cards.slice(k, k + cols).map((x) => ({ stack: [{ text: x.titulo || "", bold: true, fontSize: 12, color: hex(COR.rosa), margin: [0, 0, 0, 6] }, { text: rich(x.texto || ""), fontSize: 12 }, x.rodape ? { text: x.rodape, italics: true, fontSize: 9, color: hex(COR.cinza), margin: [0, 8, 0, 0] } : ""], margin: [8, 10, 8, 10] }));
+          const lin = b.cards.slice(k, k + cols).map((x, q) => {
+            const cor = hex(E.corCarta(x, k + q));
+            const faixa = { table: { widths: ["*"], body: [[{ text: x.titulo || "", bold: true, fontSize: 11, color: "#FFFFFF", fillColor: cor, alignment: "center", margin: [4, 3, 4, 3] }]] }, layout: "noBorders", margin: [0, 0, 0, 8] };
+            let meio;
+            if (x.grade) meio = { table: { widths: Array(x.grade[0].length).fill("*"), heights: 40, body: x.grade.map((r) => r.map((t) => ({ text: t, alignment: "center", bold: true, fontSize: 11, margin: [2, 10, 2, 2] }))) }, layout: { hLineColor: () => cor, vLineColor: () => cor, hLineWidth: () => 1.2, vLineWidth: () => 1.2 } };
+            else if (x.metades) meio = { table: { widths: ["*", "*"], body: [[{ text: x.metades[0] || "", alignment: "center", fontSize: 12, bold: true, margin: [4, 8, 4, 8] }, { text: x.metades[1] || "", alignment: "center", fontSize: 12, margin: [4, 8, 4, 8] }]] }, layout: { hLineWidth: () => 0, vLineWidth: (i) => (i === 1 ? 2.5 : 0), vLineColor: () => cor } };
+            else meio = { text: rich(x.texto || ""), fontSize: 13, alignment: "center", margin: [2, 4, 2, 0] };
+            return { stack: [faixa, meio, x.rodape ? { text: x.rodape, italics: true, fontSize: 8.5, color: hex(COR.cinza), alignment: "center", margin: [0, 8, 0, 0] } : ""], margin: [6, 6, 6, 6] };
+          });
           while (lin.length < cols) lin.push({ text: "" });
           body.push(lin);
         }
@@ -142,7 +153,7 @@
       else if (b.t === "lines") h += `<div class="linhas">${"<span></span>".repeat(b.n || 3)}</div>`;
       else if (b.t === "aluno") h += `<div class="aluno">${(b.campos || ["Nome"]).map((x) => `<span><b>${s(x)}:</b></span>`).join("")}</div>`;
       else if (b.t === "pb") h += `<hr class="pb">`;
-      else if (b.t === "cards") h += `<div class="cards c${b.cols || 2}">${b.cards.map((x) => `<div class="card"><b>${s(x.titulo || "")}</b><p>${rich(x.texto || "")}</p>${x.rodape ? `<small>${s(x.rodape)}</small>` : ""}</div>`).join("")}</div>`;
+      else if (b.t === "cards") h += `<div class="cards c${b.cols || 2}">${b.cards.map((x, k) => { const cor = "#" + E.corCarta(x, k); const meio = x.grade ? `<table class="grade-bingo" style="--c:${cor}">${x.grade.map((r) => `<tr>${r.map((t) => `<td>${s(t)}</td>`).join("")}</tr>`).join("")}</table>` : x.metades ? `<div class="domino" style="--c:${cor}"><span><b>${s(x.metades[0] || "")}</b></span><span>${s(x.metades[1] || "")}</span></div>` : `<p>${rich(x.texto || "")}</p>`; return `<div class="card" style="--c:${cor}"><b class="faixa">${s(x.titulo || "")}</b>${meio}${x.rodape ? `<small>${s(x.rodape)}</small>` : ""}</div>`; }).join("")}</div>`;
     }
     return h;
   };

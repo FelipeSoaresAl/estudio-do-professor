@@ -611,3 +611,212 @@ Responda SOMENTE com um único bloco de código JSON válido, sem texto antes ou
 }
 ```
 ~~~
+
+## Artefato — jogo_desplugado (bingo)
+
+~~~
+Você é um(a) especialista em materiais didáticos da rede pública de Sobral-CE. Crie o artefato abaixo a partir do PLANO DE AULA, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).
+
+ARTEFATO: BINGO DESPLUGADO para a turma: 20 fichas de chamada. Em cada ficha, "chamada" é o que o professor lê (pergunta, conta, dica ou descrição) e "resposta" é o que a criança procura na cartela (palavra, número ou expressão de até 3 palavras, todas diferentes entre si). As cartelas são montadas pelo Estúdio com as respostas. Regras simples e variações de apoio e desafio.
+
+
+PLANO DE AULA
+[RESUMO DO PLANO: título, turma, habilidades com código e texto, objetivos, fio condutor, aulas]
+
+BOAS PRÁTICAS OBRIGATÓRIAS
+1. Escreva em português do Brasil, com linguagem simples e direta.
+2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
+3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
+6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
+7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
+
+FORMATO DA RESPOSTA
+Responda SOMENTE com um único bloco de código JSON válido, sem texto antes ou depois, nesta estrutura (troque os exemplos pelo conteúdo real e repita os itens até a quantidade pedida):
+```json
+{
+ "titulo": "...",
+ "tipo": "bingo",
+ "objetivo": "...",
+ "jogadores": "turma toda: cada criança ou dupla com uma cartela",
+ "materiais": [
+  "cartelas",
+  "fichas de chamada",
+  "marcadores (tampinhas ou feijões)"
+ ],
+ "regras": [
+  "passo 1",
+  "passo 2"
+ ],
+ "itens": [
+  {
+   "chamada": "o que o professor lê em voz alta",
+   "resposta": "o que está na cartela (até 3 palavras)"
+  }
+ ],
+ "variacao_apoio": "...",
+ "variacao_desafio": "..."
+}
+```
+~~~
+
+## Artefato — jogo_desplugado (memoria)
+
+~~~
+Você é um(a) especialista em materiais didáticos da rede pública de Sobral-CE. Crie o artefato abaixo a partir do PLANO DE AULA, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).
+
+ARTEFATO: JOGO DA MEMÓRIA DE MESA para imprimir e recortar: 12 pares (a carta A combina com a carta B: pergunta e resposta, palavra e significado, conta e resultado, situação e conceito). Textos curtos (até 10 palavras por carta), pares sem ambiguidade (cada A combina com um único B). Regras para grupos de 2 a 4 e variações de apoio e desafio.
+
+
+PLANO DE AULA
+[RESUMO DO PLANO: título, turma, habilidades com código e texto, objetivos, fio condutor, aulas]
+
+BOAS PRÁTICAS OBRIGATÓRIAS
+1. Escreva em português do Brasil, com linguagem simples e direta.
+2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
+3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
+6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
+7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
+
+FORMATO DA RESPOSTA
+Responda SOMENTE com um único bloco de código JSON válido, sem texto antes ou depois, nesta estrutura (troque os exemplos pelo conteúdo real e repita os itens até a quantidade pedida):
+```json
+{
+ "titulo": "...",
+ "tipo": "memoria_mesa",
+ "objetivo": "...",
+ "jogadores": "2 a 4 por grupo",
+ "materiais": [
+  "cartas recortadas"
+ ],
+ "regras": [
+  "passo 1",
+  "passo 2"
+ ],
+ "pares": [
+  {
+   "a": "carta A (pergunta, palavra, conta...)",
+   "b": "carta B que combina com a A"
+  }
+ ],
+ "variacao_apoio": "...",
+ "variacao_desafio": "..."
+}
+```
+~~~
+
+## Artefato — jogo_desplugado (domino)
+
+~~~
+Você é um(a) especialista em materiais didáticos da rede pública de Sobral-CE. Crie o artefato abaixo a partir do PLANO DE AULA, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).
+
+ARTEFATO: DOMINÓ PEDAGÓGICO para imprimir e recortar: 16 pares de pergunta e resposta, em sequência. O Estúdio monta as peças: cada peça junta a resposta do par anterior com a pergunta do par seguinte, e o dominó fecha em círculo. Respostas curtas (até 5 palavras) e todas diferentes, para que cada pergunta tenha uma única peça que encaixa. Regras para grupos e variações de apoio e desafio.
+
+
+PLANO DE AULA
+[RESUMO DO PLANO: título, turma, habilidades com código e texto, objetivos, fio condutor, aulas]
+
+BOAS PRÁTICAS OBRIGATÓRIAS
+1. Escreva em português do Brasil, com linguagem simples e direta.
+2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
+3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
+6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
+7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
+
+FORMATO DA RESPOSTA
+Responda SOMENTE com um único bloco de código JSON válido, sem texto antes ou depois, nesta estrutura (troque os exemplos pelo conteúdo real e repita os itens até a quantidade pedida):
+```json
+{
+ "titulo": "...",
+ "tipo": "domino",
+ "objetivo": "...",
+ "jogadores": "3 a 4 por grupo",
+ "materiais": [
+  "peças recortadas"
+ ],
+ "regras": [
+  "passo 1",
+  "passo 2"
+ ],
+ "pares": [
+  {
+   "pergunta": "...",
+   "resposta": "resposta curta e única"
+  }
+ ],
+ "variacao_apoio": "...",
+ "variacao_desafio": "..."
+}
+```
+~~~
+
+## Artefato — jogo_desplugado (pistas)
+
+~~~
+Você é um(a) especialista em materiais didáticos da rede pública de Sobral-CE. Crie o artefato abaixo a partir do PLANO DE AULA, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).
+
+ARTEFATO: CAÇA ÀS PISTAS (caça ao tesouro) desplugada, dentro da sala ou em lugares seguros da escola, sempre com o professor: 8 pistas em sequência. Cada pista traz um desafio ligado às habilidades; resolver o desafio revela onde está a próxima pista. Diga onde esconder cada pista e o que a turma encontra no final (sem prêmio que exclua alguém). Regras para equipes e variações de apoio e desafio.
+
+
+PLANO DE AULA
+[RESUMO DO PLANO: título, turma, habilidades com código e texto, objetivos, fio condutor, aulas]
+
+BOAS PRÁTICAS OBRIGATÓRIAS
+1. Escreva em português do Brasil, com linguagem simples e direta.
+2. Use SOMENTE as habilidades/objetivos da BNCC listados neste pedido, com o código e o texto exatamente como estão. Não invente códigos.
+3. Nunca use nem peça nomes, fotos, laudos, notas ou qualquer dado pessoal de estudantes. Descreva a turma de forma geral.
+4. Traga o contexto de Sobral-CE só quando fizer sentido para a habilidade e para a turma (bairros, praças, feiras, festas, cultura, ciência, economia e saberes das famílias), mostrando a cidade e o Nordeste de forma positiva, diversa e atual. Não faça da seca ou do semiárido o tema se o professor não pediu, e nada de estereótipos de pobreza, fome, atraso ou sofrimento. Marque com [CONFERIR] todo fato, data, número, lei ou fonte que precise ser verificado pelo professor.
+5. Tudo precisa caber no tempo previsto e usar recursos de uma escola pública: lousa, caderno, cópias impressas e materiais simples.
+6. Pense na equidade: apoio para quem ainda tem dificuldade de leitura e desafio para quem avança, sem rotular nenhuma criança (nada de 'turma fraca' ou 'alunos fracos').
+7. Turma dos Anos Iniciais: as crianças NÃO usam IA generativa, nem com supervisão (Parecer CNE/CP nº 15/2026, art. 22). A IA fica com o professor; tudo o que as crianças fazem acontece sem IA.
+
+FORMATO DA RESPOSTA
+Responda SOMENTE com um único bloco de código JSON válido, sem texto antes ou depois, nesta estrutura (troque os exemplos pelo conteúdo real e repita os itens até a quantidade pedida):
+```json
+{
+ "titulo": "...",
+ "tipo": "pistas",
+ "objetivo": "...",
+ "jogadores": "equipes de 3 a 5",
+ "materiais": [
+  "pistas impressas",
+  "fita adesiva"
+ ],
+ "regras": [
+  "passo 1",
+  "passo 2"
+ ],
+ "onde_comecar": "onde a turma recebe a primeira pista",
+ "cartas": [
+  {
+   "titulo": "Pista 1",
+   "texto": "desafio ligado à habilidade",
+   "resposta": "resposta esperada",
+   "onde_esconder": "onde o professor esconde ESTA pista (lugar seguro da sala ou da escola)"
+  }
+ ],
+ "final": "o que a turma encontra no final (para todos)",
+ "variacao_apoio": "...",
+ "variacao_desafio": "..."
+}
+```
+~~~
+
+## Gemini Notebook — jogo desplugado ilustrado (Apresentação)
+
+Fonte do notebook: o plano (botão "1. Copiar o plano"); se o jogo já foi montado na Fábrica, a fonte leva também o JOGO PRONTO. Pedido para colar no chat do notebook (exemplo: cartas, com o jogo já montado):
+
+~~~
+Crie uma apresentação de slides que será IMPRESSA E RECORTADA como as peças de um jogo desplugado para a sala de aula, a partir da fonte deste notebook.
+Jogo: Cartas de perguntas e desafios, em português do Brasil.
+Conteúdo: use exatamente os textos do JOGO PRONTO da fonte, na mesma ordem. Não mude perguntas, respostas nem regras; o seu papel é ilustrar e diagramar.
+Estrutura: slide 1, a capa com o nome do jogo e uma ilustração grande; slide 2, "Como jogar", com as regras em passos curtos e numerados. Depois, um slide por carta: no topo, uma faixa colorida com "Carta N"; no centro, a pergunta ou o desafio em letra bem grande; ao lado, uma ilustração que ajude a entender o conteúdo (não só decoração). A resposta NÃO aparece na carta. Nos últimos slides, o gabarito para o professor (carta e resposta).
+Diagramação para imprimir: fundo claro, borda colorida em cada slide, margem para recortar, letra grande e legível para crianças dos Anos Iniciais, no máximo 20 palavras por peça; cores diferentes ajudam a separar as peças.
+Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.
+Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante; não escreva "[CONFERIR]" nas peças. As crianças não usam IA: o professor imprime e conduz o jogo.
+~~~

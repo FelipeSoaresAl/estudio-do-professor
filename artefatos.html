@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=21">
+<link rel="stylesheet" href="css/estilo.css?v=22">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -106,17 +106,18 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=21"></script>
-<script src="js/comum.js?v=21"></script>
-<script src="js/documento.js?v=21"></script>
-<script src="js/artefatos.js?v=21"></script>
-<script src="js/jogos.js?v=21"></script>
+<script src="js/bncc-data.js?v=22"></script>
+<script src="js/comum.js?v=22"></script>
+<script src="js/documento.js?v=22"></script>
+<script src="js/artefatos.js?v=22"></script>
+<script src="js/jogos.js?v=22"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
   window.addEventListener("load", () => E.preCarregar("docx", "pdf", "pptx"));
   const QTD = { video: [4, "minutos de vídeo"], slides: [10, "slides"], caderno: [4, "atividades"], avaliacao: [8, "questões"], jogo_virtual: [10, "perguntas ou pares"], jogo_desplugado: [18, "cartas"] };
-  const SUBS = { video: [["abertura", "Abertura da aula (para a turma)"], ["revisao", "Retomada ou revisão (para a turma)"], ["familias", "Para as famílias"], ["professor", "Para o professor estudar"]], jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: [["cartas", "Cartas de perguntas e desafios"], ["trilha", "Trilha (tabuleiro + cartas)"]] };
+  const SUBS = { video: [["abertura", "Abertura da aula (para a turma)"], ["revisao", "Retomada ou revisão (para a turma)"], ["familias", "Para as famílias"], ["professor", "Para o professor estudar"]], jogo_virtual: [["quiz", "Quiz (perguntas e respostas)"], ["memoria", "Jogo da memória"]], jogo_desplugado: Object.entries(E.JOGOS_DESPLUGADOS).map(([k, j]) => [k, j.nome]) };
+  const qtdPadrao = (t) => (t === "jogo_desplugado" ? (E.JOGOS_DESPLUGADOS[$("#sub").value] || E.JOGOS_DESPLUGADOS.cartas).qtd : QTD[t]);
   $("#tipos").innerHTML = Object.entries(E.TIPOS).map(([k, t], i) => `<label class="tipo"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}><span><b>${t.nome}</b><br><span class="mini">${t.desc}</span></span></label>`).join("");
   let artefato = null, tipoMontado = null;
 
@@ -126,18 +127,23 @@
   const tipo = () => document.querySelector("input[name=tipo]:checked").value;
   function ajustaTipo() {
     const t = tipo(); const s = SUBS[t];
-    $("#boxNotebook").hidden = t !== "slides" && t !== "video";
-    $("#nbTitulo").textContent = t === "video" ? "Gere o vídeo no Gemini Notebook" : "Quer slides ilustrados? Use o Gemini Notebook";
-    $("#nbDesc").textContent = t === "video" ? "Na sua conta .edu, o Gemini Notebook cria um vídeo explicativo ilustrado a partir do plano. Abaixo, nas etapas 3 e 4, a Fábrica faz a proposta pedagógica: como usar o vídeo na aula." : "Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.";
-    $("#copiaNb").textContent = t === "video" ? "2. Copiar o pedido do vídeo" : "2. Copiar o pedido dos slides";
-    $("#nbPasso3").innerHTML = t === "video" ? "Em alguns minutos, o vídeo aparece no <b>Estúdio</b> do notebook: abra, assista inteiro e baixe (⋮)." : "Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.";
-    $("#nbRodape").textContent = t === "video" ? "Depois, siga as etapas 3 e 4 para a proposta pedagógica de uso do vídeo." : "Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.";
+    const jg = t === "jogo_desplugado";
+    $("#boxNotebook").hidden = t !== "slides" && t !== "video" && !jg;
+    $("#nbTitulo").textContent = t === "video" ? "Gere o vídeo no Gemini Notebook" : jg ? "Quer o jogo ilustrado? Use a Apresentação do Gemini Notebook" : "Quer slides ilustrados? Use o Gemini Notebook";
+    $("#nbDesc").textContent = t === "video" ? "Na sua conta .edu, o Gemini Notebook cria um vídeo explicativo ilustrado a partir do plano. Abaixo, nas etapas 3 e 4, a Fábrica faz a proposta pedagógica: como usar o vídeo na aula." : jg ? "Na sua conta .edu, o Gemini Notebook transforma o jogo numa apresentação ilustrada: cada slide vira uma carta, ficha ou peça colorida, pronta para imprimir e recortar." : "Na sua conta .edu, o Gemini Notebook cria slides com imagens e baixa em PowerPoint (.pptx) ou PDF.";
+    $("#copiaNb").textContent = t === "video" ? "2. Copiar o pedido do vídeo" : jg ? "2. Copiar o pedido do jogo ilustrado" : "2. Copiar o pedido dos slides";
+    $("#nbPasso3").innerHTML = t === "video" ? "Em alguns minutos, o vídeo aparece no <b>Estúdio</b> do notebook: abra, assista inteiro e baixe (⋮)." : jg ? "Em alguns minutos, a apresentação aparece no <b>Estúdio</b> do notebook: ⋮ › Baixar PDF. Confira cada peça (a IA pode errar letras nas imagens). Na impressão, escolha <b>4 páginas por folha</b> e recorte." : "Em alguns minutos, os slides aparecem no <b>Estúdio</b> do notebook: ⋮ › Baixar PowerPoint ou PDF.";
+    $("#nbRodape").textContent = t === "video" ? "Depois, siga as etapas 3 e 4 para a proposta pedagógica de uso do vídeo." : jg ? "Melhor caminho: monte antes o jogo nas etapas 3 e 4. O Estúdio confere a BNCC, você revisa as cartas e o gabarito, e o botão 1 leva o jogo pronto: o notebook só ilustra o que você aprovou." : "Prefere slides simples, na hora? Siga as etapas 3 e 4 abaixo.";
+    rotuloFonte();
     $("#lSub").hidden = !s;
     $("#rotSub").textContent = t === "video" ? "Para quem é o vídeo?" : "Tipo de jogo";
     if (s) { const v = $("#sub").value; $("#sub").innerHTML = s.map(([k, n]) => `<option value="${k}">${n}</option>`).join(""); if (s.some(([k]) => k === v)) $("#sub").value = v; }
-    $("#dQtd").textContent = `(${QTD[t][1]})`;
-    if (!$("#qtd").dataset.mexeu) $("#qtd").value = QTD[t][0];
+    $("#dQtd").textContent = `(${qtdPadrao(t)[1]})`;
+    if (!$("#qtd").dataset.mexeu) $("#qtd").value = qtdPadrao(t)[0];
   }
+  // com o jogo desplugado já montado, o botão 1 leva o plano e o jogo pronto
+  const jogoPronto = () => (tipo() === "jogo_desplugado" && tipoMontado === "jogo_desplugado" ? artefato : null);
+  function rotuloFonte() { $("#copiaFonte").textContent = jogoPronto() ? "1. Copiar o plano e o jogo montado" : "1. Copiar o plano"; }
   ajustaTipo();
   campos.forEach((k) => { if (salvo[k] != null && salvo[k] !== "") $("#" + k).value = salvo[k]; });
   if (salvo.qtd) $("#qtd").dataset.mexeu = 1;
@@ -161,7 +167,7 @@
     if (t.startsWith("{")) { try { return E.lerJSON(t); } catch (e) { return t; } }
     return t;
   }
-  function op() { return { quantidade: +$("#qtd").value || QTD[tipo()][0], sub: $("#sub").value, extra: $("#extra").value.trim(), aula: $("#lAula").hidden ? "" : $("#aula").value }; }
+  function op() { return { quantidade: +$("#qtd").value || qtdPadrao(tipo())[0], sub: $("#sub").value, extra: $("#extra").value.trim(), aula: $("#lAula").hidden ? "" : $("#aula").value }; }
   // lista as aulas do plano no seletor "Para qual aula?"
   function ajustaAulas() {
     const lista = E.aulasDoPlano(plano()), sel = $("#aula");
@@ -181,22 +187,22 @@
     av.hidden = true; 
     $("#pedido").textContent = E.pedidoArtefato(tipo(), p, op());
   }
-  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") { ajustaTipo(); if (!$("#aula").dataset.quer && !$("#lAula").hidden) $("#aula").value = tipo() === "avaliacao" ? "todas" : ($("#aula").options[0] || {}).value; } if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; if (ev.target.id === "aula") ev.target.dataset.quer = ev.target.value; atualizar(); });
+  document.addEventListener("change", (ev) => { if (ev.target.name === "tipo") { ajustaTipo(); if (!$("#aula").dataset.quer && !$("#lAula").hidden) $("#aula").value = tipo() === "avaliacao" ? "todas" : ($("#aula").options[0] || {}).value; } if (ev.target.id === "qtd") ev.target.dataset.mexeu = 1; if (ev.target.id === "sub") ajustaTipo(); if (ev.target.id === "aula") ev.target.dataset.quer = ev.target.value; atualizar(); });
   campos.forEach((k) => $("#" + k).addEventListener("input", atualizar));
   function copiarPedido(b) {
     if (!plano()) { E.toast("Falta colar o plano de aula (etapa 1)."); $("#planoTxt").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#planoTxt").focus(), 400); return; }
     E.copiar($("#pedido").textContent, b, $("#pedido"));
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
-  $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(E.fonteNotebook(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Plano copiado! No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
-  $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } E.copiar(tipo() === "video" ? E.pedidoNotebookVideo(p, op()) : E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
+  $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } const j = jogoPronto(); E.copiar(E.fonteNotebook(p, op(), j), ev.currentTarget, null).then((ok) => ok && E.toast((j ? "Plano e jogo copiados!" : "Plano copiado!") + " No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
+  $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } const t = tipo(); E.copiar(t === "video" ? E.pedidoNotebookVideo(p, op()) : t === "jogo_desplugado" ? E.pedidoNotebookJogo(p, op(), !!jogoPronto()) : E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };
 
   function detectar(a) {
     if (a.slides) return "slides";
     if (a.questoes) return "avaliacao";
     if (a.atividades) return "caderno";
+    if (a.cartas || a.itens || ["memoria_mesa", "domino", "bingo", "pistas", "trilha", "cartas"].includes(a.tipo)) return "jogo_desplugado";
     if (a.perguntas || a.pares) return "jogo_virtual";
-    if (a.cartas) return "jogo_desplugado";
     if (a.durante || a.roteiro_do_video) return "video";
     return tipo();
   }
@@ -218,7 +224,7 @@
       if (tipoMontado === "slides") { doc = E.slidesParaDoc(artefato); B.innerHTML = btn("bPptx", "btn-pri", "⬇ Slides (.pptx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "caderno") { doc = E.cadernoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "avaliacao") { doc = E.avaliacaoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
-      else if (tipoMontado === "jogo_desplugado") { doc = E.desplugadoParaDoc(artefato); B.innerHTML = btn("bPdf", "btn-rosa", "⬇ PDF para imprimir") + btn("bWord", "btn-sec", "⬇ Word (.docx)"); }
+      else if (tipoMontado === "jogo_desplugado") { doc = E.desplugadoParaDoc(artefato); B.innerHTML = btn("bPdf", "btn-rosa", "⬇ PDF para imprimir") + btn("bWord", "btn-sec", "⬇ Word (.docx)") + btn("bIlustrar", "btn-pri", "🎨 Ilustrar no Gemini Notebook"); }
       else if (tipoMontado === "video") { doc = E.videoParaDoc(artefato); B.innerHTML = btn("bWord", "btn-pri", "⬇ Word (.docx)") + btn("bPdf", "btn-rosa", "⬇ PDF"); }
       else if (tipoMontado === "jogo_virtual") { html = E.jogoHTML(artefato); B.innerHTML = btn("bJogo", "btn-pri", "▶ Jogar agora") + btn("bHtml", "btn-rosa", "⬇ Baixar o jogo (.html)"); }
       $("#preview").innerHTML = doc ? E.paraHTML(doc) : `<iframe title="Jogo" style="width:100%;height:540px;border:0;border-radius:12px" sandbox="allow-scripts"></iframe>`;
@@ -230,6 +236,13 @@
       ligar("bPptx", async () => E.baixar(await E.slidesParaPptx(artefato), E.nomeArquivo(nome, "pptx")));
       ligar("bHtml", async () => E.baixar(new Blob([html], { type: "text/html" }), E.nomeArquivo(nome, "html")));
       ligar("bJogo", async () => { const w = window.open(); if (w) { w.document.write(html); w.document.close(); } });
+      ligar("bIlustrar", async () => {
+        const r = document.querySelector(`input[name=tipo][value=jogo_desplugado]`); if (!r.checked) { r.checked = true; ajustaTipo(); atualizar(); }
+        const s = E.tipoDesplugado(artefato); if ($("#sub").value !== s) { $("#sub").value = s; ajustaTipo(); atualizar(); }
+        rotuloFonte(); $("#boxNotebook").scrollIntoView({ behavior: "smooth", block: "center" });
+        E.toast("Agora o botão 1 copia o plano com o jogo que você montou. Depois, o botão 2 e o Gemini Notebook.", 5000);
+      });
+      rotuloFonte();
       $("#saida").hidden = false;
       $("#saida").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) { E.aviso(av, "erro", e.message); $("#saida").hidden = true; }
@@ -238,7 +251,7 @@
   // limpar só a resposta (o plano fica) para montar outro artefato
   function limparResposta() {
     $("#resposta").value = ""; artefato = null; tipoMontado = null;
-    $("#saida").hidden = true; $("#av4").hidden = true; $("#avTroca").hidden = true; $("#preview").innerHTML = "";
+    $("#saida").hidden = true; $("#av4").hidden = true; $("#avTroca").hidden = true; $("#preview").innerHTML = ""; rotuloFonte();
     atualizar();
   }
   $("#limparResp").onclick = () => { if ($("#resposta").value.trim() && !confirm("Apagar a resposta do Gemini e o artefato montado? O plano continua.")) return; limparResposta(); E.toast("Resposta apagada. O plano continua aqui."); };

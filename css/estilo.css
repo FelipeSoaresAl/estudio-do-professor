@@ -130,7 +130,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--ciano); outline:
 .preview .linhas span { display: block; border-bottom: 1px solid #94A3B8; height: 26px; }
 .preview .cards { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
 .preview .cards.c3 { grid-template-columns: repeat(3, 1fr); }
-.preview .card { border: 2px dashed #94A3B8; border-radius: 10px; padding: 10px; font-size: .85rem; }
+.preview .card { border: 2px dashed #94A3B8; border-radius: 10px; padding: 10px; font-size: .85rem; text-align: center; }
+.preview .card .faixa { display: block; background: var(--c, #0E7490); color: #fff; border-radius: 6px; padding: 3px 6px; margin-bottom: 6px; }
+.preview .card small { display: block; color: var(--mudo); margin-top: 6px; }
+.preview .grade-bingo { width: 100%; border-collapse: collapse; }
+.preview .grade-bingo td { border: 2px solid var(--c); padding: 10px 4px; font-weight: 700; text-align: center; }
+.preview .domino { display: grid; grid-template-columns: 1fr 1fr; }
+.preview .domino span { padding: 8px 4px; }
+.preview .domino span + span { border-left: 3px solid var(--c); }
 .preview hr.pb { border: 0; border-top: 2px dashed var(--linha); margin: 18px 0; }
 .preview .it { font-style: italic; }
 

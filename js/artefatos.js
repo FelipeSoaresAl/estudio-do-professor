@@ -7,10 +7,19 @@
     caderno: { nome: "Caderno de atividades", desc: "Atividades para imprimir, com apoio e desafio e autoavaliação.", saidas: ["docx", "pdf"] },
     avaliacao: { nome: "Avaliação", desc: "Questões com gabarito comentado, matriz por habilidade e rubrica.", saidas: ["docx", "pdf"] },
     jogo_virtual: { nome: "Jogo virtual", desc: "Quiz ou jogo da memória para o projetor ou computador (arquivo HTML, funciona sem internet).", saidas: ["html"] },
-    jogo_desplugado: { nome: "Jogo desplugado", desc: "Cartas ou trilha para imprimir e recortar, com regras.", saidas: ["pdf", "docx"] },
+    jogo_desplugado: { nome: "Jogo desplugado", desc: "Cartas, trilha, bingo, dominó, memória ou caça às pistas para imprimir e recortar; ou ilustrado no Gemini Notebook.", saidas: ["pdf", "docx"] },
     video: { nome: "Vídeo da aula", desc: "Vídeo ilustrado no Gemini Notebook e a proposta pedagógica para usá-lo: antes, durante (pausas) e depois.", saidas: ["docx", "pdf"] },
   };
 
+  // jogos desplugados: nome, quantidade padrão e como o Gemini Notebook desenha as peças
+  E.JOGOS_DESPLUGADOS = {
+    cartas: { nome: "Cartas de perguntas e desafios", qtd: [18, "cartas"] },
+    trilha: { nome: "Trilha (tabuleiro + cartas)", qtd: [18, "cartas"] },
+    bingo: { nome: "Bingo (cartelas + fichas de chamada)", qtd: [20, "fichas de chamada"] },
+    memoria: { nome: "Jogo da memória de mesa (pares)", qtd: [12, "pares"] },
+    domino: { nome: "Dominó (peças que se encaixam)", qtd: [16, "peças"] },
+    pistas: { nome: "Caça às pistas (missões na sala)", qtd: [8, "pistas"] },
+  };
   // resumo do plano que entra no pedido
   E.resumoPlano = function (plano) {
     if (typeof plano === "string") return plano.trim().slice(0, 7000);
@@ -120,6 +129,10 @@
       cuidados: ["assistir inteiro antes da aula", "conferir fatos e o que aparece nas imagens", "nenhum estudante filmado ou citado"],
     }),
     jogo_desplugado_cartas: () => ({ titulo: "...", tipo: "cartas", objetivo: "...", jogadores: "2 a 4 por grupo", materiais: ["cartas recortadas"], regras: ["passo 1", "passo 2"], cartas: [{ titulo: "Carta 1", texto: "pergunta ou desafio", resposta: "resposta esperada (fica no gabarito)" }], variacao_apoio: "...", variacao_desafio: "..." }),
+    jogo_desplugado_bingo: () => ({ titulo: "...", tipo: "bingo", objetivo: "...", jogadores: "turma toda: cada criança ou dupla com uma cartela", materiais: ["cartelas", "fichas de chamada", "marcadores (tampinhas ou feijões)"], regras: ["passo 1", "passo 2"], itens: [{ chamada: "o que o professor lê em voz alta", resposta: "o que está na cartela (até 3 palavras)" }], variacao_apoio: "...", variacao_desafio: "..." }),
+    jogo_desplugado_memoria: () => ({ titulo: "...", tipo: "memoria_mesa", objetivo: "...", jogadores: "2 a 4 por grupo", materiais: ["cartas recortadas"], regras: ["passo 1", "passo 2"], pares: [{ a: "carta A (pergunta, palavra, conta...)", b: "carta B que combina com a A" }], variacao_apoio: "...", variacao_desafio: "..." }),
+    jogo_desplugado_domino: () => ({ titulo: "...", tipo: "domino", objetivo: "...", jogadores: "3 a 4 por grupo", materiais: ["peças recortadas"], regras: ["passo 1", "passo 2"], pares: [{ pergunta: "...", resposta: "resposta curta e única" }], variacao_apoio: "...", variacao_desafio: "..." }),
+    jogo_desplugado_pistas: () => ({ titulo: "...", tipo: "pistas", objetivo: "...", jogadores: "equipes de 3 a 5", materiais: ["pistas impressas", "fita adesiva"], regras: ["passo 1", "passo 2"], onde_comecar: "onde a turma recebe a primeira pista", cartas: [{ titulo: "Pista 1", texto: "desafio ligado à habilidade", resposta: "resposta esperada", onde_esconder: "onde o professor esconde ESTA pista (lugar seguro da sala ou da escola)" }], final: "o que a turma encontra no final (para todos)", variacao_apoio: "...", variacao_desafio: "..." }),
     jogo_desplugado_trilha: () => ({ titulo: "...", tipo: "trilha", objetivo: "...", jogadores: "2 a 4", materiais: ["tabuleiro", "dado", "pinos", "cartas"], regras: ["..."], casas_especiais: [{ casa: 5, acao: "Pegue uma carta" }, { casa: 9, acao: "Volte 2 casas" }], cartas: [{ titulo: "Carta 1", texto: "pergunta ou desafio", resposta: "..." }], variacao_apoio: "...", variacao_desafio: "..." }),
   };
 
@@ -134,9 +147,13 @@
         ? `JOGO DA MEMÓRIA VIRTUAL com ${n || 8} pares (a carta A combina com a carta B: palavra e imagem descrita em texto, conta e resultado, pergunta e resposta). Textos curtos (até 8 palavras por carta).`
         : `QUIZ VIRTUAL com ${n || 10} perguntas de múltipla escolha (4 alternativas, uma correta, índice começando em 0), em ordem crescente de dificuldade, com feedback curto e encorajador. O professor projeta e a turma responde junta.`,
       video: `PROPOSTA PEDAGÓGICA DE USO DE UM VÍDEO curto (cerca de ${n || 4} minutos), ${({ abertura: "para abrir a aula com a turma", revisao: "para retomar e revisar o conteúdo com a turma", familias: "para apresentar às famílias o que a turma vai aprender", professor: "para o professor estudar o tema antes da aula" })[op.sub || "abertura"]}. O vídeo será gerado pelo professor no Gemini Notebook a partir do plano; você escreve o roteiro sugerido (3 a 6 cenas) e como usar o vídeo na aula: antes, pausas com perguntas durante a exibição, atividade e verificação depois (sem IA para as crianças), apoio, desafio, acessibilidade e cuidados.`,
-      jogo_desplugado: op.sub === "trilha"
-        ? `JOGO DE TRILHA DESPLUGADO para imprimir: tabuleiro de 30 casas (você só define as casas especiais), ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples e variações de apoio e desafio.`
-        : `JOGO DE CARTAS DESPLUGADO para imprimir e recortar: ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples para grupos, e variações de apoio e desafio.`,
+      jogo_desplugado: ({
+        trilha: `JOGO DE TRILHA DESPLUGADO para imprimir: tabuleiro de 30 casas (você só define as casas especiais), ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples e variações de apoio e desafio.`,
+        bingo: `BINGO DESPLUGADO para a turma: ${n || 20} fichas de chamada. Em cada ficha, "chamada" é o que o professor lê (pergunta, conta, dica ou descrição) e "resposta" é o que a criança procura na cartela (palavra, número ou expressão de até 3 palavras, todas diferentes entre si). As cartelas são montadas pelo Estúdio com as respostas. Regras simples e variações de apoio e desafio.`,
+        memoria: `JOGO DA MEMÓRIA DE MESA para imprimir e recortar: ${n || 12} pares (a carta A combina com a carta B: pergunta e resposta, palavra e significado, conta e resultado, situação e conceito). Textos curtos (até 10 palavras por carta), pares sem ambiguidade (cada A combina com um único B). Regras para grupos de 2 a 4 e variações de apoio e desafio.`,
+        domino: `DOMINÓ PEDAGÓGICO para imprimir e recortar: ${n || 16} pares de pergunta e resposta, em sequência. O Estúdio monta as peças: cada peça junta a resposta do par anterior com a pergunta do par seguinte, e o dominó fecha em círculo. Respostas curtas (até 5 palavras) e todas diferentes, para que cada pergunta tenha uma única peça que encaixa. Regras para grupos e variações de apoio e desafio.`,
+        pistas: `CAÇA ÀS PISTAS (caça ao tesouro) desplugada, dentro da sala ou em lugares seguros da escola, sempre com o professor: ${n || 8} pistas em sequência. Cada pista traz um desafio ligado às habilidades; resolver o desafio revela onde está a próxima pista. Diga onde esconder cada pista e o que a turma encontra no final (sem prêmio que exclua alguém). Regras para equipes e variações de apoio e desafio.`,
+      })[op.sub] || `JOGO DE CARTAS DESPLUGADO para imprimir e recortar: ${n || 18} cartas de perguntas ou desafios ligados às habilidades, regras simples para grupos, e variações de apoio e desafio.`,
     }[tipo];
     const chave = tipo === "jogo_virtual" ? "jogo_virtual_" + (op.sub || "quiz") : tipo === "jogo_desplugado" ? "jogo_desplugado_" + (op.sub || "cartas") : tipo;
     const regras = E.regrasBase(etapa);
@@ -163,8 +180,8 @@
   };
 
   // ---------- slides ilustrados no Gemini Notebook (NotebookLM) ----------
-  E.fonteNotebook = function (plano, op) {
-    if (typeof plano === "string") return plano.trim();
+  E.fonteNotebook = function (plano, op, jogo) {
+    if (typeof plano === "string") return plano.trim() + (jogo ? "\n\n" + E.textoJogoPronto(jogo) : "");
     const p = plano, L = [E.resumoPlano(p), ""];
     const sel = op && op.aula && op.aula !== "todas" ? +op.aula : 0;
     (p.aulas || []).filter((a) => !sel || (+a.numero || 0) === sel).forEach((a) => {
@@ -172,7 +189,42 @@
       (a.momentos || []).forEach((m) => { L.push(`- ${m.nome} (${m.tempo_min} min): ${m.descricao || ""}`); if (m.trilha_a) L.push(`  Trilha A: ${m.trilha_a}`); if (m.trilha_b) L.push(`  Trilha B: ${m.trilha_b}`); });
       L.push("");
     });
+    if (jogo) L.push(E.textoJogoPronto(jogo));
     return L.join("\n");
+  };
+  // o jogo já montado e revisado na Fábrica, em texto, para o notebook só ilustrar
+  E.textoJogoPronto = function (j) {
+    const tp = E.tipoDesplugado(j), L = [`JOGO PRONTO (revisado pelo professor; use exatamente estes textos, na mesma ordem): ${j.titulo || ""}`, `Tipo: ${E.JOGOS_DESPLUGADOS[tp].nome}`, `Objetivo: ${j.objetivo || ""}`, `Jogadores: ${j.jogadores || ""}`, "Como jogar:"];
+    (j.regras || []).forEach((r, k) => L.push(`${k + 1}. ${r}`));
+    if (tp === "bingo") { L.push("Fichas de chamada (o professor lê → resposta na cartela):"); (j.itens || []).forEach((x, k) => L.push(`Ficha ${k + 1}: ${x.chamada} → ${x.resposta}`)); E.cartelasBingo(j, 8).forEach((g, k) => L.push(`Cartela ${k + 1}: ${g.map((r) => r.join(" | ")).join(" / ")}`)); }
+    else if (tp === "memoria") { L.push("Pares:"); (j.pares || []).forEach((x, k) => L.push(`Par ${k + 1}: A = ${x.a} | B = ${x.b}`)); }
+    else if (tp === "domino") { L.push("Peças (metade esquerda | metade direita):"); E.pecasDomino(j).forEach((x, k) => L.push(`Peça ${k + 1}: ${x.esq} | ${x.dir}`)); }
+    else { if (tp === "trilha") L.push("Casas especiais: " + (j.casas_especiais || []).map((c) => `casa ${c.casa}: ${c.acao}`).join("; ")); L.push(tp === "pistas" ? "Pistas:" : "Cartas:"); (j.cartas || []).forEach((c, k) => L.push(`${c.titulo || "Carta " + (k + 1)}: ${c.texto} (resposta: ${c.resposta || ""})`)); }
+    return L.join("\n");
+  };
+  E.pedidoNotebookJogo = function (plano, op, temJogo) {
+    const etapa = E.etapaDoPlano(plano), tp = op.sub || "cartas", n = op.quantidade || E.JOGOS_DESPLUGADOS[tp].qtd[0];
+    const idade = etapa === "EI" ? "crianças da Educação Infantil" : etapa === "AF" ? "estudantes dos Anos Finais" : "crianças dos Anos Iniciais";
+    const carta = (rotulo, conteudo) => `um slide por ${rotulo}: no topo, uma faixa colorida com "${rotulo[0].toUpperCase() + rotulo.slice(1)} N"; no centro, ${conteudo} em letra bem grande; ao lado, uma ilustração que ajude a entender o conteúdo (não só decoração)`;
+    const pecas = {
+      cartas: `Depois, ${carta("carta", "a pergunta ou o desafio")}. A resposta NÃO aparece na carta. Nos últimos slides, o gabarito para o professor (carta e resposta).`,
+      trilha: `Slide 3: o tabuleiro ilustrado, um caminho em zigue-zague com 30 casas numeradas de 1 (SAÍDA) a 30 (CHEGADA) e as casas especiais marcadas com um ícone e a ação. Depois, ${carta("carta", "a pergunta ou o desafio")}. A resposta NÃO aparece na carta. Nos últimos slides, o gabarito para o professor.`,
+      bingo: `Depois, ${carta("ficha", "o que o professor lê")}, com a resposta em letra pequena no rodapé (só o professor vê). Em seguida, 8 slides de cartela, cada um com uma grade 3 x 3 de respostas${temJogo ? " exatamente como nas cartelas da fonte" : ", em combinações diferentes em cada cartela"}. Por último, o gabarito.`,
+      memoria: `Depois, um slide por carta, com o texto da carta (até 10 palavras) em letra bem grande no centro e uma ilustração: cada par vira 2 slides, com ilustrações que ajudam a ligar as duas cartas. Todas as cartas têm a mesma faixa com o nome do jogo, SEM número de par (para não entregar a resposta). Por último, o gabarito com os pares.`,
+      domino: `Depois, um slide por peça de dominó: o slide é dividido ao meio por uma linha vertical grossa; à esquerda, a resposta; à direita, a pergunta; cada metade com uma pequena ilustração; as peças não têm número (para não entregar a ordem). ${temJogo ? "Use as peças da fonte, na mesma ordem." : "Monte as peças em sequência: cada peça junta a resposta da pergunta anterior com uma nova pergunta, e a última resposta encaixa na primeira pergunta (o dominó fecha em círculo)."} Por último, o gabarito com a ordem.`,
+      pistas: `Depois, um slide por pista, desenhado como um bilhete de caça ao tesouro (lupa, mapa, envelope), com "Pista N" e o desafio em letra bem grande. Onde esconder cada pista e as respostas vão só no gabarito, no último slide.`,
+    }[tp];
+    const aula = op.aula && op.aula !== "todas" ? ` O jogo é para a Aula ${op.aula} do plano: use só o que essa aula trabalha.` : op.aula === "todas" ? " O jogo revisa todas as aulas do plano, do mais simples ao mais complexo." : "";
+    return [
+      `Crie uma apresentação de slides que será IMPRESSA E RECORTADA como as peças de um jogo desplugado para a sala de aula, a partir da fonte deste notebook.`,
+      `Jogo: ${E.JOGOS_DESPLUGADOS[tp].nome}, em português do Brasil.${aula}`,
+      temJogo ? `Conteúdo: use exatamente os textos do JOGO PRONTO da fonte, na mesma ordem. Não mude perguntas, respostas nem regras; o seu papel é ilustrar e diagramar.`
+        : `Conteúdo: crie ${n} ${E.JOGOS_DESPLUGADOS[tp].qtd[1]} ligados às habilidades e ao objetivo do plano, do mais fácil ao mais difícil, com respostas certas e sem ambiguidade.`,
+      `Estrutura: slide 1, a capa com o nome do jogo e uma ilustração grande; slide 2, "Como jogar", com as regras em passos curtos e numerados. ${pecas}`,
+      `Diagramação para imprimir: fundo claro, borda colorida em cada slide, margem para recortar, letra grande e legível para ${idade}, no máximo 20 palavras por peça; cores diferentes ajudam a separar as peças.${op.extra ? " Pedido do professor: " + op.extra + "." : ""}`,
+      `Estilo visual: ilustrações coloridas, alegres e acolhedoras, no estilo de livro infantil, com cenas do cotidiano de Sobral-CE quando fizer sentido (escola, praças, bairros, feiras, festas), retratando a cidade e o Nordeste de forma positiva, diversa e atual; nada de chão rachado, seca, pobreza ou outros estereótipos; alto contraste; nada de imagens assustadoras.`,
+      `Regras: use só o que está na fonte; não invente fatos sobre Sobral; nenhum nome, rosto real ou dado de estudante; não escreva "[CONFERIR]" nas peças.${etapa !== "AF" ? " As crianças não usam IA: o professor imprime e conduz o jogo." : ""}`,
+    ].join("\n");
   };
   E.pedidoNotebookSlides = function (plano, op) {
     const etapa = E.etapaDoPlano(plano);
@@ -273,13 +325,32 @@
     return { titulo: a.titulo || "Avaliação", subtitulo: "Estúdio do Professor — Fábrica de Artefatos", blocos: B };
   };
 
+  // peças prontas de cada jogo desplugado (usadas no PDF e na fonte do Gemini Notebook)
+  E.tipoDesplugado = (j) => ({ memoria_mesa: "memoria" })[j.tipo] || (["trilha", "bingo", "domino", "pistas", "cartas"].includes(j.tipo) ? j.tipo : "cartas");
+  E.pecasDomino = function (j) {
+    const P = (j.pares || []).filter((x) => x && (x.pergunta || x.resposta)); const n = P.length;
+    return P.map((x, k) => ({ esq: (P[(k - 1 + n) % n] || {}).resposta || "", dir: x.pergunta || "" }));
+  };
+  E.cartelasBingo = function (j, qtd) {
+    const R = [...new Set((j.itens || []).map((x) => String(x.resposta || "").trim()).filter(Boolean))];
+    const lado = R.length >= 9 ? 3 : 2, cel = lado * lado; if (R.length < cel) return [];
+    let semente = 7; const rnd = () => ((semente = (semente * 9301 + 49297) % 233280) / 233280);
+    const vistos = new Set(), out = [];
+    for (let t = 0; out.length < (qtd || 8) && t < 400; t++) {
+      const v = R.slice(); for (let a = v.length - 1; a > 0; a--) { const b = Math.floor(rnd() * (a + 1)); [v[a], v[b]] = [v[b], v[a]]; }
+      const esc = v.slice(0, cel), ch = esc.slice().sort().join("|");
+      if (vistos.has(ch) && t < 300) continue; vistos.add(ch);
+      out.push(Array.from({ length: lado }, (_, r) => esc.slice(r * lado, r * lado + lado)));
+    }
+    return out;
+  };
   E.desplugadoParaDoc = function (j) {
-    const B = [];
-    B.push({ t: "meta", rows: [["Objetivo", j.objetivo || ""], ["Jogadores", j.jogadores || ""], ["Materiais", (j.materiais || []).join(", ")]] });
+    const tp = E.tipoDesplugado(j), B = [], rod = j.titulo || "";
+    B.push({ t: "meta", rows: [["Objetivo", j.objetivo || ""], ["Jogadores", j.jogadores || ""], ["Materiais", (j.materiais || []).join(", ")]].concat(j.onde_comecar ? [["Onde começa", j.onde_comecar]] : []) });
     B.push({ t: "h2", x: "Como jogar" });
     B.push({ t: "ol", items: j.regras || [] });
     if (j.variacao_apoio || j.variacao_desafio) B.push({ t: "box", cor: "verde", title: "Variações", items: [j.variacao_apoio && "Com apoio: " + j.variacao_apoio, j.variacao_desafio && "Com desafio: " + j.variacao_desafio].filter(Boolean) });
-    if (j.tipo === "trilha") {
+    if (tp === "trilha") {
       B.push({ t: "pb" });
       B.push({ t: "h2", x: "Tabuleiro (30 casas)" });
       const esp = {}; (j.casas_especiais || []).forEach((c) => (esp[c.casa] = c.acao));
@@ -292,12 +363,49 @@
       B.push({ t: "table", widths: [20, 20, 20, 20, 20], rows, altura: 78 });
       B.push({ t: "p", i: true, x: "Siga em zigue-zague: da casa 1 até a 30." });
     }
-    B.push({ t: "pb" });
-    B.push({ t: "h2", x: "Cartas para recortar" });
-    B.push({ t: "cards", cols: 3, altura: 130, cards: (j.cartas || []).map((c, k) => ({ titulo: c.titulo || `Carta ${k + 1}`, texto: c.texto || "", rodape: j.titulo || "" })) });
-    B.push({ t: "pb" });
-    B.push({ t: "h2", x: "Gabarito (para o professor)" });
-    B.push({ t: "table", head: ["Carta", "Resposta esperada"], widths: [25, 75], rows: (j.cartas || []).map((c, k) => [c.titulo || `Carta ${k + 1}`, c.resposta || ""]) });
+    if (tp === "bingo") {
+      const it = j.itens || [], cart = E.cartelasBingo(j, 8);
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Cartelas (recorte e entregue uma por criança ou dupla)" });
+      if (!cart.length) B.push({ t: "p", b: true, x: "Faltam respostas diferentes para montar as cartelas (são precisas pelo menos 4). Peça ao Gemini mais fichas." });
+      B.push({ t: "cards", cols: 2, altura: 190, cards: cart.map((g, k) => ({ titulo: `Cartela ${k + 1}`, grade: g, rodape: rod })) });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Fichas de chamada (o professor sorteia e lê)" });
+      B.push({ t: "cards", cols: 3, altura: 110, cards: it.map((x, k) => ({ titulo: `Ficha ${k + 1}`, texto: x.chamada || "", rodape: "Resposta: " + (x.resposta || "") })) });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Gabarito (para o professor)" });
+      B.push({ t: "table", head: ["Ficha", "O professor lê", "Na cartela"], widths: [12, 58, 30], rows: it.map((x, k) => [String(k + 1), x.chamada || "", x.resposta || ""]) });
+    } else if (tp === "memoria") {
+      const P = j.pares || [], cs = [];
+      P.forEach((x) => { cs.push({ titulo: rod || "Jogo da memória", texto: x.a || "", cor: 0 }); cs.push({ titulo: rod || "Jogo da memória", texto: x.b || "", cor: 0 }); });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Cartas para recortar" });
+      B.push({ t: "p", i: true, x: "Todas as cartas têm a mesma faixa, para não entregar os pares. Os pares estão no gabarito." });
+      B.push({ t: "cards", cols: 3, altura: 120, cards: cs });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Gabarito (para o professor)" });
+      B.push({ t: "table", head: ["Par", "Carta A", "Carta B"], widths: [12, 44, 44], rows: P.map((x, k) => [String(k + 1), x.a || "", x.b || ""]) });
+    } else if (tp === "domino") {
+      const pc = E.pecasDomino(j);
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Peças para recortar" });
+      B.push({ t: "p", i: true, x: "Cada peça junta uma resposta (à esquerda) com a próxima pergunta (à direita). Embaralhe antes de entregar." });
+      B.push({ t: "cards", cols: 2, altura: 96, cards: pc.map((x) => ({ titulo: rod || "Dominó", metades: [x.esq, x.dir], cor: 0 })) });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Gabarito: a ordem do dominó (para o professor)" });
+      B.push({ t: "table", head: ["Ordem", "Pergunta", "Resposta (encaixa na peça seguinte)"], widths: [12, 54, 34], rows: (j.pares || []).map((x, k) => [String(k + 1), x.pergunta || "", x.resposta || ""]) });
+    } else {
+      const C = j.cartas || [], pis = tp === "pistas";
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: pis ? "Pistas para recortar e esconder" : "Cartas para recortar" });
+      B.push({ t: "cards", cols: pis ? 2 : 3, altura: pis ? 150 : 130, cards: C.map((c, k) => ({ titulo: c.titulo || (pis ? `Pista ${k + 1}` : `Carta ${k + 1}`), texto: c.texto || "", rodape: rod })) });
+      B.push({ t: "pb" });
+      B.push({ t: "h2", x: "Gabarito (para o professor)" });
+      if (pis) {
+        B.push({ t: "table", head: ["Pista", "Onde esconder", "Resposta esperada"], widths: [16, 40, 44], rows: C.map((c, k) => [c.titulo || `Pista ${k + 1}`, c.onde_esconder || "", c.resposta || ""]) });
+        if (j.final) B.push({ t: "box", cor: "amarelo", title: "No final", x: j.final });
+      } else B.push({ t: "table", head: ["Carta", "Resposta esperada"], widths: [25, 75], rows: C.map((c, k) => [c.titulo || `Carta ${k + 1}`, c.resposta || ""]) });
+    }
     return { titulo: j.titulo || "Jogo desplugado", subtitulo: "Estúdio do Professor — Fábrica de Artefatos", blocos: B };
   };
 
