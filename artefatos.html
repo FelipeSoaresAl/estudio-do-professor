@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=25">
+<link rel="stylesheet" href="css/estilo.css?v=26">
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -68,7 +68,7 @@
         <p class="mini">Na sua conta .edu, o Canvas do Gemini programa o jogo interativo a partir do plano. Depois você coloca o jogo num Google Site para projetar na aula ou compartilhar o link.</p>
         <ol>
           <li>Toque em <b>1. Copiar o pedido do jogo</b>.</li>
-          <li>Abra o Gemini, comece uma <b>conversa nova</b>, toque em <b>Ferramentas › Canvas</b>, cole o pedido e envie.</li>
+          <li>Abra o Gemini, comece uma <b>conversa nova</b>, toque em <b>+</b> › <b>Canvas</b> (se não aparecer: <b>+ › Mais ferramentas › Canvas</b>), cole o pedido e envie.</li>
           <li>Teste o jogo na prévia, jogando até o fim. Algo errado? Peça a correção na mesma conversa (ex.: "a pergunta 3 tem duas respostas certas; corrija"). Confira o gabarito que o Gemini lista na conversa.</li>
           <li><b>Publicar no Google Sites:</b> no Canvas, toque em <b>Código</b> (‹/›) e copie todo o código. Abra o Google Sites › <b>Em branco</b> › <b>Inserir › Incorporar › Incorporar código</b> › cole › <b>Próxima › Inserir</b>. Estique o quadro do jogo até ocupar a página e toque em <b>Publicar</b>.</li>
           <li>Projete o site na aula ou mostre o link num QR. Dá para juntar vários jogos no mesmo site, um por página (Aula 1, Aula 2...).</li>
@@ -124,11 +124,11 @@
 </div></footer>
 
 <script src="lib/FileSaver.min.js"></script>
-<script src="js/bncc-data.js?v=25"></script>
-<script src="js/comum.js?v=25"></script>
-<script src="js/documento.js?v=25"></script>
-<script src="js/artefatos.js?v=25"></script>
-<script src="js/jogos.js?v=25"></script>
+<script src="js/bncc-data.js?v=26"></script>
+<script src="js/comum.js?v=26"></script>
+<script src="js/documento.js?v=26"></script>
+<script src="js/artefatos.js?v=26"></script>
+<script src="js/jogos.js?v=26"></script>
 <script>
 (function () {
   const E = Estudio, $ = E.$;
@@ -221,7 +221,7 @@
     E.copiar($("#pedido").textContent, b, $("#pedido"));
   }
   $("#copiar").onclick = (ev) => copiarPedido(ev.currentTarget);
-  $("#copiaCanvas").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); $("#planoTxt").scrollIntoView({ behavior: "smooth", block: "center" }); return; } E.copiar(E.pedidoCanvasJogo(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! No Gemini: conversa nova › Ferramentas › Canvas › cole e envie.", 5000)); };
+  $("#copiaCanvas").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); $("#planoTxt").scrollIntoView({ behavior: "smooth", block: "center" }); return; } E.copiar(E.pedidoCanvasJogo(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! No Gemini: conversa nova › + › Canvas › cole e envie.", 5000)); };
   $("#jvSimples").addEventListener("toggle", etapasJogoVirtual);
   $("#copiaFonte").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } const j = jogoPronto(); E.copiar(E.fonteNotebook(p, op(), j), ev.currentTarget, null).then((ok) => ok && E.toast((j ? "Plano e jogo copiados!" : "Plano copiado!") + " No Gemini Notebook: Novo notebook › Texto copiado › cole.", 4500)); };
   $("#copiaNb").onclick = (ev) => { const p = plano(); if (!p) { E.toast("Falta colar o plano de aula (etapa 1)."); return; } const t = tipo(); E.copiar(t === "video" ? E.pedidoNotebookVideo(p, op()) : t === "jogo_desplugado" ? E.pedidoNotebookJogo(p, op(), !!jogoPronto()) : E.pedidoNotebookSlides(p, op()), ev.currentTarget, null).then((ok) => ok && E.toast("Pedido copiado! Cole no chat do notebook e toque em Gerar.", 4500)); };

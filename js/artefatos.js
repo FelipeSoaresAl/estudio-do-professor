@@ -263,7 +263,7 @@
     const regras = E.regrasBase(etapa).map((r) => r.replace(/ ?Marque com \[CONFERIR\][^.]*\./, "").trim()).filter(Boolean);
     const bl = E.blocoAula(plano, "jogo_virtual", op.aula);
     return [
-      `Use o Canvas para criar um JOGO VIRTUAL INTERATIVO para a sala de aula, a partir do PLANO DE AULA abaixo, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor).`,
+      `Use o Canvas para criar um JOGO VIRTUAL INTERATIVO para a sala de aula, a partir do PLANO DE AULA abaixo, mantendo o mesmo objetivo e as mesmas habilidades (fio condutor). Escreva tudo em português do Brasil: o jogo e as suas mensagens na conversa.`,
       ``,
       `JOGO: ${J.mec(n)}`,
       op.extra ? `PEDIDO DO PROFESSOR: ${op.extra}` : null,
@@ -287,7 +287,7 @@
       ...regras.map((r, i) => `${i + 1}. ${r}`),
       ...(etapa !== "AF" ? [`${regras.length + 1}. O jogo não usa IA: é um arquivo simples que o professor projeta e conduz com a turma.`] : []),
       ``,
-      `DEPOIS DO CANVAS: escreva na conversa uma lista curta com cada item do jogo e a resposta certa, para o professor conferir antes de usar com a turma.`,
+      `DEPOIS DO CANVAS: escreva na conversa, em português, uma lista numerada com cada item do jogo e a resposta certa, para o professor conferir antes de usar com a turma.`,
     ].filter((x) => x !== null).join("\n");
   };
   E.pedidoNotebookSlides = function (plano, op) {
